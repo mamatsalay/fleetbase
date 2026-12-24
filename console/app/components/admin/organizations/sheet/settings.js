@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const FIELDS = ['name', 'country', 'timezone', 'currency'];
 
@@ -51,7 +52,7 @@ export default class AdminOrganizationsSheetSettingsComponent extends Component 
         try {
             yield this.fetch.patch(`admin/organizations/${this.args.organization.uuid}`, this.draft);
             this.draft = {};
-            this.notifications.success('Organization saved.');
+            this.notifications.success(translate('console-js.organization-saved', 'Organization saved.'));
             this.args.onSaved?.();
         } catch (error) {
             this.notifications.serverError(error);

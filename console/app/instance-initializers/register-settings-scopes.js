@@ -1,5 +1,6 @@
 import { registerSettingsScope } from '@fleetbase/ember-ui/utils/settings-page';
 import { registerWindowDocs } from '@fleetbase/ember-ui/utils/window-docs';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * The organization's settings and the user's account are settings pages that
@@ -105,15 +106,15 @@ export function initialize(appInstance) {
         },
         pages: () => [
             { id: 'profile', title: intl.t('common.profile'), route: 'console.account.index', icon: 'user' },
-            { id: 'auth', title: 'Sign-in & security', route: 'console.account.auth', icon: 'key' },
-            { id: 'organizations', title: 'Organizations', route: 'console.account.organizations', icon: 'building' },
+            { id: 'auth', title: translate('console-js.sign-in-security', 'Sign-in & security'), route: 'console.account.auth', icon: 'key' },
+            { id: 'organizations', title: translate('console-js.organizations', 'Organizations'), route: 'console.account.organizations', icon: 'building' },
             ...registryPages(appInstance, 'console:account', 'console.account.virtual'),
         ],
     });
 
     registerSettingsScope('console.admin', {
-        title: 'System admin',
-        heading: 'System admin',
+        title: translate('console-js.system-admin', 'System admin'),
+        heading: translate('console-js.system-admin', 'System admin'),
         // Each page (and each section an extension adds to one) reports its own edits to the settings bar with `Settings::Draft`.
         reportsDrafts: true,
         // Looked up on render, like the menu service above; badges (Overview's, the scheduler's) are tracked there.

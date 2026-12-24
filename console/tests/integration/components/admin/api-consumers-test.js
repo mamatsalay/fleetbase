@@ -4,7 +4,7 @@ import { render, click } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import Service from '@ember/service';
 import { captureComponent } from '@fleetbase/console/tests/helpers/capture-component';
-import AdminApiConsumersComponent from '@fleetbase/console/components/admin/api-consumers';
+import AdminApiConsumersComponent, { CONSUMER_TYPES } from '@fleetbase/console/components/admin/api-consumers';
 
 /**
  * Lets the task's fetch (a native promise, which settled() does not track) resolve.
@@ -289,5 +289,18 @@ module('Integration | Component | admin/api-consumers', function (hooks) {
 
         component.data = metrics({ total_throttled: undefined });
         assert.strictEqual(component.throttledRate, 0, 'a missing throttled count reads as zero');
+    });
+
+    test('every kind of consumer has a name', function (assert) {
+        assert.deepEqual(
+            Object.entries(CONSUMER_TYPES).map(([type, { label }]) => [type, label]),
+            [
+                ['api_key', 'API key'],
+                ['token', 'Access token'],
+                ['user', 'User'],
+                ['ip', 'Anonymous'],
+                ['unknown', 'Unrecognized'],
+            ]
+        );
     });
 });

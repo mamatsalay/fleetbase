@@ -1,6 +1,7 @@
 import ConfigureSocketComponent, { MODES } from '../configure/socket';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** The modes as the row's select offers them; the row's sub says what the chosen one does. */
 const MODE_LABELS = { off: 'Off', log: 'Log only', enforce: 'Enforce' };
@@ -63,9 +64,9 @@ export default class AdminRealtimeSettingsComponent extends ConfigureSocketCompo
 
     get statusSub() {
         if (this.status) {
-            return 'Reachable from the API';
+            return translate('console-js.reachable-from-the-api', 'Reachable from the API');
         }
-        return this.statusError ?? 'No status was returned';
+        return this.statusError ?? translate('console-js.no-status-was-returned', 'No status was returned');
     }
 
     get connectionsLabel() {
@@ -88,7 +89,9 @@ export default class AdminRealtimeSettingsComponent extends ConfigureSocketCompo
     get runningSub() {
         const server = this.serverConfig;
         if (!server) {
-            return this.status ? 'Not reported by this socket server version' : 'What the socket server runs';
+            return this.status
+                ? translate('console-js.not-reported-by-this-socket-server-version', 'Not reported by this socket server version')
+                : translate('console-js.what-the-socket-server-runs', 'What the socket server runs');
         }
         return `From ${server.source === 'api' ? 'the API' : 'its environment'}`;
     }
@@ -101,7 +104,10 @@ export default class AdminRealtimeSettingsComponent extends ConfigureSocketCompo
     }
 
     get modeSub() {
-        return MODE_DESCRIPTIONS[this.inherits?.mode ? this.settings?.mode : this.mode] ?? 'What happens to subscriptions the API does not authorize';
+        return (
+            MODE_DESCRIPTIONS[this.inherits?.mode ? this.settings?.mode : this.mode] ??
+            translate('console-js.what-happens-to-subscriptions-the-api-does', 'What happens to subscriptions the API does not authorize')
+        );
     }
 
     /** The effective value of each field, for a row that uses the environment. */
@@ -131,7 +137,7 @@ export default class AdminRealtimeSettingsComponent extends ConfigureSocketCompo
             return null;
         }
         const passed = this.testResponse.status !== 'error';
-        return { passed, label: passed ? 'Sent' : 'Failed', tone: passed ? 'ok' : 'crit', message: this.testResponse.message };
+        return { passed, label: passed ? translate('console-js.sent', 'Sent') : translate('console-js.failed', 'Failed'), tone: passed ? 'ok' : 'crit', message: this.testResponse.message };
     }
 
     @action override(field) {

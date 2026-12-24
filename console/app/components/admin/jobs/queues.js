@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
 import { formatWhen, formatAge } from '../../../utils/admin/operations';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** A queue this deep is behind. */
 export const BACKLOG_WARN = 1000;
@@ -38,7 +39,12 @@ export default class AdminJobsQueuesComponent extends Component {
                 name: queue.name,
                 connection: queue.connection ?? '—',
                 size: size.toLocaleString(),
-                state: size >= BACKLOG_WARN ? { tone: 'warn', label: 'Backlog' } : size > 0 ? { tone: 'info', label: 'Working' } : { tone: 'ok', label: 'Empty' },
+                state:
+                    size >= BACKLOG_WARN
+                        ? { tone: 'warn', label: translate('console-js.backlog', 'Backlog') }
+                        : size > 0
+                          ? { tone: 'info', label: translate('console-js.working', 'Working') }
+                          : { tone: 'ok', label: translate('console-js.empty', 'Empty') },
             };
         });
     }
@@ -56,8 +62,12 @@ export default class AdminJobsQueuesComponent extends Component {
             tone: 'crit',
             icon: 'triangle-exclamation',
             text: worker.last_heartbeat_at
-                ? `No queue worker has reported since ${formatWhen(worker.last_heartbeat_at)}. Jobs wait until one runs (queue:work or Horizon).`
-                : 'No queue worker has reported. Jobs wait until one runs (queue:work or Horizon).',
+                ? translate(
+                      'console-js.no-queue-worker-has-reported-since-formatwhen',
+                      'No queue worker has reported since {formatWhen}. Jobs wait until one runs (queue:work or Horizon).',
+                      { formatWhen: formatWhen(worker.last_heartbeat_at) }
+                  )
+                : translate('console-js.no-queue-worker-has-reported-jobs-wait', 'No queue worker has reported. Jobs wait until one runs (queue:work or Horizon).'),
         };
     }
 

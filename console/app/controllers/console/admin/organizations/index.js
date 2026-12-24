@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { filter } from '@ember/object/computed';
 import window from 'ember-window-mock';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Controller for managing organizations in the admin console.
@@ -131,22 +132,26 @@ export default class ConsoleAdminOrganizationsController extends Controller {
             {
                 icon: 'filter',
                 prefix: 'fas',
-                text: 'Views',
+                text: translate('console-js.views', 'Views'),
                 type: 'magic',
                 size: 'sm',
                 triggerClass: 'admin-organization-resource-action-button',
                 items: [
-                    { label: 'Needs Attention', icon: 'building-circle-exclamation', onClick: () => this.applySavedView('needs_attention') },
-                    { label: 'Missing Owner', icon: 'user-slash', onClick: () => this.applySavedView('missing_owner') },
-                    { label: 'Incomplete Onboarding', icon: 'triangle-exclamation', onClick: () => this.applySavedView('incomplete_onboarding') },
-                    { label: 'Inactive Status', icon: 'circle-exclamation', onClick: () => this.applySavedView('inactive_status') },
+                    { label: translate('console-js.needs-attention-2', 'Needs Attention'), icon: 'building-circle-exclamation', onClick: () => this.applySavedView('needs_attention') },
+                    { label: translate('console-js.missing-owner', 'Missing Owner'), icon: 'user-slash', onClick: () => this.applySavedView('missing_owner') },
+                    {
+                        label: translate('console-js.incomplete-onboarding', 'Incomplete Onboarding'),
+                        icon: 'triangle-exclamation',
+                        onClick: () => this.applySavedView('incomplete_onboarding'),
+                    },
+                    { label: translate('console-js.inactive-status', 'Inactive Status'), icon: 'circle-exclamation', onClick: () => this.applySavedView('inactive_status') },
                     { separator: true },
-                    { label: 'Clear View', icon: 'filter-circle-xmark', onClick: this.clearSavedView },
+                    { label: translate('console-js.clear-view', 'Clear View'), icon: 'filter-circle-xmark', onClick: this.clearSavedView },
                 ],
             },
             {
                 icon: 'long-arrow-up',
-                text: 'Export',
+                text: translate('console-js.export', 'Export'),
                 size: 'sm',
                 iconClass: 'rotate-icon-45',
                 onClick: this.exportOrganization,
@@ -157,7 +162,7 @@ export default class ConsoleAdminOrganizationsController extends Controller {
     get bulkActions() {
         return [
             {
-                label: 'Export selected',
+                label: translate('console-js.export-selected', 'Export selected'),
                 icon: 'long-arrow-up',
                 fn: this.exportOrganization,
             },
@@ -192,26 +197,26 @@ export default class ConsoleAdminOrganizationsController extends Controller {
             filterable: true,
             filterComponent: 'filter/select',
             filterOptions: [
-                { label: 'Active', value: 'active' },
-                { label: 'Pending', value: 'pending' },
-                { label: 'Suspended', value: 'suspended' },
-                { label: 'Disabled', value: 'disabled' },
+                { label: translate('console-js.active', 'Active'), value: 'active' },
+                { label: translate('console-js.pending', 'Pending'), value: 'pending' },
+                { label: translate('console-js.suspended', 'Suspended'), value: 'suspended' },
+                { label: translate('console-js.disabled', 'Disabled'), value: 'disabled' },
             ],
             cellComponent: 'table/cell/status',
         },
         {
-            label: 'Owner',
+            label: translate('console-js.owner', 'Owner'),
             valuePath: 'owner_uuid',
             width: '260px',
             cellComponent: 'table/cell/identity',
             resourceType: 'user',
             resourcePath: 'owner',
-            emptyText: 'Missing owner',
+            emptyText: translate('console-js.missing-owner-2', 'Missing owner'),
             resizable: true,
             sortable: false,
             filterable: true,
             filterParam: 'owner_email',
-            filterLabel: 'Owner email',
+            filterLabel: translate('console-js.owner-email', 'Owner email'),
             filterComponent: 'filter/string',
         },
         {
@@ -222,7 +227,7 @@ export default class ConsoleAdminOrganizationsController extends Controller {
             sortable: true,
         },
         {
-            label: 'Country',
+            label: translate('console-js.country', 'Country'),
             valuePath: 'country',
             width: '120px',
             resizable: true,
@@ -231,7 +236,7 @@ export default class ConsoleAdminOrganizationsController extends Controller {
             filterComponent: 'filter/country',
         },
         {
-            label: 'Timezone',
+            label: translate('console-js.timezone', 'Timezone'),
             valuePath: 'timezone',
             width: '180px',
             resizable: true,
@@ -241,7 +246,7 @@ export default class ConsoleAdminOrganizationsController extends Controller {
             filterComponentPlaceholder: 'e.g. Asia/Singapore',
         },
         {
-            label: 'Onboarding',
+            label: translate('console-js.onboarding', 'Onboarding'),
             valuePath: 'onboardingStatus',
             width: '150px',
             cellComponent: 'table/cell/status',
@@ -251,8 +256,8 @@ export default class ConsoleAdminOrganizationsController extends Controller {
             filterParam: 'onboarding_completed',
             filterComponent: 'filter/select',
             filterOptions: [
-                { label: 'Complete', value: 'true' },
-                { label: 'Incomplete', value: 'false' },
+                { label: translate('console-js.complete', 'Complete'), value: 'true' },
+                { label: translate('console-js.incomplete', 'Incomplete'), value: 'false' },
             ],
         },
         {
@@ -264,7 +269,7 @@ export default class ConsoleAdminOrganizationsController extends Controller {
             sortable: true,
         },
         {
-            label: 'Last Updated',
+            label: translate('console-js.last-updated', 'Last Updated'),
             valuePath: 'updatedAt',
             sortParam: 'updated_at',
             width: '180px',
@@ -284,27 +289,27 @@ export default class ConsoleAdminOrganizationsController extends Controller {
             width: 60,
             actions: [
                 {
-                    label: 'View Organization',
+                    label: translate('console-js.view-organization-2', 'View Organization'),
                     icon: 'eye',
                     fn: this.goToCompany,
                 },
                 {
-                    label: 'Open Activity',
+                    label: translate('console-js.open-activity', 'Open Activity'),
                     icon: 'clock-rotate-left',
                     fn: this.openActivity,
                 },
                 {
-                    label: 'Impersonate Owner',
+                    label: translate('console-js.impersonate-owner', 'Impersonate Owner'),
                     icon: 'user-secret',
                     fn: this.impersonateOwner,
                 },
                 {
-                    label: 'Copy Public ID',
+                    label: translate('console-js.copy-public-id', 'Copy Public ID'),
                     icon: 'copy',
                     fn: (company) => this.copyId(company.public_id, 'Public ID'),
                 },
                 {
-                    label: 'Copy UUID',
+                    label: translate('console-js.copy-uuid', 'Copy UUID'),
                     icon: 'fingerprint',
                     fn: (company) => this.copyId(company.uuid, 'UUID'),
                 },
@@ -315,14 +320,20 @@ export default class ConsoleAdminOrganizationsController extends Controller {
     get filterColumns() {
         return [
             ...this.columns.filter((column) => column.filterable),
-            { label: 'Owner name', valuePath: 'owner_name', filterable: true, filterComponent: 'filter/string' },
-            { label: 'Owner phone', valuePath: 'owner_phone', filterable: true, filterComponent: 'filter/string' },
-            { label: 'Owner IP address', valuePath: 'ip_address', filterable: true, filterComponent: 'filter/string', filterComponentPlaceholder: 'e.g. 203.0.113.10' },
-            { label: 'Organization type', valuePath: 'type', filterable: true, filterComponent: 'filter/string' },
-            { label: 'Registered on or after', valuePath: 'created_at_after', filterable: true, filterComponent: 'admin/filter/date' },
-            { label: 'Registered on or before', valuePath: 'created_at_before', filterable: true, filterComponent: 'admin/filter/date' },
-            { label: 'Updated on or after', valuePath: 'updated_at_after', filterable: true, filterComponent: 'admin/filter/date' },
-            { label: 'Updated on or before', valuePath: 'updated_at_before', filterable: true, filterComponent: 'admin/filter/date' },
+            { label: translate('console-js.owner-name', 'Owner name'), valuePath: 'owner_name', filterable: true, filterComponent: 'filter/string' },
+            { label: translate('console-js.owner-phone', 'Owner phone'), valuePath: 'owner_phone', filterable: true, filterComponent: 'filter/string' },
+            {
+                label: translate('console-js.owner-ip-address', 'Owner IP address'),
+                valuePath: 'ip_address',
+                filterable: true,
+                filterComponent: 'filter/string',
+                filterComponentPlaceholder: 'e.g. 203.0.113.10',
+            },
+            { label: translate('console-js.organization-type', 'Organization type'), valuePath: 'type', filterable: true, filterComponent: 'filter/string' },
+            { label: translate('console-js.registered-on-or-after', 'Registered on or after'), valuePath: 'created_at_after', filterable: true, filterComponent: 'admin/filter/date' },
+            { label: translate('console-js.registered-on-or-before', 'Registered on or before'), valuePath: 'created_at_before', filterable: true, filterComponent: 'admin/filter/date' },
+            { label: translate('console-js.updated-on-or-after', 'Updated on or after'), valuePath: 'updated_at_after', filterable: true, filterComponent: 'admin/filter/date' },
+            { label: translate('console-js.updated-on-or-before', 'Updated on or before'), valuePath: 'updated_at_before', filterable: true, filterComponent: 'admin/filter/date' },
         ];
     }
 
@@ -380,7 +391,7 @@ export default class ConsoleAdminOrganizationsController extends Controller {
         const ownerId = owner?.id || owner?.uuid || company?.owner_uuid;
 
         if (!ownerId) {
-            return this.notifications.error('This organization does not have an owner to impersonate.');
+            return this.notifications.error(translate('console-js.this-organization-does-not-have-an-owner', 'This organization does not have an owner to impersonate.'));
         }
 
         try {
@@ -416,7 +427,7 @@ export default class ConsoleAdminOrganizationsController extends Controller {
         }
 
         navigator.clipboard?.writeText(value);
-        this.notifications.success(`${label} copied to clipboard.`);
+        this.notifications.success(translate('console-js.label-copied-to-clipboard', '{label} copied to clipboard.', { label }));
     }
 
     /**

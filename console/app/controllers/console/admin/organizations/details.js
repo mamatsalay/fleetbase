@@ -6,6 +6,7 @@ import { later } from '@ember/runloop';
 import { isArray } from '@ember/array';
 import { task } from 'ember-concurrency';
 import window from 'ember-window-mock';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConsoleAdminOrganizationsDetailsController extends Controller {
     @service router;
@@ -17,10 +18,10 @@ export default class ConsoleAdminOrganizationsDetailsController extends Controll
 
     get tabs() {
         const coreTabs = [
-            { route: 'console.admin.organizations.details.index', label: 'Overview', icon: 'chart-simple', priority: 0 },
-            { route: 'console.admin.organizations.details.users', label: 'Users', icon: 'users', priority: 10 },
-            { route: 'console.admin.organizations.details.activity', label: 'Activity', icon: 'clock-rotate-left', priority: 30 },
-            { route: 'console.admin.organizations.details.settings', label: 'Settings', icon: 'gear', priority: 40 },
+            { route: 'console.admin.organizations.details.index', label: translate('console-js.overview', 'Overview'), icon: 'chart-simple', priority: 0 },
+            { route: 'console.admin.organizations.details.users', label: translate('console-js.users', 'Users'), icon: 'users', priority: 10 },
+            { route: 'console.admin.organizations.details.activity', label: translate('console-js.activity', 'Activity'), icon: 'clock-rotate-left', priority: 30 },
+            { route: 'console.admin.organizations.details.settings', label: translate('console-js.settings', 'Settings'), icon: 'gear', priority: 40 },
         ];
         const registeredTabs = this.visibleRegisteredTabs.map((tab) => ({
             ...tab,
@@ -77,28 +78,28 @@ export default class ConsoleAdminOrganizationsDetailsController extends Controll
     get actionMenuItems() {
         return [
             {
-                label: 'Impersonate Owner',
+                label: translate('console-js.impersonate-owner', 'Impersonate Owner'),
                 icon: 'user-secret',
                 perform: this.impersonateOwner,
                 disabled: !this.ownerId,
             },
             {
-                label: 'Copy Public ID',
+                label: translate('console-js.copy-public-id', 'Copy Public ID'),
                 icon: 'copy',
                 onClick: () => this.copyId(this.organization?.public_id, 'Public ID'),
             },
             {
-                label: 'Copy UUID',
+                label: translate('console-js.copy-uuid', 'Copy UUID'),
                 icon: 'fingerprint',
                 onClick: () => this.copyId(this.organization?.uuid, 'UUID'),
             },
             {
-                label: 'Refresh',
+                label: translate('console-js.refresh', 'Refresh'),
                 icon: 'refresh',
                 onClick: this.refresh,
             },
             {
-                label: 'Edit Settings',
+                label: translate('console-js.edit-settings', 'Edit Settings'),
                 icon: 'edit',
                 onClick: this.editOrganization,
             },
@@ -184,7 +185,7 @@ export default class ConsoleAdminOrganizationsDetailsController extends Controll
         }
 
         navigator.clipboard?.writeText(value);
-        this.notifications.success(`${label} copied to clipboard.`);
+        this.notifications.success(translate('console-js.label-copied-to-clipboard', '{label} copied to clipboard.', { label }));
     }
 
     /** The organization form is open, as a sheet over the page (OrganizationSheet). */
@@ -211,7 +212,7 @@ export default class ConsoleAdminOrganizationsDetailsController extends Controll
     @action async saveOrganization(organization) {
         try {
             await organization.save();
-            this.notifications.success('Organization updated.');
+            this.notifications.success(translate('console-js.organization-updated', 'Organization updated.'));
             this.isEditing = false;
             this.router.refresh();
             return true;
@@ -237,14 +238,14 @@ export default class ConsoleAdminOrganizationsDetailsController extends Controll
 
     @task *impersonateOwner() {
         if (!this.ownerId) {
-            return this.notifications.error('This organization does not have an owner to impersonate.');
+            return this.notifications.error(translate('console-js.this-organization-does-not-have-an-owner', 'This organization does not have an owner to impersonate.'));
         }
 
         try {
             const { token } = yield this.fetch.post('auth/impersonate', { user: this.ownerId });
             yield this.router.transitionTo('console');
             this.session.manuallyAuthenticate(token);
-            this.notifications.info(`Now impersonating ${this.ownerEmail || 'organization owner'}...`);
+            this.notifications.info(translate('console-js.now-impersonating-owner', 'Now impersonating {owner}...', { owner: this.ownerEmail || 'organization owner' }));
             later(() => window.location.reload(), 600);
         } catch (error) {
             this.notifications.serverError(error);

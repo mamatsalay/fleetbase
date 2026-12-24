@@ -5,6 +5,7 @@ import { action } from '@ember/object';
 import { format } from 'date-fns';
 import window from 'ember-window-mock';
 import { mask } from './sheet';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export const USER_REASONS = {
     suspend: ['Abuse or spam', 'Security concern', 'Terms of service violation', 'Requested by the organization', 'Other'],
@@ -80,7 +81,7 @@ export default class AdminUsersFlowsComponent extends Component {
     }
 
     get name() {
-        if (this.users?.length > 1) return `${this.users.length} members`;
+        if (this.users?.length > 1) return translate('console-js.count-members', '{count} members', { count: this.users.length });
         return this.user.name ?? 'this user';
     }
 
@@ -186,38 +187,41 @@ export default class AdminUsersFlowsComponent extends Component {
         switch (this.id) {
             case 'suspend':
                 return [
-                    { label: 'Scope', value: this.scope === 'account' ? 'Account · every organization' : `Membership · ${this.organization?.name}` },
-                    { label: 'Signed out now', value: this.signOut ? 'Every session and device' : 'No' },
-                    { label: 'Email to the user', value: this.notifyUser ? this.maskedEmail : 'No' },
+                    { label: translate('console-js.scope', 'Scope'), value: this.scope === 'account' ? 'Account · every organization' : `Membership · ${this.organization?.name}` },
+                    { label: translate('console-js.signed-out-now', 'Signed out now'), value: this.signOut ? 'Every session and device' : 'No' },
+                    { label: translate('console-js.email-to-the-user', 'Email to the user'), value: this.notifyUser ? this.maskedEmail : 'No' },
                 ];
             case 'grant-admin':
                 return [
-                    { label: 'Access', value: 'Every organization, System admin' },
-                    { label: 'Expires', value: this.expires ? format(new Date(this.expires), 'd MMM yyyy') : 'Never' },
-                    { label: 'Two-factor', value: user.two_fa_enabled ? 'On' : 'Off · activation waits' },
+                    { label: translate('console-js.access', 'Access'), value: 'Every organization, System admin' },
+                    { label: translate('console-js.expires', 'Expires'), value: this.expires ? format(new Date(this.expires), 'd MMM yyyy') : 'Never' },
+                    { label: translate('console-js.two-factor', 'Two-factor'), value: user.two_fa_enabled ? 'On' : 'Off · activation waits' },
                 ];
             case 'revoke-admin':
                 return [
-                    { label: 'Returns to', value: 'Their previous user type' },
-                    { label: 'Sessions', value: 'Admin pages close on the next request' },
+                    { label: translate('console-js.returns-to', 'Returns to'), value: 'Their previous user type' },
+                    { label: translate('console-js.sessions', 'Sessions'), value: 'Admin pages close on the next request' },
                 ];
             case 'two-fa':
                 return [
-                    { label: 'Identity checked by', value: this.identityCheck },
-                    { label: 'Ends sessions', value: this.signOut ? 'Yes' : 'No' },
-                    { label: 'Email to the user', value: this.notifyUser ? this.maskedEmail : 'No' },
+                    { label: translate('console-js.identity-checked-by', 'Identity checked by'), value: this.identityCheck },
+                    { label: translate('console-js.ends-sessions', 'Ends sessions'), value: this.signOut ? 'Yes' : 'No' },
+                    { label: translate('console-js.email-to-the-user', 'Email to the user'), value: this.notifyUser ? this.maskedEmail : 'No' },
                 ];
             case 'sessions':
                 return [
-                    { label: 'Revoked', value: this.flow.session ? `${this.flow.session.name} (${this.flow.session.where})` : 'Every console session, API token and device' },
-                    { label: 'Next sign-in', value: 'Password and two-factor' },
+                    {
+                        label: translate('console-js.revoked', 'Revoked'),
+                        value: this.flow.session ? `${this.flow.session.name} (${this.flow.session.where})` : 'Every console session, API token and device',
+                    },
+                    { label: translate('console-js.next-sign-in', 'Next sign-in'), value: 'Password and two-factor' },
                 ];
             case 'impersonate':
                 return [
-                    { label: 'Signed in as', value: this.name },
-                    { label: 'Organization', value: this.organization?.name ?? user.primary_organization?.name ?? '—' },
-                    { label: 'Ends after', value: this.legacy ? 'Until you end it' : `${this.minutes} minutes` },
-                    { label: 'Logged in the audit log', value: this.legacy ? 'No' : 'Yes' },
+                    { label: translate('console-js.signed-in-as', 'Signed in as'), value: this.name },
+                    { label: translate('console-js.organization', 'Organization'), value: this.organization?.name ?? user.primary_organization?.name ?? '—' },
+                    { label: translate('console-js.ends-after', 'Ends after'), value: this.legacy ? 'Until you end it' : `${this.minutes} minutes` },
+                    { label: translate('console-js.logged-in-the-audit-log', 'Logged in the audit log'), value: this.legacy ? 'No' : 'Yes' },
                 ];
         }
         return [];
@@ -266,7 +270,11 @@ export default class AdminUsersFlowsComponent extends Component {
             throw new Error(lines[0]?.value ?? 'This could not be done.');
         }
         const verb = this.id === 'suspend' ? 'suspended' : 'signed out everywhere';
-        return { title: `${done} of ${this.users.length} members ${verb}`, lines, audit: { id: `${done} entries` } };
+        return {
+            title: translate('console-js.done-of-count-members-verb', '{done} of {count} members {verb}', { done, count: this.users.length, verb }),
+            lines,
+            audit: { id: `${done} entries` },
+        };
     }
 
     async submitOne(token, user) {
@@ -286,49 +294,76 @@ export default class AdminUsersFlowsComponent extends Component {
                         sign_out: this.signOut,
                         email_user: this.notifyUser,
                     });
-                    return { title: `${this.name} suspended`, lines: [{ label: 'Suspended', value: at }], audit: response?.audit_log };
+                    return {
+                        title: translate('console-js.this-suspended', '{this} suspended', { this: this.name }),
+                        lines: [{ label: translate('console-js.suspended', 'Suspended'), value: at }],
+                        audit: response?.audit_log,
+                    };
                 case 'unsuspend':
                     response = await post('unsuspend', {
                         scope: this.scope,
                         company: this.scope === 'membership' ? this.organization?.uuid : undefined,
                         reason: this.finalReason || 'Resolved',
                     });
-                    return { title: `${this.name} can sign in again`, lines: [], audit: response?.audit_log };
+                    return { title: translate('console-js.this-can-sign-in-again', '{this} can sign in again', { this: this.name }), lines: [], audit: response?.audit_log };
                 case 'two-fa':
                     response = await post('two-fa/reset', { reason: this.finalReason, identity_check: this.identityCheck, email_user: this.notifyUser, end_sessions: this.signOut });
-                    return { title: `Two-factor reset for ${this.name}`, lines: [{ label: 'Reset', value: at }], audit: response?.audit_log };
+                    return {
+                        title: translate('console-js.two-factor-reset-for-this', 'Two-factor reset for {this}', { this: this.name }),
+                        lines: [{ label: translate('console-js.reset', 'Reset'), value: at }],
+                        audit: response?.audit_log,
+                    };
                 case 'sessions':
                     response = await post('sessions/revoke', this.flow.session ? { ids: [this.flow.session.id], reason: this.finalReason } : { all: true, reason: this.finalReason });
                     return {
-                        title: `Sessions of ${this.name} revoked`,
+                        title: translate('console-js.sessions-of-this-revoked', 'Sessions of {this} revoked', { this: this.name }),
                         lines: [
-                            { label: 'Tokens', value: response?.revoked?.tokens ?? 0 },
-                            { label: 'Devices', value: response?.revoked?.devices ?? 0 },
+                            { label: translate('console-js.tokens', 'Tokens'), value: response?.revoked?.tokens ?? 0 },
+                            { label: translate('console-js.devices', 'Devices'), value: response?.revoked?.devices ?? 0 },
                         ],
                         audit: response?.audit_log,
                     };
                 case 'grant-admin':
                     response = await post('admin/grant', { reason: this.finalReason, expires_at: this.expires || null, notify_admins: true });
-                    return { title: `${this.name} is a system admin`, lines: [{ label: 'Expires', value: this.expires || 'Never' }], audit: response?.audit_log };
+                    return {
+                        title: translate('console-js.this-is-a-system-admin', '{this} is a system admin', { this: this.name }),
+                        lines: [{ label: translate('console-js.expires', 'Expires'), value: this.expires || 'Never' }],
+                        audit: response?.audit_log,
+                    };
                 case 'revoke-admin':
                     response = await post('admin/revoke', { reason: this.finalReason });
-                    return { title: `${this.name} is no longer a system admin`, lines: [], audit: response?.audit_log };
+                    return {
+                        title: translate('console-js.this-is-no-longer-a-system-admin', '{this} is no longer a system admin', { this: this.name }),
+                        lines: [],
+                        audit: response?.audit_log,
+                    };
                 case 'verify':
                     if (this.legacy) {
                         await this.fetch.patch(`companies/${this.organization.uuid}/users/${key}/verify`);
-                        return { title: `${this.name} marked verified`, lines: [], legacy: true };
+                        return { title: translate('console-js.this-marked-verified', '{this} marked verified', { this: this.name }), lines: [], legacy: true };
                     }
                     response = await this.fetch.post(`admin/users/${key}/verify`, { channel: this.channel, mode: this.verifyMode, evidence: this.note || null }, { rawError: true });
                     return {
-                        title: this.verifyMode === 'send' ? `Verification sent to ${this.name}` : `${this.name} marked verified`,
-                        lines: [{ label: this.channel === 'email' ? 'Email' : 'Phone', value: this.verifyMode === 'send' ? `Sent ${at}` : `Verified ${at}` }],
+                        title:
+                            this.verifyMode === 'send'
+                                ? translate('console-js.verification-sent-to-this', 'Verification sent to {this}', { this: this.name })
+                                : translate('console-js.this-marked-verified', '{this} marked verified', { this: this.name }),
+                        lines: [
+                            {
+                                label: this.channel === 'email' ? translate('console-js.email', 'Email') : translate('console-js.phone', 'Phone'),
+                                value: this.verifyMode === 'send' ? `Sent ${at}` : `Verified ${at}`,
+                            },
+                        ],
                         audit: response?.audit_log,
                     };
                 case 'password':
                     response = await post('password/reset', { mode: this.passwordMode, sign_out: this.signOut, reason: this.finalReason });
                     return {
-                        title: this.passwordMode === 'link' ? 'Reset link sent' : 'One-time password set',
-                        lines: this.passwordMode === 'link' ? [{ label: 'Sent to', value: response?.sent_to ?? this.maskedEmail }] : [],
+                        title:
+                            this.passwordMode === 'link'
+                                ? translate('console-js.reset-link-sent', 'Reset link sent')
+                                : translate('console-js.one-time-password-set', 'One-time password set'),
+                        lines: this.passwordMode === 'link' ? [{ label: translate('console-js.sent-to', 'Sent to'), value: response?.sent_to ?? this.maskedEmail }] : [],
                         secret: response?.one_time_password,
                         audit: response?.audit_log,
                     };
@@ -355,7 +390,7 @@ export default class AdminUsersFlowsComponent extends Component {
             );
             await this.adminImpersonation.begin(response.token, { name: this.name, expiresAt: response.impersonation?.expires_at });
         }
-        return { title: `Impersonating ${this.name}`, lines: [] };
+        return { title: translate('console-js.impersonating-this', 'Impersonating {this}', { this: this.name }), lines: [] };
     }
 
     @action close(result) {

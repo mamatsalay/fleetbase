@@ -1,6 +1,7 @@
 import Route from '@ember/routing/route';
 import { inject as service } from '@ember/service';
 import adminFile from '../../utils/admin-file';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConsoleAdminRoute extends Route {
     @service currentUser;
@@ -13,7 +14,7 @@ export default class ConsoleAdminRoute extends Route {
     async beforeModel(transition) {
         if (!this.currentUser.isAdmin) {
             return this.router.transitionTo('console').then(() => {
-                this.notifications.error('You do not have authorization to access admin!');
+                this.notifications.error(translate('console-js.you-do-not-have-authorization-to-access', 'You do not have authorization to access admin!'));
             });
         }
 

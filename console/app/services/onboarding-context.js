@@ -1,5 +1,6 @@
 import Service, { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const CONTEXT_PREFIX = 'onboarding:context:';
 const KEYS_INDEX = `${CONTEXT_PREFIX}__keys__`;
@@ -83,7 +84,10 @@ export default class OnboardingContextService extends Service {
     _notifyUser() {
         if (this.notifications) {
             this.notifications.warning(
-                'Your browser storage is full. Your onboarding progress will be saved temporarily but may be lost if you close this tab. Please complete the onboarding process in this session.',
+                translate(
+                    'console-js.your-browser-storage-is-full-your-onboarding',
+                    'Your browser storage is full. Your onboarding progress will be saved temporarily but may be lost if you close this tab. Please complete the onboarding process in this session.'
+                ),
                 {
                     timeout: 10000,
                     clearDuration: 300,

@@ -8,6 +8,7 @@ import { onboardValidationsFor } from '../../validations/onboard';
 import lookupValidator from 'ember-changeset-validations';
 import Changeset from 'ember-changeset';
 import errorText from '../../utils/error-text';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const FIELDS = {
     email: ['email'],
@@ -281,7 +282,7 @@ export default class OnboardingFormComponent extends Component {
                 this.session.isOnboarding().manuallyAuthenticate(token);
 
                 yield this.router.transitionTo('console');
-                return this.notifications.success('Welcome to Fleetbase!');
+                return this.notifications.success(translate('console-js.welcome-to-fleetbase', 'Welcome to Fleetbase!'));
             } else {
                 this.args.orchestrator.next();
                 this.urlSearchParams.setParamsToCurrentUrl({

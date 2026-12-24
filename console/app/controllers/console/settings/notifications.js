@@ -4,6 +4,7 @@ import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import createNotificationKey from '@fleetbase/ember-core/utils/create-notification-key';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConsoleSettingsNotificationsController extends Controller {
     @service notifications;
@@ -106,7 +107,7 @@ export default class ConsoleSettingsNotificationsController extends Controller {
         try {
             yield this.fetch.post('notifications/save-settings', { notificationSettings: notificationSettings ?? {} });
             yield this.saveCompanyOptions.perform();
-            this.notifications.success('Notification settings successfully saved.');
+            this.notifications.success(translate('console-js.notification-settings-successfully-saved', 'Notification settings successfully saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

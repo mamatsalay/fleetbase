@@ -5,14 +5,45 @@ import { action } from '@ember/object';
 import { task, timeout } from 'ember-concurrency';
 import organizationStatus, { read } from '../../../utils/admin/organization-status';
 import { organizationActions } from '../../../utils/admin/organization-actions';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** OR1 views: what needs a moderator. Each sets the list's existing filters. */
 export const VIEWS = [
-    { id: 'all', label: 'All', params: {} },
-    { id: 'attention', label: 'Needs attention', params: { needs_attention: 1 } },
-    { id: 'onboarding', label: 'Onboarding open', params: { onboarding_completed: false } },
-    { id: 'suspended', label: 'Suspended', params: { status: 'suspended' } },
-    { id: 'archived', label: 'Archived', params: { status: 'archived' } },
+    {
+        id: 'all',
+        get label() {
+            return translate('console-js.all', 'All');
+        },
+        params: {},
+    },
+    {
+        id: 'attention',
+        get label() {
+            return translate('console-js.needs-attention', 'Needs attention');
+        },
+        params: { needs_attention: 1 },
+    },
+    {
+        id: 'onboarding',
+        get label() {
+            return translate('console-js.onboarding-open', 'Onboarding open');
+        },
+        params: { onboarding_completed: false },
+    },
+    {
+        id: 'suspended',
+        get label() {
+            return translate('console-js.suspended', 'Suspended');
+        },
+        params: { status: 'suspended' },
+    },
+    {
+        id: 'archived',
+        get label() {
+            return translate('console-js.archived', 'Archived');
+        },
+        params: { status: 'archived' },
+    },
 ];
 
 const VIEW_KEYS = ['needs_attention', 'onboarding_completed', 'status'];

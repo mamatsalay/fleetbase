@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { next } from '@ember/runloop';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * `Admin::Flow` — a moderation action as one dialog (FO1–FO4, FU1–FU8, MR1):
@@ -37,9 +38,9 @@ export default class AdminFlowComponent extends Component {
 
     get steps() {
         const steps = [];
-        if (this.args.hasDetails !== false) steps.push({ id: 'details', label: this.args.detailsLabel ?? 'Details' });
-        if (this.args.hasPreview !== false) steps.push({ id: 'preview', label: 'Preview' });
-        steps.push({ id: 'confirm', label: 'Confirm' });
+        if (this.args.hasDetails !== false) steps.push({ id: 'details', label: this.args.detailsLabel ?? translate('console-js.details', 'Details') });
+        if (this.args.hasPreview !== false) steps.push({ id: 'preview', label: translate('console-js.preview', 'Preview') });
+        steps.push({ id: 'confirm', label: translate('console-js.confirm', 'Confirm') });
         return steps.map((step, index) => ({ ...step, index, number: index + 1, isDone: index < this.index, isCurrent: index === this.index }));
     }
 
@@ -121,7 +122,7 @@ export default class AdminFlowComponent extends Component {
             const token = this.twoFa ? yield this.adminConfirm.confirm(this.code) : null;
             this.result = (yield this.args.onSubmit?.(token)) ?? {};
         } catch (error) {
-            this.error = error?.message ?? error?.errors?.[0] ?? 'This could not be done.';
+            this.error = error?.message ?? error?.errors?.[0] ?? translate('console-js.this-could-not-be-done', 'This could not be done.');
         }
     }
 }

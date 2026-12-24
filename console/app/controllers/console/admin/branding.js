@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { isArray } from '@ember/array';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** What the save bar names for each saved setting. */
 const LABELS = { icon_uuid: 'Icon', logo_uuid: 'Logo', default_theme: 'Default theme' };
@@ -42,8 +43,8 @@ export default class ConsoleAdminBrandingController extends Controller {
      * @memberof ConsoleAdminBrandingController
      */
     themeOptions = [
-        { value: 'light', label: 'Light' },
-        { value: 'dark', label: 'Dark' },
+        { value: 'light', label: translate('console-js.light', 'Light') },
+        { value: 'dark', label: translate('console-js.dark', 'Dark') },
     ];
 
     /** The settings as last loaded or saved (the URLs too, to put them back on Discard). */
@@ -133,7 +134,7 @@ export default class ConsoleAdminBrandingController extends Controller {
         return this.model
             .save()
             .then(() => {
-                this.notifications.success('Branding settings saved.');
+                this.notifications.success(translate('console-js.branding-settings-saved', 'Branding settings saved.'));
                 this.snapshot();
 
                 // if logo url is null

@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task, timeout } from 'ember-concurrency';
 import { day } from '../sheet';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * U3: the person's memberships across the instance. A membership is per
@@ -63,7 +64,9 @@ export default class AdminUsersSheetOrganizationsComponent extends Component {
     @task *setMembership(membership, change) {
         try {
             yield this.fetch.patch(`companies/${membership.company_uuid}/users/${this.userKey}/${change}`);
-            this.notifications.success(change === 'activate' ? 'Membership activated.' : 'Membership deactivated.');
+            this.notifications.success(
+                change === 'activate' ? translate('console-js.membership-activated', 'Membership activated.') : translate('console-js.membership-deactivated', 'Membership deactivated.')
+            );
             this.args.onChanged?.();
         } catch (error) {
             this.notifications.serverError(error);
@@ -74,7 +77,7 @@ export default class AdminUsersSheetOrganizationsComponent extends Component {
         try {
             yield this.fetch.delete(`companies/${membership.company_uuid}/users/${this.userKey}`);
             this.confirming = null;
-            this.notifications.success(`Removed from ${membership.company_name}.`);
+            this.notifications.success(translate('console-js.removed-from-companyname', 'Removed from {companyname}.', { companyname: membership.company_name }));
             this.args.onChanged?.();
         } catch (error) {
             this.notifications.serverError(error);
@@ -115,7 +118,7 @@ export default class AdminUsersSheetOrganizationsComponent extends Component {
     @task *add() {
         try {
             yield this.fetch.post(`admin/users/${this.userKey}/organizations`, { company: this.pick.uuid, reason: this.reason || null });
-            this.notifications.success(`Added to ${this.pick.name}.`);
+            this.notifications.success(translate('console-js.added-to-pick', 'Added to {pick}.', { pick: this.pick.name }));
             this.toggleAdd();
             this.args.onChanged?.();
         } catch (error) {

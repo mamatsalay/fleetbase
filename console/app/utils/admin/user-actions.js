@@ -1,9 +1,10 @@
+import translate from '@fleetbase/ember-ui/utils/translate';
 /** What a user's account status reads as: null is "Not activated", not "Pending". */
 export function userStatus(user) {
     const status = user?.status ?? null;
-    if (status === 'active') return { key: 'active', label: 'Active', tone: 'ok' };
-    if (status === 'suspended' || status === 'inactive') return { key: 'suspended', label: 'Suspended', tone: 'critical' };
-    return { key: 'not_activated', label: 'Not activated', tone: 'neutral' };
+    if (status === 'active') return { key: 'active', label: translate('console-js.active', 'Active'), tone: 'ok' };
+    if (status === 'suspended' || status === 'inactive') return { key: 'suspended', label: translate('console-js.suspended', 'Suspended'), tone: 'critical' };
+    return { key: 'not_activated', label: translate('console-js.not-activated', 'Not activated'), tone: 'neutral' };
 }
 
 export function isAdminUser(user) {
@@ -20,24 +21,90 @@ export function hasTwoFa(user) {
  * an endpoint that exists today when the server lacks it.
  */
 export const USER_ACTIONS = [
-    { id: 'impersonate', label: 'Impersonate…', icon: 'right-to-bracket', capability: 'impersonation', legacy: true },
+    {
+        id: 'impersonate',
+        get label() {
+            return translate('console-js.impersonate-2', 'Impersonate…');
+        },
+        icon: 'right-to-bracket',
+        capability: 'impersonation',
+        legacy: true,
+    },
     {
         id: 'verify',
-        label: 'Verify email or phone…',
+        get label() {
+            return translate('console-js.verify-email-or-phone', 'Verify email or phone…');
+        },
         icon: 'circle-check',
         capability: 'user_verify',
         legacy: true,
         when: (user) => !user.email_verified_at || (user.phone && !user.phone_verified_at),
     },
-    { id: 'password', label: 'Reset password…', icon: 'key', capability: 'user_password_reset' },
-    { id: 'sessions', label: 'Revoke sessions…', icon: 'right-from-bracket', capability: 'user_sessions' },
-    { id: 'two-fa', label: 'Reset two-factor…', icon: 'shield-halved', capability: 'user_two_fa_reset', when: (user) => hasTwoFa(user) },
+    {
+        id: 'password',
+        get label() {
+            return translate('console-js.reset-password', 'Reset password…');
+        },
+        icon: 'key',
+        capability: 'user_password_reset',
+    },
+    {
+        id: 'sessions',
+        get label() {
+            return translate('console-js.revoke-sessions', 'Revoke sessions…');
+        },
+        icon: 'right-from-bracket',
+        capability: 'user_sessions',
+    },
+    {
+        id: 'two-fa',
+        get label() {
+            return translate('console-js.reset-two-factor', 'Reset two-factor…');
+        },
+        icon: 'shield-halved',
+        capability: 'user_two_fa_reset',
+        when: (user) => hasTwoFa(user),
+    },
     { separator: true, id: 'sep-admin' },
-    { id: 'grant-admin', label: 'Grant system admin…', icon: 'user-shield', capability: 'user_admin_grant', when: (user) => !isAdminUser(user) },
-    { id: 'revoke-admin', label: 'Revoke system admin…', icon: 'user-slash', capability: 'user_admin_grant', danger: true, when: (user) => isAdminUser(user) },
+    {
+        id: 'grant-admin',
+        get label() {
+            return translate('console-js.grant-system-admin', 'Grant system admin…');
+        },
+        icon: 'user-shield',
+        capability: 'user_admin_grant',
+        when: (user) => !isAdminUser(user),
+    },
+    {
+        id: 'revoke-admin',
+        get label() {
+            return translate('console-js.revoke-system-admin', 'Revoke system admin…');
+        },
+        icon: 'user-slash',
+        capability: 'user_admin_grant',
+        danger: true,
+        when: (user) => isAdminUser(user),
+    },
     { separator: true, id: 'sep-status' },
-    { id: 'suspend', label: 'Suspend…', icon: 'pause', capability: 'user_moderation', danger: true, when: (user) => userStatus(user).key !== 'suspended' },
-    { id: 'unsuspend', label: 'Unsuspend…', icon: 'play', capability: 'user_moderation', when: (user) => userStatus(user).key === 'suspended' },
+    {
+        id: 'suspend',
+        get label() {
+            return translate('console-js.suspend', 'Suspend…');
+        },
+        icon: 'pause',
+        capability: 'user_moderation',
+        danger: true,
+        when: (user) => userStatus(user).key !== 'suspended',
+    },
+    {
+        id: 'unsuspend',
+        get label() {
+            return translate('console-js.unsuspend', 'Unsuspend…');
+        },
+        icon: 'play',
+        capability: 'user_moderation',
+        when: (user) => userStatus(user).key === 'suspended',
+    },
 ];
 
 export function userActions(user, capabilities) {

@@ -3,14 +3,45 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task, timeout } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** The groups an entry is filed under (MA3), as views over the log. */
 export const VIEWS = [
-    { id: 'all', label: 'All', group: null },
-    { id: 'settings', label: 'Settings', group: 'platform' },
-    { id: 'people', label: 'People', group: 'people' },
-    { id: 'security', label: 'Security', group: 'security' },
-    { id: 'extensions', label: 'Extensions', group: 'extensions' },
+    {
+        id: 'all',
+        get label() {
+            return translate('console-js.all', 'All');
+        },
+        group: null,
+    },
+    {
+        id: 'settings',
+        get label() {
+            return translate('console-js.settings', 'Settings');
+        },
+        group: 'platform',
+    },
+    {
+        id: 'people',
+        get label() {
+            return translate('console-js.people', 'People');
+        },
+        group: 'people',
+    },
+    {
+        id: 'security',
+        get label() {
+            return translate('console-js.security', 'Security');
+        },
+        group: 'security',
+    },
+    {
+        id: 'extensions',
+        get label() {
+            return translate('console-js.extensions', 'Extensions');
+        },
+        group: 'extensions',
+    },
 ];
 
 const GROUP_LABELS = {

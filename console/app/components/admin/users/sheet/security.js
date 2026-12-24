@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
 import { format, isValid, parseISO } from 'date-fns';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const KINDS = { session: 'Console', api_token: 'API', device: 'Device' };
 
@@ -36,7 +37,7 @@ export default class AdminUsersSheetSecurityComponent extends Component {
                 .filter(Boolean)
                 .join(' · ');
         }
-        return this.args.twoFa ? 'Not an admin' : 'Not an admin · grant needs 2FA on first';
+        return this.args.twoFa ? translate('console-js.not-an-admin', 'Not an admin') : translate('console-js.not-an-admin-grant-needs-2fa-on', 'Not an admin · grant needs 2FA on first');
     }
 
     day(value) {

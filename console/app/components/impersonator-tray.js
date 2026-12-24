@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { later } from '@ember/runloop';
 import window from 'ember-window-mock';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ImpersonatorTrayComponent extends Component {
     @service session;
@@ -26,13 +27,13 @@ export default class ImpersonatorTrayComponent extends Component {
             // A logged impersonation (System admin, core-api #359) restores the admin's kept session.
             if (this.adminImpersonation.isActive) {
                 await this.adminImpersonation.end();
-                this.notifications.info(`Ending impersonation session.`);
+                this.notifications.info(translate('console-js.ending-impersonation-session', 'Ending impersonation session.'));
                 return later(() => window.location.reload(), 600);
             }
             const { token } = await this.fetch.delete('auth/impersonate');
             await this.router.transitionTo('console');
             this.session.manuallyAuthenticate(token);
-            this.notifications.info(`Ending impersonation session.`);
+            this.notifications.info(translate('console-js.ending-impersonation-session', 'Ending impersonation session.'));
 
             // Handed back so the caller can cancel the pending reload. Without this the
             // timer is unreachable once scheduled and always reloads the window.

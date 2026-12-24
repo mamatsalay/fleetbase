@@ -5,6 +5,7 @@ import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { format } from 'date-fns';
 import window from 'ember-window-mock';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export const SUSPEND_REASONS = ['Unpaid invoices', 'Abuse or spam', 'Terms of service violation', 'Security concern', 'Requested by the owner', 'Other'];
 export const ARCHIVE_REASONS = ['Inactive organization', 'Requested by the owner', 'Duplicate organization', 'Abuse or spam', 'Other'];
@@ -93,18 +94,21 @@ export default class AdminOrganizationsFlowsComponent extends Component {
         const impact = this.impact ?? {};
         if (this.id === 'archive') {
             return [
-                { label: 'Members lose access now', value: this.members_count },
-                { label: 'Navigator drivers signed out', value: impact.drivers ?? '—' },
-                { label: 'API keys answer 403', value: impact.api_keys ?? 'all' },
-                { label: 'Purged with a backup first', value: this.purgeDate },
+                { label: translate('console-js.members-lose-access-now', 'Members lose access now'), value: this.members_count },
+                { label: translate('console-js.navigator-drivers-signed-out', 'Navigator drivers signed out'), value: impact.drivers ?? '—' },
+                { label: translate('console-js.api-keys-answer-403', 'API keys answer 403'), value: impact.api_keys ?? 'all' },
+                { label: translate('console-js.purged-with-a-backup-first', 'Purged with a backup first'), value: this.purgeDate },
             ];
         }
         return [
-            { label: 'Members signed out, cannot sign in', value: this.signOut ? this.members_count : `${this.members_count} (kept signed in)` },
-            { label: 'Navigator drivers signed out', value: impact.drivers ?? '—' },
-            { label: 'API keys answer 403', value: this.legacy ? 'not on this server' : (impact.api_keys ?? 'all') },
-            { label: 'Webhooks paused', value: this.legacy ? 'not on this server' : (impact.webhooks ?? 0) },
-            { label: 'Scheduled tasks for the org skipped', value: this.legacy ? 'not on this server' : 'all' },
+            {
+                label: translate('console-js.members-signed-out-cannot-sign-in', 'Members signed out, cannot sign in'),
+                value: this.signOut ? this.members_count : `${this.members_count} (kept signed in)`,
+            },
+            { label: translate('console-js.navigator-drivers-signed-out', 'Navigator drivers signed out'), value: impact.drivers ?? '—' },
+            { label: translate('console-js.api-keys-answer-403', 'API keys answer 403'), value: this.legacy ? 'not on this server' : (impact.api_keys ?? 'all') },
+            { label: translate('console-js.webhooks-paused', 'Webhooks paused'), value: this.legacy ? 'not on this server' : (impact.webhooks ?? 0) },
+            { label: translate('console-js.scheduled-tasks-for-the-org-skipped', 'Scheduled tasks for the org skipped'), value: this.legacy ? 'not on this server' : 'all' },
         ];
     }
 
@@ -273,7 +277,11 @@ export default class AdminOrganizationsFlowsComponent extends Component {
                 case 'suspend':
                     if (this.legacy) {
                         await this.fetch.patch(`companies/${uuid}/status`, { status: 'suspended' });
-                        return { title: `${this.name} suspended`, lines: [{ label: 'Suspended', value: at }], legacy: true };
+                        return {
+                            title: translate('console-js.this-suspended', '{this} suspended', { this: this.name }),
+                            lines: [{ label: translate('console-js.suspended', 'Suspended'), value: at }],
+                            legacy: true,
+                        };
                     } else {
                         const response = await this.fetch.post(
                             `admin/organizations/${uuid}/suspend`,
@@ -281,11 +289,11 @@ export default class AdminOrganizationsFlowsComponent extends Component {
                             options
                         );
                         return {
-                            title: `${this.name} suspended`,
+                            title: translate('console-js.this-suspended', '{this} suspended', { this: this.name }),
                             lines: [
-                                { label: 'Members signed out', value: this.signOut ? this.members_count : 'No' },
-                                { label: 'Owner emailed', value: this.emailOwner ? at : 'No' },
-                                { label: 'API keys', value: `403 since ${format(new Date(), 'HH:mm')}` },
+                                { label: translate('console-js.members-signed-out', 'Members signed out'), value: this.signOut ? this.members_count : 'No' },
+                                { label: translate('console-js.owner-emailed', 'Owner emailed'), value: this.emailOwner ? at : 'No' },
+                                { label: translate('console-js.api-keys', 'API keys'), value: `403 since ${format(new Date(), 'HH:mm')}` },
                             ],
                             audit: response?.audit_log,
                         };
@@ -293,10 +301,18 @@ export default class AdminOrganizationsFlowsComponent extends Component {
                 case 'unsuspend':
                     if (this.legacy) {
                         await this.fetch.patch(`companies/${uuid}/status`, { status: 'active' });
-                        return { title: `${this.name} restored`, lines: [{ label: 'Active again', value: at }], legacy: true };
+                        return {
+                            title: translate('console-js.this-restored', '{this} restored', { this: this.name }),
+                            lines: [{ label: translate('console-js.active-again', 'Active again'), value: at }],
+                            legacy: true,
+                        };
                     } else {
                         const response = await this.fetch.post(`admin/organizations/${uuid}/unsuspend`, { reason: this.finalReason || null }, options);
-                        return { title: `${this.name} restored`, lines: [{ label: 'Active again', value: at }], audit: response?.audit_log };
+                        return {
+                            title: translate('console-js.this-restored', '{this} restored', { this: this.name }),
+                            lines: [{ label: translate('console-js.active-again', 'Active again'), value: at }],
+                            audit: response?.audit_log,
+                        };
                     }
                 case 'archive': {
                     const response = await this.fetch.post(
@@ -305,26 +321,37 @@ export default class AdminOrganizationsFlowsComponent extends Component {
                         options
                     );
                     return {
-                        title: `${this.name} archived`,
+                        title: translate('console-js.this-archived', '{this} archived', { this: this.name }),
                         lines: [
-                            { label: 'Purge', value: response?.organization?.purge_at ? format(new Date(response.organization.purge_at), 'd MMM yyyy') : this.purgeDate },
-                            { label: 'Owner emailed', value: this.emailOwner ? at : 'No' },
+                            {
+                                label: translate('console-js.purge', 'Purge'),
+                                value: response?.organization?.purge_at ? format(new Date(response.organization.purge_at), 'd MMM yyyy') : this.purgeDate,
+                            },
+                            { label: translate('console-js.owner-emailed', 'Owner emailed'), value: this.emailOwner ? at : 'No' },
                         ],
                         audit: response?.audit_log,
                     };
                 }
                 case 'restore': {
                     const response = await this.fetch.post(`admin/organizations/${uuid}/restore`, { reason: this.finalReason || null }, options);
-                    return { title: `${this.name} restored from archive`, lines: [{ label: 'Active again', value: at }], audit: response?.audit_log };
+                    return {
+                        title: translate('console-js.this-restored-from-archive', '{this} restored from archive', { this: this.name }),
+                        lines: [{ label: translate('console-js.active-again', 'Active again'), value: at }],
+                        audit: response?.audit_log,
+                    };
                 }
                 case 'cancel-deletion': {
                     const response = await this.fetch.post(`admin/organizations/${uuid}/cancel-deletion`, { reason: this.finalReason || 'Cancelled by an admin' }, options);
-                    return { title: `Deletion of ${this.name} cancelled`, lines: [{ label: 'Schedule cleared', value: at }], audit: response?.audit_log };
+                    return {
+                        title: translate('console-js.deletion-of-this-cancelled', 'Deletion of {this} cancelled', { this: this.name }),
+                        lines: [{ label: translate('console-js.schedule-cleared', 'Schedule cleared'), value: at }],
+                        audit: response?.audit_log,
+                    };
                 }
                 case 'limits': {
                     const response = await this.fetch.put(`admin/organizations/${uuid}/limits`, { limits: this.limitDraft, reason: this.finalReason, email_owner: this.emailOwner }, options);
                     return {
-                        title: `Limits of ${this.name} changed`,
+                        title: translate('console-js.limits-of-this-changed', 'Limits of {this} changed', { this: this.name }),
                         lines: Object.entries(this.limitDraft).map(([key, value]) => ({ label: key, value: value ?? 'No limit' })),
                         audit: response?.audit_log,
                     };
@@ -332,7 +359,10 @@ export default class AdminOrganizationsFlowsComponent extends Component {
                 case 'transfer': {
                     const newOwner = this.newOwner;
                     await this.fetch.post(`companies/${uuid}/transfer-ownership`, { newOwner: newOwner.uuid ?? newOwner.id });
-                    return { title: `${newOwner.name} now owns ${this.name}`, lines: [{ label: 'Previous owner', value: this.owner?.name ?? '—' }] };
+                    return {
+                        title: translate('console-js.newowner-now-owns-this', '{newOwner} now owns {this}', { newOwner: newOwner.name, this: this.name }),
+                        lines: [{ label: translate('console-js.previous-owner', 'Previous owner'), value: this.owner?.name ?? '—' }],
+                    };
                 }
                 case 'impersonate':
                     return await this.impersonate(token);
@@ -360,7 +390,7 @@ export default class AdminOrganizationsFlowsComponent extends Component {
         } else {
             await this.adminImpersonation.begin(response.token, { name: this.owner?.name, expiresAt: response.impersonation?.expires_at });
         }
-        return { title: `Impersonating ${this.owner?.name}`, lines: [] };
+        return { title: translate('console-js.impersonating-owner', 'Impersonating {owner}', { owner: this.owner?.name }), lines: [] };
     }
 
     @action close(result) {

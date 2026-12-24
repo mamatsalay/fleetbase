@@ -2,6 +2,7 @@ import ConfigureFilesystemComponent from '../configure/filesystem';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const DISKS = {
     local: 'Local (server disk)',
@@ -89,7 +90,7 @@ export default class AdminStorageSettingsComponent extends ConfigureFilesystemCo
     }
 
     get diskSub() {
-        return DISK_SUBS[this.driver] ?? 'Where uploaded files are kept';
+        return DISK_SUBS[this.driver] ?? translate('console-js.where-uploaded-files-are-kept', 'Where uploaded files are kept');
     }
 
     get fields() {
@@ -110,7 +111,12 @@ export default class AdminStorageSettingsComponent extends ConfigureFilesystemCo
             return null;
         }
         const passed = this.testResponse.status !== 'error';
-        return { passed, label: passed ? 'Passed' : 'Failed', tone: passed ? 'ok' : 'crit', message: this.testResponse.message };
+        return {
+            passed,
+            label: passed ? translate('console-js.passed', 'Passed') : translate('console-js.failed', 'Failed'),
+            tone: passed ? 'ok' : 'crit',
+            message: this.testResponse.message,
+        };
     }
 
     get changes() {
@@ -146,7 +152,7 @@ export default class AdminStorageSettingsComponent extends ConfigureFilesystemCo
         try {
             this.testResponse = yield this.fetch.post('settings/test-filesystem-config', { disk });
         } catch (error) {
-            this.testResponse = { status: 'error', message: error?.message ?? 'The test could not run.' };
+            this.testResponse = { status: 'error', message: error?.message ?? translate('console-js.the-test-could-not-run', 'The test could not run.') };
         }
         this.testedDisk = disk;
     }
@@ -165,7 +171,7 @@ export default class AdminStorageSettingsComponent extends ConfigureFilesystemCo
                 gcsBucket: this.gcsBucket,
             });
             this.snapshot();
-            this.notifications.success('Filesystem configuration saved.');
+            this.notifications.success(translate('console-js.filesystem-configuration-saved', 'Filesystem configuration saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

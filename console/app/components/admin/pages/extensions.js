@@ -6,6 +6,7 @@ import { getOwner } from '@ember/application';
 import { CORE_GROUPS } from '../../../services/admin-navigation';
 import { task } from 'ember-concurrency';
 import { taskState } from '../../../utils/admin/operations';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const NAMES = {
     fleetops: 'Fleet-Ops',
@@ -103,7 +104,7 @@ function slotLabel(registry, pages) {
     const groupTitle = CORE_GROUPS.find((entry) => entry.slug === group)?.title;
     const pageTitle = pages.find((entry) => entry.group === group && (entry.view === page || entry.id === page))?.title;
     if (group === 'organization') {
-        return `Organization sheet › ${page}`;
+        return translate('console-js.organization-sheet-page', 'Organization sheet › {page}', { page });
     }
     if (group === 'dashboard') {
         return 'Overview';
@@ -162,7 +163,7 @@ export default class AdminPagesExtensionsComponent extends Component {
                     version: extension.version ?? '—',
                     pages: ownPages.map((page) => ({ ...page, path: [this.#groupTitle(page), page.title].filter(Boolean).join(' › ') })),
                     sections,
-                    summary: summary || 'Nothing in admin',
+                    summary: summary || translate('console-js.nothing-in-admin', 'Nothing in admin'),
                     health: extensionHealth(extension.name, this.health),
                 };
             })

@@ -3,12 +3,33 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const FILTERS = [
-    { id: 'all', label: 'Everything' },
-    { id: 'sign_in', label: 'Sign-ins' },
-    { id: 'security', label: 'Security' },
-    { id: 'admin', label: 'Admin actions' },
+    {
+        id: 'all',
+        get label() {
+            return translate('console-js.everything', 'Everything');
+        },
+    },
+    {
+        id: 'sign_in',
+        get label() {
+            return translate('console-js.sign-ins', 'Sign-ins');
+        },
+    },
+    {
+        id: 'security',
+        get label() {
+            return translate('console-js.security', 'Security');
+        },
+    },
+    {
+        id: 'admin',
+        get label() {
+            return translate('console-js.admin-actions', 'Admin actions');
+        },
+    },
 ];
 
 /** U4: the person's trail (`admin/users/{id}/activity`, core-api #359). */

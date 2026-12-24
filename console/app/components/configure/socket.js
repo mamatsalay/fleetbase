@@ -5,12 +5,28 @@ import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { format } from 'date-fns';
 import { formatDateTime } from '../admin/database-backups';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** The socket auth modes, as the select offers them. */
 export const MODES = [
-    { value: 'off', label: 'Off: tokens are verified, nothing is denied' },
-    { value: 'log', label: 'Log: would-be denials are logged, nothing is denied' },
-    { value: 'enforce', label: 'Enforce: unauthorized subscriptions and client publishing are refused' },
+    {
+        value: 'off',
+        get label() {
+            return translate('console-js.off-tokens-are-verified-nothing-is-denied', 'Off: tokens are verified, nothing is denied');
+        },
+    },
+    {
+        value: 'log',
+        get label() {
+            return translate('console-js.log-would-be-denials-are-logged-nothing', 'Log: would-be denials are logged, nothing is denied');
+        },
+    },
+    {
+        value: 'enforce',
+        get label() {
+            return translate('console-js.enforce-unauthorized-subscriptions-and-client-pu', 'Enforce: unauthorized subscriptions and client publishing are refused');
+        },
+    },
 ];
 
 /** The settings an administrator can override; each falls back to the environment when null. */
@@ -223,7 +239,9 @@ export default class ConfigureSocketComponent extends Component {
             // rawError keeps the API's `code` (e.g. key_missing) on the rejection.
             const response = yield this.fetch.post('settings/socket', payload, { rawError: true });
             this.apply(response);
-            this.notifications.success('Socket settings saved. The socket server applies them within about 30 seconds.');
+            this.notifications.success(
+                translate('console-js.socket-settings-saved-the-socket-server-applies', 'Socket settings saved. The socket server applies them within about 30 seconds.')
+            );
         } catch (error) {
             this.saveFailed(error);
         }
@@ -294,9 +312,9 @@ export default class ConfigureSocketComponent extends Component {
         }
 
         this.modalsManager.confirm({
-            title: 'Enforce socket authentication?',
+            title: translate('console-js.enforce-socket-authentication', 'Enforce socket authentication?'),
             body: ENFORCE_WARNING,
-            acceptButtonText: 'Save and enforce',
+            acceptButtonText: translate('console-js.save-and-enforce', 'Save and enforce'),
             acceptButtonScheme: 'danger',
             confirm: async (modal) => {
                 modal.startLoading();

@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { formatWhen, formatDay, formatAge, formatBytes, ageMs, toDate, taskState, newestStart, heartbeatStatus, STATUS_TONES, BACKUP_INTERVALS } from '../../utils/admin/operations';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const MAIL_DRIVERS = { ses: 'Amazon SES', smtp: 'SMTP', mailgun: 'Mailgun', postmark: 'Postmark', sendgrid: 'SendGrid', log: 'Log only', array: 'Discarded' };
 
@@ -114,12 +115,12 @@ export default class AdminOverviewComponent extends Component {
         const age = formatAge(newest, this.now);
         return {
             key: 'scheduler',
-            title: 'Scheduler',
+            title: translate('console-js.scheduler', 'Scheduler'),
             detail: newest ? `last run ${formatWhen(newest)} · ${age}` : 'no task has run yet',
             status,
-            label: status === 'ok' ? 'OK' : status === 'unknown' ? 'Unknown' : 'Stale',
+            label: status === 'ok' ? 'OK' : status === 'unknown' ? translate('console-js.unknown', 'Unknown') : translate('console-js.stale', 'Stale'),
             tone: STATUS_TONES[status],
-            action: { label: 'Open jobs', ...DESTINATIONS.jobs },
+            action: { label: translate('console-js.open-jobs', 'Open jobs'), ...DESTINATIONS.jobs },
         };
     }
 
@@ -132,12 +133,12 @@ export default class AdminOverviewComponent extends Component {
         const recent = Number(metric.sparkline?.data?.[1] ?? 0);
         return {
             key: 'failed_jobs',
-            title: 'Failed jobs',
+            title: translate('console-js.failed-jobs', 'Failed jobs'),
             detail: `${total.toLocaleString()} · ${recent.toLocaleString()} in 30 days`,
             status: total > 0 ? 'critical' : 'ok',
-            label: total > 0 ? total.toLocaleString() : 'None',
+            label: total > 0 ? total.toLocaleString() : translate('console-js.none', 'None'),
             tone: total > 0 ? 'crit' : 'ok',
-            action: total > 0 ? { label: 'Review', ...DESTINATIONS.failedJobs } : null,
+            action: total > 0 ? { label: translate('console-js.review', 'Review'), ...DESTINATIONS.failedJobs } : null,
         };
     }
 
@@ -145,13 +146,13 @@ export default class AdminOverviewComponent extends Component {
         const driver = this.diagnostic('Queue');
         return {
             key: 'queue',
-            title: 'Queue',
+            title: translate('console-js.queue', 'Queue'),
             detail: `${driver ?? 'not configured'} · worker heartbeat unknown`,
             status: driver ? 'unknown' : 'critical',
-            label: driver ? 'Unknown' : 'Missing',
+            label: driver ? translate('console-js.unknown', 'Unknown') : translate('console-js.missing', 'Missing'),
             tone: driver ? 'warn' : 'crit',
             pending: true,
-            action: { label: 'Set up', ...DESTINATIONS.infrastructure },
+            action: { label: translate('console-js.set-up', 'Set up'), ...DESTINATIONS.infrastructure },
         };
     }
 
@@ -184,18 +185,19 @@ export default class AdminOverviewComponent extends Component {
               : 'no backup has succeeded yet';
         return {
             key: 'backups',
-            title: 'Backups',
+            title: translate('console-js.backups', 'Backups'),
             detail,
             status,
-            label: status === 'ok' ? 'OK' : !settings.enabled ? 'Off' : (formatAge(lastGood, this.now) ?? 'Never'),
+            label: status === 'ok' ? 'OK' : !settings.enabled ? translate('console-js.off', 'Off') : (formatAge(lastGood, this.now) ?? translate('console-js.never', 'Never')),
             tone: STATUS_TONES[status],
-            action: { label: 'Run now', run: 'backup' },
+            isOff: !settings.enabled,
+            action: { label: translate('console-js.run-now', 'Run now'), run: 'backup' },
         };
     }
 
     get mailCheck() {
         const driver = this.diagnostic('Mail');
-        return this.configCheck('mail', 'Mail', driver ? (MAIL_DRIVERS[driver] ?? driver) : null, { label: 'Send test', ...DESTINATIONS.messaging });
+        return this.configCheck('mail', 'Mail', driver ? (MAIL_DRIVERS[driver] ?? driver) : null, { label: translate('console-js.send-test', 'Send test'), ...DESTINATIONS.messaging });
     }
 
     get storageCheck() {
@@ -214,24 +216,24 @@ export default class AdminOverviewComponent extends Component {
         if (status.checked === false) {
             return {
                 key: 'updates',
-                title: 'Updates',
+                title: translate('console-js.updates', 'Updates'),
                 detail: `${status.current ?? '—'} · not checked`,
                 status: 'unknown',
-                label: 'Not checked',
+                label: translate('console-js.not-checked', 'Not checked'),
                 tone: 'neutral',
-                action: { label: 'Check', ...DESTINATIONS.updates },
+                action: { label: translate('console-js.check', 'Check'), ...DESTINATIONS.updates },
             };
         }
         const security = status.security || status.level === 'critical';
         const available = status.update_available;
         return {
             key: 'updates',
-            title: 'Updates',
+            title: translate('console-js.updates', 'Updates'),
             detail: available ? `${status.current} · ${status.latest} available` : `${status.current} · latest`,
             status: security ? 'critical' : status.unsupported ? 'warning' : 'ok',
-            label: security ? 'Security fix' : available ? 'Update' : 'Current',
+            label: security ? translate('console-js.security-fix', 'Security fix') : available ? translate('console-js.update', 'Update') : translate('console-js.current', 'Current'),
             tone: security ? 'crit' : status.unsupported ? 'warn' : available ? 'info' : 'ok',
-            action: available ? { label: 'Open', ...DESTINATIONS.updates } : null,
+            action: available ? { label: translate('console-js.open', 'Open'), ...DESTINATIONS.updates } : null,
         };
     }
 
@@ -242,7 +244,7 @@ export default class AdminOverviewComponent extends Component {
             title,
             detail: value ? `${value} · configured` : 'not configured',
             status: value ? 'unknown' : 'critical',
-            label: value ? 'Configured' : 'Missing',
+            label: value ? translate('console-js.configured', 'Configured') : translate('console-js.missing', 'Missing'),
             tone: value ? 'neutral' : 'crit',
             pending: Boolean(value),
             action,
@@ -262,35 +264,55 @@ export default class AdminOverviewComponent extends Component {
             const newest = newestStart(this.tasks);
             items.push({
                 id: 'scheduler',
-                text: newest ? `Scheduler has not run for ${formatAge(newest, this.now)}` : 'The scheduler has never run',
-                action: { label: 'Open', ...DESTINATIONS.jobs },
+                text: newest
+                    ? translate('console-js.scheduler-has-not-run-for-formatage', 'Scheduler has not run for {formatAge}', { formatAge: formatAge(newest, this.now) })
+                    : translate('console-js.the-scheduler-has-never-run', 'The scheduler has never run'),
+                action: { label: translate('console-js.open', 'Open'), ...DESTINATIONS.jobs },
             });
         }
         const backups = this.checks.find((check) => check.key === 'backups');
         if (backups && backups.status !== 'ok' && backups.status !== 'unknown') {
             items.push({
                 id: 'backups',
-                text: backups.label === 'Off' ? 'Scheduled backups are off' : `No successful backup for ${backups.label}`,
-                action: { label: 'Open', ...DESTINATIONS.backups },
+                text: backups.isOff
+                    ? translate('console-js.scheduled-backups-are-off', 'Scheduled backups are off')
+                    : translate('console-js.no-successful-backup-for-backups', 'No successful backup for {backups}', { backups: backups.label }),
+                action: { label: translate('console-js.open', 'Open'), ...DESTINATIONS.backups },
             });
         }
         for (const check of this.checks) {
             if (['scheduler', 'backups', 'failed_jobs', 'queue'].includes(check.key) || !(check.status === 'critical' || check.status === 'warning')) {
                 continue;
             }
-            items.push({ id: check.key, text: `${check.title}: ${check.detail}`, action: check.action ? { ...check.action, label: check.action.label ?? 'Open' } : null });
+            items.push({
+                id: check.key,
+                text: `${check.title}: ${check.detail}`,
+                action: check.action ? { ...check.action, label: check.action.label ?? translate('console-js.open', 'Open') } : null,
+            });
         }
         for (const risk of this.risks) {
             const reason = { 'Incomplete onboarding': 'has not finished onboarding', 'Missing owner': 'has no owner', 'Status review': 'needs a status review' }[risk.value] ?? risk.value;
-            items.push({ id: `org-${risk.description}`, text: `${risk.title} ${reason}`, action: { label: 'Open', route: risk.route, models: risk.routeModels } });
+            items.push({
+                id: `org-${risk.description}`,
+                text: `${risk.title} ${reason}`,
+                action: { label: translate('console-js.open', 'Open'), route: risk.route, models: risk.routeModels },
+            });
         }
         for (const gap of this.gaps) {
-            items.push({ id: `gap-${gap.title}`, text: `${gap.title} is not configured`, action: { label: 'Fix', ...DESTINATIONS.infrastructure } });
+            items.push({
+                id: `gap-${gap.title}`,
+                text: translate('console-js.title-is-not-configured', '{title} is not configured', { title: gap.title }),
+                action: { label: translate('console-js.fix', 'Fix'), ...DESTINATIONS.infrastructure },
+            });
         }
         const purges = this.tasks.filter((task) => String(task.name).startsWith('purge:') && taskState(task, this.now).id === 'stale');
         if (purges.length) {
             const newest = newestStart(purges);
-            items.push({ id: 'purges', text: `Purge jobs last ran ${formatDay(newest)}: logs are not trimmed`, action: { label: 'Open', ...DESTINATIONS.jobs } });
+            items.push({
+                id: 'purges',
+                text: translate('console-js.purge-jobs-last-ran-formatday-logs-are', 'Purge jobs last ran {formatDay}: logs are not trimmed', { formatDay: formatDay(newest) }),
+                action: { label: translate('console-js.open', 'Open'), ...DESTINATIONS.jobs },
+            });
         }
         return items;
     }
@@ -299,10 +321,22 @@ export default class AdminOverviewComponent extends Component {
     updateBadges() {
         const problems = this.problems;
         const critical = problems.some((check) => check.status === 'critical');
-        this.adminNavigation.setBadge('overview', problems.length ? { count: problems.length, tone: critical ? 'crit' : 'warn', title: `${problems.length} checks need attention` } : null);
+        this.adminNavigation.setBadge(
+            'overview',
+            problems.length
+                ? {
+                      count: problems.length,
+                      tone: critical ? 'crit' : 'warn',
+                      title: translate('console-js.count-checks-need-attention', '{count} checks need attention', { count: problems.length }),
+                  }
+                : null
+        );
         const scheduler = this.checks.find((check) => check.key === 'scheduler');
         const stale = scheduler && (scheduler.status === 'critical' || scheduler.status === 'warning');
-        this.adminNavigation.setBadge('jobs-and-schedule', stale ? { count: '!', tone: 'crit', title: 'The scheduler is not running' } : null);
+        this.adminNavigation.setBadge(
+            'jobs-and-schedule',
+            stale ? { count: '!', tone: 'crit', title: translate('console-js.the-scheduler-is-not-running', 'The scheduler is not running') } : null
+        );
     }
 
     @task *load() {
@@ -339,7 +373,7 @@ export default class AdminOverviewComponent extends Component {
     @task *runBackup() {
         try {
             yield this.fetch.post('database-backups/run', {});
-            this.notifications.success('Backup queued. It runs in the background; Backups shows its progress.');
+            this.notifications.success(translate('console-js.backup-queued-it-runs-in-the-background-2', 'Backup queued. It runs in the background; Backups shows its progress.'));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -378,12 +412,12 @@ function minutesAgo(minutes) {
         return 'just now';
     }
     if (minutes < 60) {
-        return `${Math.round(minutes)} min ago`;
+        return translate('console-js.round-min-ago', '{round} min ago', { round: Math.round(minutes) });
     }
     if (minutes < 48 * 60) {
         return `${Math.round(minutes / 60)} h ago`;
     }
-    return `${Math.round(minutes / 1440)} days ago`;
+    return translate('console-js.round-days-ago', '{round} days ago', { round: Math.round(minutes / 1440) });
 }
 
 /** A live check's metric (`{ label, value, unit }`, or a plain value) as one short line: "Latency 12 ms". */

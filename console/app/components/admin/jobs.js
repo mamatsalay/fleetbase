@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
 import { heartbeatStatus } from '../../utils/admin/operations';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * MA2: Jobs and schedule. The schedule monitor with a heartbeat, a stale state
@@ -22,9 +23,9 @@ export default class AdminJobsComponent extends Component {
 
     get tabs() {
         return [
-            { id: 'schedule', label: 'Scheduled tasks', count: this.args.tasks?.length || null },
-            { id: 'failed', label: 'Failed jobs', count: this.failedCount ? this.failedCount.toLocaleString() : null },
-            { id: 'queues', label: 'Queues' },
+            { id: 'schedule', label: translate('console-js.scheduled-tasks', 'Scheduled tasks'), count: this.args.tasks?.length || null },
+            { id: 'failed', label: translate('console-js.failed-jobs', 'Failed jobs'), count: this.failedCount ? this.failedCount.toLocaleString() : null },
+            { id: 'queues', label: translate('console-js.queues', 'Queues') },
         ];
     }
 
@@ -43,6 +44,9 @@ export default class AdminJobsComponent extends Component {
     updateBadge() {
         const status = heartbeatStatus(this.args.tasks ?? []);
         const stale = status === 'warning' || status === 'critical';
-        this.adminNavigation.setBadge('jobs-and-schedule', stale ? { count: '!', tone: 'crit', title: 'The scheduler is not running' } : null);
+        this.adminNavigation.setBadge(
+            'jobs-and-schedule',
+            stale ? { count: '!', tone: 'crit', title: translate('console-js.the-scheduler-is-not-running', 'The scheduler is not running') } : null
+        );
     }
 }

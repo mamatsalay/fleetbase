@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
 import { format, isPast } from 'date-fns';
 import { mask } from '../../users/sheet';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** OS1: anything pending first, the figures, the owner, and moderation. */
 export default class AdminOrganizationsSheetOverviewComponent extends Component {
@@ -19,11 +20,16 @@ export default class AdminOrganizationsSheetOverviewComponent extends Component 
         const customers = usage.customers_count;
         const staff = users !== undefined && customers !== undefined ? Math.max(0, users - customers) : null;
         return [
-            { key: 'users', label: 'Users', value: users, sub: staff !== null ? `${staff} staff · ${customers} customers` : null },
-            { key: 'drivers', label: 'Drivers', value: usage.drivers_count },
-            { key: 'orders', label: 'Orders', value: usage.orders_count, sub: 'all time' },
-            { key: 'api', label: 'API requests', value: usage.api_requests_count, sub: 'all time' },
-            { key: 'webhooks', label: 'Webhooks', value: usage.webhook_callbacks_count },
+            {
+                key: 'users',
+                label: translate('console-js.users', 'Users'),
+                value: users,
+                sub: staff !== null ? translate('console-js.staff-staff-customers-customers', '{staff} staff · {customers} customers', { staff, customers }) : null,
+            },
+            { key: 'drivers', label: translate('console-js.drivers', 'Drivers'), value: usage.drivers_count },
+            { key: 'orders', label: translate('console-js.orders', 'Orders'), value: usage.orders_count, sub: 'all time' },
+            { key: 'api', label: translate('console-js.api-requests', 'API requests'), value: usage.api_requests_count, sub: 'all time' },
+            { key: 'webhooks', label: translate('console-js.webhooks', 'Webhooks'), value: usage.webhook_callbacks_count },
         ].map((figure) => ({ ...figure, value: figure.value ?? '—' }));
     }
 
@@ -45,7 +51,7 @@ export default class AdminOrganizationsSheetOverviewComponent extends Component 
         const status = this.args.status;
         const members = this.args.usage?.users_count ?? this.args.organization?.users_count ?? 0;
         if (status?.key === 'suspended') {
-            return 'Suspended · members cannot sign in and API keys answer 403';
+            return translate('console-js.suspended-members-cannot-sign-in-and-api', 'Suspended · members cannot sign in and API keys answer 403');
         }
         if (status?.key === 'archived') {
             return `${status.label} · restore before the purge to bring everything back`;

@@ -5,6 +5,7 @@ import { action } from '@ember/object';
 import { next } from '@ember/runloop';
 import { task } from 'ember-concurrency';
 import errorText from '../../utils/error-text';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class OnboardingVerifyEmailComponent extends Component {
     @service('session') authSession;
@@ -49,10 +50,10 @@ export default class OnboardingVerifyEmailComponent extends Component {
         try {
             const { status, token } = yield this.fetch.post('onboard/verify-email', { session: this.session, code: this.code });
             if (status === 'ok') {
-                this.notifications.success('Email successfully verified!');
+                this.notifications.success(translate('console-js.email-successfully-verified', 'Email successfully verified!'));
 
                 if (token) {
-                    this.notifications.info('Welcome to Fleetbase!');
+                    this.notifications.info(translate('console-js.welcome-to-fleetbase', 'Welcome to Fleetbase!'));
                     this.authSession.manuallyAuthenticate(token);
 
                     return this.router.transitionTo('console');

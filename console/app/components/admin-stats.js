@@ -1,13 +1,38 @@
 import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** The figures the stats row shows, as `metrics/admin/kpis/{slug}` names them. */
 export const ADMIN_STATS = [
-    { slug: 'organizations-total', label: 'Organizations', detail: 'new' },
-    { slug: 'users-total', label: 'Users', detail: 'new' },
-    { slug: 'failed-jobs', label: 'Failed jobs', detail: 'failed' },
-    { slug: 'organizations-attention', label: 'Pending attention', detail: 'onboarding' },
+    {
+        slug: 'organizations-total',
+        get label() {
+            return translate('console-js.organizations', 'Organizations');
+        },
+        detail: 'new',
+    },
+    {
+        slug: 'users-total',
+        get label() {
+            return translate('console-js.users', 'Users');
+        },
+        detail: 'new',
+    },
+    {
+        slug: 'failed-jobs',
+        get label() {
+            return translate('console-js.failed-jobs', 'Failed jobs');
+        },
+        detail: 'failed',
+    },
+    {
+        slug: 'organizations-attention',
+        get label() {
+            return translate('console-js.pending-attention', 'Pending attention');
+        },
+        detail: 'onboarding',
+    },
 ];
 
 const number = new Intl.NumberFormat();
@@ -15,7 +40,7 @@ const number = new Intl.NumberFormat();
 /** What a KPI reads as on its card: its value, a line under it and a tone. */
 export function statCard(stat, metric) {
     if (!metric) {
-        return { ...stat, value: '—', note: 'Unavailable', tone: 'neutral' };
+        return { ...stat, value: '—', note: translate('console-js.unavailable', 'Unavailable'), tone: 'neutral' };
     }
 
     const current = Number(metric.sparkline?.data?.[1] ?? 0);

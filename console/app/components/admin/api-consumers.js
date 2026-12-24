@@ -4,6 +4,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { format, formatDistanceToNowStrict, parseISO } from 'date-fns';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export const WINDOWS = [
     { value: 5, label: '5m' },
@@ -24,11 +25,36 @@ const WINDOW_DESCRIPTIONS = {
 };
 
 export const CONSUMER_TYPES = {
-    api_key: { label: 'API key', icon: 'key' },
-    token: { label: 'Access token', icon: 'id-badge' },
-    user: { label: 'User', icon: 'user' },
-    ip: { label: 'Anonymous', icon: 'globe' },
-    unknown: { label: 'Unrecognized', icon: 'circle-question' },
+    api_key: {
+        get label() {
+            return translate('console-js.api-key', 'API key');
+        },
+        icon: 'key',
+    },
+    token: {
+        get label() {
+            return translate('console-js.access-token', 'Access token');
+        },
+        icon: 'id-badge',
+    },
+    user: {
+        get label() {
+            return translate('console-js.user', 'User');
+        },
+        icon: 'user',
+    },
+    ip: {
+        get label() {
+            return translate('console-js.anonymous', 'Anonymous');
+        },
+        icon: 'globe',
+    },
+    unknown: {
+        get label() {
+            return translate('console-js.unrecognized', 'Unrecognized');
+        },
+        icon: 'circle-question',
+    },
 };
 
 function number(value) {
@@ -74,13 +100,13 @@ export default class AdminApiConsumersComponent extends Component {
 
     get consumers() {
         return (this.data?.consumers ?? []).map((consumer) => {
-            const type = CONSUMER_TYPES[consumer.type] ?? { label: consumer.type ?? 'Unknown', icon: 'circle-question' };
+            const type = CONSUMER_TYPES[consumer.type] ?? { label: consumer.type ?? translate('console-js.unknown', 'Unknown'), icon: 'circle-question' };
             const isUnlimited = consumer.limit === null || consumer.limit === undefined;
             const lastSeen = parseDate(consumer.last_seen_at);
 
             return {
                 ...consumer,
-                label: consumer.label ?? 'Unknown',
+                label: consumer.label ?? translate('console-js.unknown', 'Unknown'),
                 typeLabel: type.label,
                 typeIcon: type.icon,
                 isUnlimited,
@@ -134,11 +160,17 @@ export default class AdminApiConsumersComponent extends Component {
         const unit = this.isMinuteGranularity ? 'min' : 'hour';
 
         return [
-            { key: 'requests', label: 'Requests', value: number(data.total_requests) },
-            { key: 'throttled', label: 'Throttled (429)', value: number(data.total_throttled), hint: `${this.throttledRate}%`, isAlert: (data.total_throttled ?? 0) > 0 },
-            { key: 'peak', label: `Peak / ${unit}`, value: number(this.peak) },
-            { key: 'consumers', label: 'Consumers', value: number(data.consumer_count) },
-            { key: 'limit', label: 'Default limit', value: number(data.default_limit), hint: `/ ${data.decay_minutes ?? 1}m per consumer` },
+            { key: 'requests', label: translate('console-js.requests', 'Requests'), value: number(data.total_requests) },
+            {
+                key: 'throttled',
+                label: translate('console-js.throttled-429', 'Throttled (429)'),
+                value: number(data.total_throttled),
+                hint: `${this.throttledRate}%`,
+                isAlert: (data.total_throttled ?? 0) > 0,
+            },
+            { key: 'peak', label: translate('console-js.peak-unit', 'Peak / {unit}', { unit }), value: number(this.peak) },
+            { key: 'consumers', label: translate('console-js.consumers', 'Consumers'), value: number(data.consumer_count) },
+            { key: 'limit', label: translate('console-js.default-limit', 'Default limit'), value: number(data.default_limit), hint: `/ ${data.decay_minutes ?? 1}m per consumer` },
         ];
     }
 
@@ -160,7 +192,7 @@ export default class AdminApiConsumersComponent extends Component {
                 labels: dates.map((date, index) => (date ? format(date, labelFormat) : String(index))),
                 datasets: [
                     {
-                        label: 'Requests',
+                        label: translate('console-js.requests', 'Requests'),
                         data: series.map((point) => point.hits),
                         borderColor: '#3b82f6',
                         backgroundColor: 'rgba(59, 130, 246, 0.15)',
@@ -171,7 +203,7 @@ export default class AdminApiConsumersComponent extends Component {
                         borderWidth: 2,
                     },
                     {
-                        label: 'Throttled (429)',
+                        label: translate('console-js.throttled-429', 'Throttled (429)'),
                         data: series.map((point) => point.throttled),
                         borderColor: '#f43f5e',
                         backgroundColor: 'rgba(244, 63, 94, 0.15)',
@@ -203,7 +235,7 @@ export default class AdminApiConsumersComponent extends Component {
                         y: {
                             beginAtZero: true,
                             ticks: { precision: 0, font: { size: 10 } },
-                            title: { display: true, text: `Requests / ${unit}`, font: { size: 10 } },
+                            title: { display: true, text: translate('console-js.requests-unit', 'Requests / {unit}', { unit }), font: { size: 10 } },
                         },
                     },
                 },

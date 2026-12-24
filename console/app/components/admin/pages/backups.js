@@ -4,10 +4,21 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { BACKUP_FREQUENCY_LABELS } from '../../../utils/admin/operations';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const TABS = [
-    { id: 'runs', label: 'Runs' },
-    { id: 'settings', label: 'Schedule and storage' },
+    {
+        id: 'runs',
+        get label() {
+            return translate('console-js.runs', 'Runs');
+        },
+    },
+    {
+        id: 'settings',
+        get label() {
+            return translate('console-js.schedule-and-storage', 'Schedule and storage');
+        },
+    },
 ];
 
 /**
@@ -45,7 +56,7 @@ export default class AdminPagesBackupsComponent extends Component {
     get description() {
         const settings = this.settings;
         if (!settings) {
-            return 'Database backups, their schedule and storage, and restore';
+            return translate('console-js.database-backups-their-schedule-and-storage-and', 'Database backups, their schedule and storage, and restore');
         }
         if (!settings.enabled) {
             return ['Scheduled backups off', settings.disk].filter(Boolean).join(' · ');
@@ -70,7 +81,7 @@ export default class AdminPagesBackupsComponent extends Component {
     @task *runNow() {
         try {
             yield this.fetch.post('database-backups/run', {});
-            this.notifications.success('Backup queued. It runs in the background; Refresh shows its progress.');
+            this.notifications.success(translate('console-js.backup-queued-it-runs-in-the-background-3', 'Backup queued. It runs in the background; Refresh shows its progress.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

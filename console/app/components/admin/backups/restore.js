@@ -5,6 +5,7 @@ import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { format } from 'date-fns';
 import { formatWhen, formatDay, formatBytes, toDate } from '../../../utils/admin/operations';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * MR1: restore a backup, as one `Admin::Flow`.
@@ -51,7 +52,7 @@ export default class AdminBackupsRestoreComponent extends Component {
     }
 
     get title() {
-        return `Restore from ${formatWhen(this.run.started_at, { utc: true })}`;
+        return translate('console-js.restore-from-formatwhen', 'Restore from {formatWhen}', { formatWhen: formatWhen(this.run.started_at, { utc: true }) });
     }
 
     get runLine() {
@@ -70,10 +71,14 @@ export default class AdminBackupsRestoreComponent extends Component {
     /** The file check on Choose: running, passed, failed, or left to the restore's own first step. */
     get check() {
         if (this.verify.isRunning) {
-            return { tone: 'info', icon: 'spinner', text: 'Checking the file…' };
+            return { tone: 'info', icon: 'spinner', text: translate('console-js.checking-the-file', 'Checking the file…') };
         }
         if (this.verifyError) {
-            return { tone: 'crit', icon: 'triangle-exclamation', text: `The file could not be checked: ${this.verifyError}` };
+            return {
+                tone: 'crit',
+                icon: 'triangle-exclamation',
+                text: translate('console-js.the-file-could-not-be-checked-verifyerror', 'The file could not be checked: {verifyError}', { verifyError: this.verifyError }),
+            };
         }
         const verification = this.verification;
         if (verification) {
@@ -83,11 +88,21 @@ export default class AdminBackupsRestoreComponent extends Component {
                     verification.tables ? `${verification.tables} tables` : null,
                     verification.app_version ? `from ${verification.app_version}` : null,
                 ].filter(Boolean);
-                return { tone: 'ok', icon: 'circle-check', text: `File checked: it opens and its checksum matches (${parts.join(', ')}).` };
+                return {
+                    tone: 'ok',
+                    icon: 'circle-check',
+                    text: translate('console-js.file-checked-it-opens-and-its-checksum', 'File checked: it opens and its checksum matches ({parts}).', { parts: parts.join(', ') }),
+                };
             }
             return { tone: 'crit', icon: 'triangle-exclamation', text: `The file failed its check: ${(verification.issues ?? []).join('; ') || 'unknown problem'}.` };
         }
-        return { tone: 'warn', icon: 'circle-info', text: `The restore checks the file before anything changes. ${this.adminCapabilities.note('backup_verify')}` };
+        return {
+            tone: 'warn',
+            icon: 'circle-info',
+            text: translate('console-js.the-restore-checks-the-file-before-anything', 'The restore checks the file before anything changes. {note}', {
+                note: this.adminCapabilities.note('backup_verify'),
+            }),
+        };
     }
 
     /** Choose continues once the file is not known to be bad and a new database has a name. */
@@ -110,8 +125,16 @@ export default class AdminBackupsRestoreComponent extends Component {
 
     get confirmNote() {
         return this.isNew
-            ? `${this.database} is restored into a new database, ${this.databaseName.trim()}. This instance keeps running on its own data, in maintenance mode while the file is read.`
-            : `Everything written since ${this.lostSince} is replaced. Everyone is signed out and the API answers 503 until the restore finishes.`;
+            ? translate(
+                  'console-js.database-is-restored-into-a-new-database',
+                  '{database} is restored into a new database, {trim}. This instance keeps running on its own data, in maintenance mode while the file is read.',
+                  { database: this.database, trim: this.databaseName.trim() }
+              )
+            : translate(
+                  'console-js.everything-written-since-lostsince-is-replaced-e',
+                  'Everything written since {lostSince} is replaced. Everyone is signed out and the API answers 503 until the restore finishes.',
+                  { lostSince: this.lostSince }
+              );
     }
 
     @task *verify() {

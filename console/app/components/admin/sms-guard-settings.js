@@ -1,11 +1,27 @@
 import AdminSmsGuardComponent, { toList, toLimit } from './sms-guard';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const MODES = [
-    { label: 'Off', value: 'off' },
-    { label: 'Monitor', value: 'monitor' },
-    { label: 'Enforce', value: 'enforce' },
+    {
+        get label() {
+            return translate('console-js.off', 'Off');
+        },
+        value: 'off',
+    },
+    {
+        get label() {
+            return translate('console-js.monitor', 'Monitor');
+        },
+        value: 'monitor',
+    },
+    {
+        get label() {
+            return translate('console-js.enforce', 'Enforce');
+        },
+        value: 'enforce',
+    },
 ];
 
 /** The save bar's names for each part of the payload. */
@@ -68,8 +84,10 @@ export default class AdminSmsGuardSettingsComponent extends AdminSmsGuardCompone
     }
 
     get modeSub() {
-        if (!this.enabled) return 'Nothing is refused or counted';
-        return this.isMonitoring ? 'Every message goes through; what would be refused is logged' : 'Refuses over-budget messages and pauses abusers';
+        if (!this.enabled) return translate('console-js.nothing-is-refused-or-counted', 'Nothing is refused or counted');
+        return this.isMonitoring
+            ? translate('console-js.every-message-goes-through-what-would-be', 'Every message goes through; what would be refused is logged')
+            : translate('console-js.refuses-over-budget-messages-and-pauses-abusers', 'Refuses over-budget messages and pauses abusers');
     }
 
     get changes() {

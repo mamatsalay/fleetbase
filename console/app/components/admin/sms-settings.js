@@ -2,6 +2,7 @@ import ConfigureServicesComponent from '../configure/services';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** Each provider's fields: `[key, label, { secret, number }]`. */
 const PROVIDER_FIELDS = {
@@ -192,12 +193,12 @@ export default class AdminSmsSettingsComponent extends ConfigureServicesComponen
             return null;
         }
         if (!this.guard.enabled) {
-            return { tone: 'neutral', label: 'Off', sub: 'Off · SMS is not budgeted' };
+            return { tone: 'neutral', label: translate('console-js.off', 'Off'), sub: translate('console-js.off-sms-is-not-budgeted', 'Off · SMS is not budgeted') };
         }
         const mode = this.guard.mode === 'enforce' ? 'Enforcing' : 'Watching only';
         return {
             tone: this.guard.mode === 'enforce' ? 'ok' : 'info',
-            label: this.guard.mode === 'enforce' ? 'Enforce' : 'Monitor',
+            label: this.guard.mode === 'enforce' ? translate('console-js.enforce', 'Enforce') : translate('console-js.monitor', 'Monitor'),
             sub: `${mode} · budgets per destination, IP, organization`,
         };
     }
@@ -345,7 +346,7 @@ export default class AdminSmsSettingsComponent extends ConfigureServicesComponen
                 sentry: { dsn: this.sentryDsn },
             });
             this.snapshot();
-            this.notifications.success('SMS settings saved.');
+            this.notifications.success(translate('console-js.sms-settings-saved', 'SMS settings saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

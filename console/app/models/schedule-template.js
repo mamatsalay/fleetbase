@@ -1,4 +1,5 @@
 import Model, { attr, belongsTo } from '@ember-data/model';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * ScheduleTemplate
@@ -51,6 +52,6 @@ export default class ScheduleTemplateModel extends Model {
         const freq = this.rrule.match(/FREQ=(\w+)/);
         const freqLabel = freq ? freq[1].charAt(0) + freq[1].slice(1).toLowerCase() : '';
         const times = this.start_time && this.end_time ? ` · ${this.start_time}–${this.end_time}` : '';
-        return `${freqLabel} on ${days}${times}`;
+        return translate('console-js.freqlabel-on-days-times', '{freqLabel} on {days}{times}', { freqLabel, days, times });
     }
 }

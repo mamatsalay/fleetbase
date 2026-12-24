@@ -17,6 +17,7 @@ const RUNS = [
     { id: 5, status: 'pending' },
     { id: 6, status: 'mystery' },
     { id: 7 },
+    { id: 8, status: 'queued' },
 ];
 
 module('Integration | Component | admin/backups/runs', function (hooks) {
@@ -60,12 +61,13 @@ module('Integration | Component | admin/backups/runs', function (hooks) {
                 [5, '—', 'Queued', 'neutral', false],
                 [6, '—', 'mystery', 'neutral', false],
                 [7, '—', '—', 'neutral', false],
+                [8, '—', 'Queued', 'neutral', false],
             ]
         );
         const [first, second] = component.rows;
         assert.deepEqual([first.started, first.size, first.took], ['2 Dec 03:28', '2 KB', '1.5 s']);
         assert.strictEqual(second.statusTitle, 'disk full');
-        assert.dom('[data-test-backup-run]').exists({ count: 7 });
+        assert.dom('[data-test-backup-run]').exists({ count: 8 });
         assert.dom('[data-test-backup-download="1"]').isDisabled();
         assert.dom('[data-test-backup-verify="1"]').isDisabled();
         assert.dom('[data-test-backup-restore="1"]').isDisabled();

@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConfigureQueueComponent extends Component {
     @service fetch;
@@ -70,7 +71,7 @@ export default class ConfigureQueueComponent extends Component {
                 },
             })
             .then(() => {
-                this.notifications.success('Queue configuration saved.');
+                this.notifications.success(translate('console-js.queue-configuration-saved', 'Queue configuration saved.'));
             })
             .finally(() => {
                 this.isLoading = false;

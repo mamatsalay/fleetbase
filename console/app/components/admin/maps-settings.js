@@ -2,6 +2,7 @@ import ConfigureServicesComponent from '../configure/services';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Platform › Maps and routing, core part (PS2): the Google Maps key and
@@ -22,7 +23,7 @@ export default class AdminMapsSettingsComponent extends ConfigureServicesCompone
 
     get maskedKey() {
         const key = this.googleMapsApiKey ?? '';
-        return key ? `set · ••••${key.slice(-4)}` : 'Not set';
+        return key ? `set · ••••${key.slice(-4)}` : translate('console-js.not-set', 'Not set');
     }
 
     get changes() {
@@ -66,7 +67,7 @@ export default class AdminMapsSettingsComponent extends ConfigureServicesCompone
                 sentry: { dsn: this.sentryDsn },
             });
             this.snapshot();
-            this.notifications.success('Map settings saved.');
+            this.notifications.success(translate('console-js.map-settings-saved', 'Map settings saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

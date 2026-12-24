@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConfigureServicesComponent extends Component {
     @service fetch;
@@ -32,7 +33,7 @@ export default class ConfigureServicesComponent extends Component {
     @tracked sms = null;
     @tracked smsSelectedProvider = 'twilio';
     @tracked smsTestPhone = null;
-    @tracked smsTestMessage = 'This is a Fleetbase SMS test.';
+    @tracked smsTestMessage = translate('console-js.this-is-a-fleetbase-sms-test', 'This is a Fleetbase SMS test.');
     @tracked smsTestResponse;
     @tracked customHttpHeadersText = '{}';
     @tracked customHttpQueryParamsText = '{}';

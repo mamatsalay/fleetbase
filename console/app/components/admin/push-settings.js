@@ -2,6 +2,7 @@ import ConfigureNotificationChannelsComponent from '../configure/notification-ch
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const PROVIDERS = {
     apn: { name: 'Apple (APNs)', icon: 'apple', prefix: 'fab', tokenKey: 'apnToken', tokenLabel: 'APNs device token' },
@@ -113,14 +114,18 @@ export default class AdminPushSettingsComponent extends ConfigureNotificationCha
                 state: this.firebaseState,
                 sub:
                     this.firebaseState === 'off'
-                        ? 'Android and web · not set up'
+                        ? translate('console-js.android-and-web-not-set-up', 'Android and web · not set up')
                         : this.firebaseProject
-                          ? `Project ${this.firebaseProject} · Service account key`
-                          : (firebase.credentials_file?.original_filename ?? 'Service account key'),
+                          ? translate('console-js.project-firebaseproject-service-account-key', 'Project {firebaseProject} · Service account key', { firebaseProject: this.firebaseProject })
+                          : (firebase.credentials_file?.original_filename ?? translate('console-js.service-account-key', 'Service account key')),
             },
         ].map((row) => ({
             ...row,
-            pill: { ready: { tone: 'ok', label: 'Configured' }, incomplete: { tone: 'warn', label: 'Incomplete' }, off: { tone: null, label: 'Off' } }[row.state],
+            pill: {
+                ready: { tone: 'ok', label: translate('console-js.configured', 'Configured') },
+                incomplete: { tone: 'warn', label: translate('console-js.incomplete', 'Incomplete') },
+                off: { tone: null, label: translate('console-js.off', 'Off') },
+            }[row.state],
         }));
     }
 
@@ -207,7 +212,7 @@ export default class AdminPushSettingsComponent extends ConfigureNotificationCha
                 fcmToken: row.key === 'firebase' ? this.fcmToken : null,
             });
         } catch (error) {
-            this.testResponse = { status: 'error', message: error?.message ?? 'The test could not be sent.' };
+            this.testResponse = { status: 'error', message: error?.message ?? translate('console-js.the-test-could-not-be-sent', 'The test could not be sent.') };
         }
         this.testTook = ((performance.now() - started) / 1000).toFixed(1);
     }
@@ -220,7 +225,7 @@ export default class AdminPushSettingsComponent extends ConfigureNotificationCha
                 firebase: withoutFile(this.firebase, 'credentials_file'),
             });
             this.snapshot();
-            this.notifications.success('Push settings saved.');
+            this.notifications.success(translate('console-js.push-settings-saved', 'Push settings saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

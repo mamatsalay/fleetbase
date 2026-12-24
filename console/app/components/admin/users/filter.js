@@ -5,28 +5,94 @@ import { action } from '@ember/object';
 import { guidFor } from '@ember/object/internals';
 import { next } from '@ember/runloop';
 import { task, timeout } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** The orders `admin/users` sorts by (core-api #359); the first is its default. */
 export const USER_SORTS = [
-    { id: '-created_at', label: 'Newest first' },
-    { id: 'created_at', label: 'Oldest first' },
-    { id: 'name', label: 'Name A–Z' },
-    { id: '-last_login', label: 'Last signed in' },
+    {
+        id: '-created_at',
+        get label() {
+            return translate('console-js.newest-first', 'Newest first');
+        },
+    },
+    {
+        id: 'created_at',
+        get label() {
+            return translate('console-js.oldest-first', 'Oldest first');
+        },
+    },
+    {
+        id: 'name',
+        get label() {
+            return translate('console-js.name-a-z', 'Name A–Z');
+        },
+    },
+    {
+        id: '-last_login',
+        get label() {
+            return translate('console-js.last-signed-in', 'Last signed in');
+        },
+    },
 ];
 
 /** Roles across the instance (`role` on a user, core-api): the admin's, an organization owner's, its members', drivers' and customers'. */
 export const USER_ROLES = [
-    { id: 'admin', label: 'System admin', short: 'Admin' },
-    { id: 'owner', label: 'Owner', short: 'Owner' },
-    { id: 'staff', label: 'Member', short: 'Member' },
-    { id: 'driver', label: 'Driver', short: 'Driver' },
-    { id: 'customer', label: 'Customer', short: 'Customer' },
+    {
+        id: 'admin',
+        get label() {
+            return translate('console-js.system-admin', 'System admin');
+        },
+        short: 'Admin',
+    },
+    {
+        id: 'owner',
+        get label() {
+            return translate('console-js.owner', 'Owner');
+        },
+        short: 'Owner',
+    },
+    {
+        id: 'staff',
+        get label() {
+            return translate('console-js.member', 'Member');
+        },
+        short: 'Member',
+    },
+    {
+        id: 'driver',
+        get label() {
+            return translate('console-js.driver', 'Driver');
+        },
+        short: 'Driver',
+    },
+    {
+        id: 'customer',
+        get label() {
+            return translate('console-js.customer', 'Customer');
+        },
+        short: 'Customer',
+    },
 ];
 
 export const TWO_FACTOR = [
-    { id: null, label: 'Any' },
-    { id: 'on', label: 'On' },
-    { id: 'off', label: 'Off' },
+    {
+        id: null,
+        get label() {
+            return translate('console-js.any', 'Any');
+        },
+    },
+    {
+        id: 'on',
+        get label() {
+            return translate('console-js.on', 'On');
+        },
+    },
+    {
+        id: 'off',
+        get label() {
+            return translate('console-js.off', 'Off');
+        },
+    },
 ];
 
 /**

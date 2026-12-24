@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * DR1: how long each kind of record is kept. Core logs first, then each
@@ -29,7 +30,7 @@ export default class AdminDataRetentionComponent extends Component {
             if (!groups.has(source)) {
                 groups.set(source, {
                     source,
-                    title: source === 'core' ? 'Core logs' : (row.group_title ?? row.source_title ?? source.charAt(0).toUpperCase() + source.slice(1)),
+                    title: source === 'core' ? translate('console-js.core-logs', 'Core logs') : (row.group_title ?? row.source_title ?? source.charAt(0).toUpperCase() + source.slice(1)),
                     badge: source === 'core' ? null : (row.extension ?? 'Extension'),
                     isCore: source === 'core',
                     rows: [],
@@ -59,7 +60,7 @@ export default class AdminDataRetentionComponent extends Component {
             const response = yield this.fetch.put('admin/retention', { days: this.draft });
             this.rows = response?.rows ?? this.rows;
             this.draft = {};
-            this.notifications.success('Retention saved.');
+            this.notifications.success(translate('console-js.retention-saved', 'Retention saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

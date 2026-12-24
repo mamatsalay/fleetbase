@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a6b225e7b88afa8223c7749ed59d2972",
+    "content-hash": "ede1a3321f66317ab3ece09433ac78ba",
     "packages": [
         {
             "name": "aaronfrancis/fast-paginate",
@@ -2527,16 +2527,16 @@
         },
         {
             "name": "fleetbase/fleetops-api",
-            "version": "0.8.1.4",
+            "version": "0.8.1.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mamatsalay/fleetops.git",
-                "reference": "3587bcc635785bf1735e67f8d7b2aca041826051"
+                "reference": "d217f429e70fc4027d2c7aedee146646289aa8f3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mamatsalay/fleetops/zipball/3587bcc635785bf1735e67f8d7b2aca041826051",
-                "reference": "3587bcc635785bf1735e67f8d7b2aca041826051",
+                "url": "https://api.github.com/repos/mamatsalay/fleetops/zipball/d217f429e70fc4027d2c7aedee146646289aa8f3",
+                "reference": "d217f429e70fc4027d2c7aedee146646289aa8f3",
                 "shasum": ""
             },
             "require": {
@@ -2657,10 +2657,7 @@
                 "last-mile",
                 "tms"
             ],
-            "support": {
-                "source": "https://github.com/mamatsalay/fleetops/tree/0.8.1.4"
-            },
-            "time": "2026-12-24T12:53:12+00:00"
+            "time": "2026-12-24T13:14:01+00:00"
         },
         {
             "name": "fleetbase/laravel-mysql-spatial",
