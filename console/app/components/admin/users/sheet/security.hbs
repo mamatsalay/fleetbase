@@ -7,7 +7,7 @@
             <span>{{if
                     @twoFa
                     (concat "On · " (or @user.two_fa_method @user.two_factor_method "method set"))
-                    (if @organization (concat "Off · not required by " @organization.name) "Off")
+                    (if @organization (concat "Off · not required by " @organization.name) (t "console-ui.off"))
                 }}</span>
         </div>
         {{#if @twoFa}}
@@ -53,7 +53,7 @@
                 @text={{t "console-ui.grant-admin"}}
                 @onClick={{fn @onRun (hash id="grant-admin" disabled=false)}}
                 @disabled={{not (this.adminCapabilities.has "user_admin_grant")}}
-                title={{if (this.adminCapabilities.has "user_admin_grant") "Activation waits until their 2FA is on" (this.adminCapabilities.note "user_admin_grant")}}
+                title={{if (this.adminCapabilities.has "user_admin_grant") (t "console-ui.activation-waits-until-their-2fa-is-on") (this.adminCapabilities.note "user_admin_grant")}}
             />
         {{/if}}
     </div>
@@ -90,7 +90,7 @@
                         <td class="is-menu"><Button @size="xs" @text={{t "console-ui.revoke"}} @disabled={{row.current}} @onClick={{fn @onRun (hash id="sessions" disabled=false session=row)}} /></td>
                     </tr>
                 {{else}}
-                    <tr><td colspan="5" class="console-admin-muted">{{if this.load.isRunning "Loading…" "No sessions or tokens."}}</td></tr>
+                    <tr><td colspan="5" class="console-admin-muted">{{if this.load.isRunning (t "console-ui.loading-2") (t "console-ui.no-sessions-or-tokens")}}</td></tr>
                 {{/each}}
             </tbody>
         </table>

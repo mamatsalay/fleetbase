@@ -47,7 +47,7 @@
                 <tr>
                     <th>{{t "console-ui.name"}}</th>
                     <th>{{t "console-ui.email"}}</th>
-                    <th>{{if this.isAdmins "Organization" "Organizations"}}</th>
+                    <th>{{if this.isAdmins (t "console-ui.organization") (t "console-ui.organizations")}}</th>
                     {{#unless this.isAdmins}}
                         <th>{{t "console-ui.role"}}</th>
                         <th>{{t "console-ui.status"}}</th>

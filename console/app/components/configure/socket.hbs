@@ -16,7 +16,7 @@
 
             {{#unless this.status}}
                 <p class="mb-4 text-xs text-muted" data-test-socket-status-error>
-                    {{or this.statusError "No status was returned."}}
+                    {{or this.statusError (t "console-ui.no-status-was-returned")}}
                     {{t "console-ui.the-internal-stats-endpoint-needs-socketcluster"}}
                 </p>
             {{/unless}}
@@ -25,21 +25,21 @@
                 <div data-test-socket-effective-enabled>
                     <div class="text-xs uppercase tracking-wide text-muted">{{t "console-ui.socket-authentication"}}</div>
                     <div class="mt-1 flex items-center space-x-2">
-                        <span class="font-semibold text-text">{{if this.settings.enabled "On" "Off"}}</span>
-                        <Badge @status={{if (eq this.settings.sources.enabled "setting") "info" "default"}} @text={{if (eq this.settings.sources.enabled "setting") "Console setting" "Environment"}} @hideStatusDot={{true}} @disableHumanize={{true}} />
+                        <span class="font-semibold text-text">{{if this.settings.enabled (t "console-ui.on") (t "console-ui.off")}}</span>
+                        <Badge @status={{if (eq this.settings.sources.enabled "setting") "info" "default"}} @text={{if (eq this.settings.sources.enabled "setting") (t "console-ui.console-setting") (t "console-ui.environment")}} @hideStatusDot={{true}} @disableHumanize={{true}} />
                     </div>
                 </div>
                 <div data-test-socket-effective-mode>
                     <div class="text-xs uppercase tracking-wide text-muted">{{t "console-ui.mode"}}</div>
                     <div class="mt-1 flex items-center space-x-2">
-                        <span class="font-semibold text-text">{{or this.settings.mode "Socket server default (env)"}}</span>
-                        <Badge @status={{if (eq this.settings.sources.mode "setting") "info" "default"}} @text={{if (eq this.settings.sources.mode "setting") "Console setting" "Environment"}} @hideStatusDot={{true}} @disableHumanize={{true}} />
+                        <span class="font-semibold text-text">{{or this.settings.mode (t "console-ui.socket-server-default-env")}}</span>
+                        <Badge @status={{if (eq this.settings.sources.mode "setting") "info" "default"}} @text={{if (eq this.settings.sources.mode "setting") (t "console-ui.console-setting") (t "console-ui.environment")}} @hideStatusDot={{true}} @disableHumanize={{true}} />
                     </div>
                 </div>
                 <div data-test-socket-key>
                     <div class="text-xs uppercase tracking-wide text-muted">{{t "console-ui.auth-key"}}</div>
                     <div class="mt-1 font-semibold {{if this.keyConfigured 'text-ok' 'text-warn'}}">
-                        {{if this.keyConfigured "Configured" "Not configured"}}
+                        {{if this.keyConfigured (t "console-ui.configured") (t "console-ui.not-configured")}}
                     </div>
                 </div>
                 <div data-test-socket-connections>
@@ -57,7 +57,7 @@
                     <div class="text-xs uppercase tracking-wide text-muted">{{t "console-ui.socket-server-is-running"}}</div>
                     <div class="mt-1 font-semibold text-text">
                         {{#if this.serverConfig}}
-                            {{if this.serverConfig.enabled "On" "Off"}}, {{this.serverConfig.mode}}
+                            {{if this.serverConfig.enabled (t "console-ui.on") (t "console-ui.off")}}, {{this.serverConfig.mode}}
                             <span class="text-xs font-normal text-muted">{{t "console-ui.from-2"}} {{if (eq this.serverConfig.source "api") "the API" "its environment"}})</span>
                         {{else}}
                             —
@@ -68,7 +68,7 @@
                     <div class="text-xs uppercase tracking-wide text-muted">{{t "console-ui.last-config-sync"}}</div>
                     <div class="mt-1 font-semibold text-text">
                         {{#if this.serverConfig}}
-                            {{or this.lastSyncLabel "Never"}}
+                            {{or this.lastSyncLabel (t "console-ui.never")}}
                         {{else if this.status}}
                             {{t "console-ui.not-reported-by-this-socket-server-version"}}
                         {{else}}
@@ -150,7 +150,7 @@
                         <Toggle
                             @isToggled={{this.enabled}}
                             @onToggle={{this.toggleEnabled}}
-                            @label={{if this.enabled "On" "Off"}}
+                            @label={{if this.enabled (t "console-ui.on") (t "console-ui.off")}}
                             @disabled={{or this.isBusy (not this.keyConfigured)}}
                             data-test-socket-enabled
                         />

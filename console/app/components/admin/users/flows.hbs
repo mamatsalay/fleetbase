@@ -44,7 +44,7 @@
                     disabled={{or this.legacy (not this.canVerifyPhone)}}
                     {{on "click" (fn this.setChoice "channel" "phone")}}
                 >
-                    <span class="console-admin-flow-option-text"><span class="console-admin-flow-option-title">{{t "console-ui.phone"}}</span><span>{{or @flow.user.phone "No phone"}}</span></span>
+                    <span class="console-admin-flow-option-text"><span class="console-admin-flow-option-title">{{t "console-ui.phone"}}</span><span>{{or @flow.user.phone (t "console-ui.no-phone")}}</span></span>
                 </button>
             </div>
             {{#if this.legacy}}

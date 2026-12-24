@@ -2082,3 +2082,1004 @@ console-ui:
   alphanumeric-sender-id: Буквенно-цифровой ID отправителя
   sender-id: ID отправителя
   organization-2fa: 2FA в организации
+  never: Никогда
+  hourly-backups-use-only-the-minute-e: 'Для ежечасных копий важны только минуты: 00:15 — каждый час в 15 минут.'
+  the-time-of-day-the-backup-starts: 'Время начала копирования, по UTC.'
+  notifying: Уведомляет
+  not-notifying: Не уведомляет
+  not-reported: Нет данных
+  type-the-name-to-confirm: Введите название для подтверждения
+  continue: Продолжить
+  preview: Предпросмотр
+  no-failed-jobs-match: Нет подходящих заданий с ошибкой
+  no-failed-jobs: Заданий с ошибкой нет
+  shared-with-aws: Общий с AWS
+  no-aws-keys: Нет ключей AWS
+  must-be-verified-in-ses: Адрес должен быть подтверждён в SES
+  'yes': Да
+  remove-for-org: Удалить у организации
+  install-for-org: Установить организации
+  missing-owner: Нет владельца
+  loading-apps: Загружаем приложения…
+  no-apps-in-this-view: В этом представлении приложений нет.
+  disable: Отключить
+  turn-on: Включить
+  settings: Настройки
+  grants: Доступы
+  replace-logo: Заменить логотип
+  upload-logo: Загрузить логотип
+  a-public-app-it-has-no-secret: 'Публичное приложение: секрета нет, нужен PKCE.'
+  no-website: Нет сайта
+  no-description: Нет описания
+  sign-in-only: Только вход
+  loading-2: Загрузка…
+  nothing-logged-for-this-app-yet: Для этого приложения записей пока нет.
+  registers-the-app: Регистрирует приложение
+  unsaved-changes-to-this-app: Изменения приложения не сохранены
+  register-app: Зарегистрировать приложение
+  save-changes-2: Сохранить изменения
+  realtime: Обновления в реальном времени
+  push: Push-уведомления
+  consumers: Потребители
+  not-checked-yet: Ещё не проверено
+  security: Безопасность
+  generate-platform-api-token: Создать API-токен платформы
+  hide: Скрыть
+  show: Показать
+  rotate-2: Заменить
+  generate-2: Создать
+  uploaded: Загружено
+  a-p8-file: Файл .p8
+  replace: Заменить
+  upload: Загрузить
+  app-store-and-testflight-builds: Сборки App Store и TestFlight
+  sandbox-builds-run-from-xcode: 'Песочница: сборки из Xcode'
+  the-service-account-s-json-key: JSON-ключ сервисного аккаунта
+  throttle-api-requests-per-consumer: Ограничивать запросы к API для каждого потребителя
+  off-any-consumer-can-send-unlimited-requests: 'Выключено: любой потребитель может отправлять запросы без ограничений'
+  tracking: Отслеживание
+  not-tracking: Не отслеживается
+  reachable: Доступен
+  not-reachable: Недоступен
+  verify-socket-tokens-and-authorize-subscriptions: Проверять токены сокета и разрешать подписки
+  set-socketcluster-auth-key-on-the-api-2: Сначала задайте SOCKETCLUSTER_AUTH_KEY для API и сервера сокетов
+  two-letter-code-e-g-kp: 'Код из двух букв, например KP'
+  budgets-per-destination-ip-and-organization: 'Лимиты по направлению, IP и организации'
+  hide-advanced: Скрыть дополнительное
+  advanced: Дополнительно
+  json-key-file: Файл JSON-ключа
+  upload-the-service-account-s-json-key: Загрузите JSON-ключ сервисного аккаунта
+  system-default: Как в системе
+  no-phone: Нет телефона
+  nothing-recorded-yet: Записей пока нет.
+  add-to-organization: Добавить в организацию…
+  type-to-search: Начните вводить для поиска
+  not-possible-while-owner-transfer-ownership-firs: 'Невозможно, пока это владелец: сначала передайте владение'
+  activation-waits-until-their-2fa-is-on: Активация возможна после включения 2FA
+  no-sessions-or-tokens: Нет сеансов и токенов.
+  user: Пользователь
+  email-verified: Почта подтверждена
+  email-unverified: Почта не подтверждена
+  public: Публичное
+  hide-who-authorized-it: 'Скрыть, кто дал доступ'
+  who-authorized-it: Кто дал доступ
+  turn-off: Выключить
+  hide-advanced-settings: Скрыть дополнительные настройки
+  advanced-settings: Дополнительные настройки
+  no-status-was-returned: Статус не получен.
+  console-setting: Настройка консоли
+  socket-server-default-env: Как на сервере сокетов (env)
+  catch: Ошибка
+  account: Аккаунт
+  database-configuration: Настройка базы данных
+  filesystem-configuration: Настройка файлового хранилища
+  mail-configuration: Настройка почты
+  notification-channels-configuration: Настройка каналов уведомлений
+  queue-configuration: Настройка очереди
+  services-configuration: Настройка сервисов
+  socket-configuration: Настройка сокетов
+  system-configuration: Настройка системы
+  no-users-found: Пользователи не найдены
+  this-organization-does-not-have-users-matching: В этой организации нет пользователей для текущего представления.
+  no-users-match-your-filters: Нет пользователей по этим фильтрам
+  adjust-the-search-or-filters-to-find: 'Измените поиск или фильтры, чтобы найти другого пользователя.'
+  dashboard: Панель
+  invite: Пригласить
+  'no': Нет
+
+ember-ui:
+  reply: Ответить
+  delete: Удалить
+  show: Показать
+  comments-couldn-t-load: Не удалось загрузить комментарии.
+  try-again: Повторить
+  replying-to: Ответ для
+  cancel-reply: Отменить ответ
+  changed-attributes: Изменённые поля
+  attribute: Поле
+  previous-value: Прежнее значение
+  new-value: Новое значение
+  no-activity-yet: Действий пока нет
+  data-input: Ввод данных
+  remove: Убрать
+  'no': Нет
+  search: Поиск
+  search-input: Поле поиска
+  directory: Справочник
+  loading: Загрузка...
+  clear: Очистить
+  history: История
+  open-as-tab: Открыть вкладкой
+  close-chat: Закрыть чат
+  suggestions: Подсказки
+  send: Отправить
+  new-chat: Новый чат
+  select-one-or-more-teammates: Выберите одного или нескольких коллег
+  close-new-chat: Закрыть новый чат
+  chat-name: Название чата
+  optional: Необязательно
+  contacts: Контакты
+  search-teammates: Поиск коллег
+  no-contacts-found: Контактов не найдено
+  try-a-different-name-email-or-phone: 'Попробуйте другое имя, почту или телефон.'
+  cancel: Отмена
+  create-chat: Создать чат
+  attachment: Вложение
+  end-chat: Завершить чат
+  open-in-its-own-window: Открыть в отдельном окне
+  attach-file: Прикрепить файл
+  you-are-not-in-this-conversation: Вы не участвуете в этом чате.
+  messages: Сообщения
+  close-chat-inbox: Закрыть чаты
+  search-conversations: Поиск чатов
+  no-conversations-found: Чатов не найдено
+  start-a-new-chat-or-adjust-your: Начните новый чат или измените поиск.
+  open-chat-inbox: Открыть чаты
+  chat: Чат
+  conversations: Чаты
+  new-message: Новое сообщение
+  loading-conversations: Загружаем чаты…
+  choose-a-conversation-or-start-a-new: Выберите чат или начните новый.
+  click-to-download-attachment: 'Нажмите, чтобы скачать вложение'
+  add-attachment: Добавить вложение
+  type-your-message-here: Введите сообщение
+  copied: Скопировано!
+  click-to-copy: 'Нажмите, чтобы скопировать'
+  search-modules-pages-records-and-actions: 'Поиск модулей, страниц, записей и действий'
+  tab-to-scope-esc-to-close: Tab — выбрать область · Esc — закрыть
+  scope: Область
+  opens-beside-this-page: ⧉ Открывается рядом с этой страницей
+  opens-in-a-new-tab: Открывается в новой вкладке
+  results: Результаты
+  tab: ↗ Вкладка
+  beside: ⧉ Рядом
+  nothing-matches: Ничего не найдено по запросу «
+  searching: Ищем…
+  move: ↑↓ выбор
+  open: ⏎ открыть
+  new-tab: ⏎ новая вкладка
+  open-beside: ⇧⏎ открыть рядом
+  tab-scope: Tab область
+  esc-close: Esc закрыть
+  not-saved-your-text-is-kept: Не сохранено. Ваш текст остался.
+  team-only: Только для команды
+  write-a-reply: Напишите ответ
+  none-yet-write-what-your-team-should: 'Пока пусто. Напишите, что нужно знать вашей команде.'
+  save: Сохранить
+  edit-your-comment: Изменить комментарий
+  in-reply-to: В ответ на
+  keep-it: Оставить
+  edit: Изменить
+  delete-your-comment: Удалить комментарий
+  comments-did-not-load: Комментарии не загрузились.
+  the-rest-is-fine: Остальное в порядке.
+  loading-comments: Загружаем комментарии
+  no-comments-yet: Комментариев пока нет
+  write-down-what-your-team-should-know: 'Запишите, что нужно знать вашей команде.'
+  latitude: Широта
+  longitude: Долгота
+  select-from-map: Выбрать на карте
+  draggable-map-marker: Перемещаемая метка на карте
+  address-search: Поиск адреса
+  enter-address: Введите адрес
+  lookup: Найти
+  done: Готово
+  search-by-currency-code: Поиск по коду валюты
+  field-label: Название поля
+  field-description: Описание поля
+  field-help-text: Текст подсказки поля
+  field-is-required: Поле обязательно
+  field-is-editable: Поле редактируемое
+  field-type: Тип поля
+  select-field-type: Выберите тип поля...
+  field-model-type: Тип модели поля
+  select-model-type: Выберите тип модели
+  width-in-the-form: Ширина в форме
+  yyyy-mm-dd: ГГГГ-ММ-ДД
+  uploading: Загружаем
+  saved: Сохранено
+  options: Параметры
+  no-options-yet-add-the-choices-people: 'Вариантов пока нет. Добавьте те, из которых будут выбирать.'
+  add-option: Добавить вариант
+  signature: Подпись
+  download: Скачать
+  save-changes: Сохранить изменения
+  columns: Колонки
+  new-field: Новое поле
+  delete-group: Удалить группу
+  required: Обязательно
+  width-in-the-form-click-to-change: 'Ширина в форме: нажмите, чтобы изменить'
+  edit-field: Изменить поле
+  delete-field: Удалить поле
+  no-fields-in-this-group-yet: В этой группе пока нет полей.
+  no-custom-field-groups: Групп полей нет
+  add-your-first-field-group-to-start: 'Добавьте первую группу, чтобы создать свои поля для'
+  field-group: Группа полей
+  form-preview: Предпросмотр формы
+  dd-mm-yyyy: дд/мм/гггг
+  choose: Выбор
+  upload: Загрузить
+  the-form-shows-here-as-you-add: 'Форма появится здесь, когда вы добавите поля.'
+  remove-widget: Удалить виджет
+  remove-widget-from-the-dashboard: Убрать виджет с панели
+  clear-search: Очистить поиск
+  editing-dashboard: Настройка панели
+  editing: Настройка ·
+  drag-to-move-drag-a-corner-to: 'Перетаскивайте, чтобы двигать · тяните за угол, чтобы менять размер'
+  save-layout: Сохранить расположение
+  date-input: Ввод даты
+  time-input: Ввод времени
+  loading-documentation: Загружаем документацию...
+  open-fleetbase-documentation: Открыть документацию Fleetbase
+  this-page-cannot-be-embedded-here-but: 'Эту страницу нельзя показать здесь, но можно открыть в новой вкладке.'
+  open-documentation: Открыть документацию
+  open-documentation-in-a-new-tab: Открыть документацию в новой вкладке
+  close-documentation: Закрыть документацию
+  extensions: Расширения
+  filter-input: Поле фильтра
+  find-a-field: Найти поле
+  fields: Поля
+  no-fields-match: Нет полей по запросу «
+  operator: Условие
+  pick-a-field-to-filter-by: Выберите поле для фильтра.
+  advanced-filters: Расширенный фильтр
+  match: Условие
+  of-the-following: из условий ниже
+  group-match: Группа · подходит
+  group-match-2: Условие группы
+  remove-group: Удалить группу
+  condition: + Условие
+  no-conditions-yet: Условий пока нет.
+  group: + Группа
+  this-table-can-only-match-all-of: Эта таблица применяет только все фильтры сразу. Для групп и условия «любое» нужна поддержка на сервере.
+  apply-filters: Применить фильтры
+  active-filters: Включённые фильтры
+  group-2: Группа
+  add-filter: Добавить фильтр
+  filter: Фильтр
+  advanced-and-or: Расширенный · И/ИЛИ
+  clear-all: Очистить всё
+  field: Поле
+  field-2: Поле…
+  remove-condition: Удалить условие
+  saved-views: Сохранённые представления
+  rename-view: Переименовать представление
+  name-this-view: Назовите представление
+  view-name: Название представления
+  new-view: Новое представление
+  save-current-as-a-view: + Сохранить как представление
+  views-save-filters-columns-pins-sort-and: 'Представление хранит фильтры, колонки, закрепления, сортировку и плотность.'
+  modified: ● изменено
+  update: Обновить «
+  save-as-new-view: Сохранить как новое представление
+  powered-by: Работает на
+  legal: Правовая информация
+  add-a: + Добавить
+  language: Язык
+  search-languages: Поиск языка
+  step: Шаг
+  privacy: Конфиденциальность
+  terms: Условия
+  guide: Руководство
+  open-the-guide-in-a-new-tab: Открыть руководство в новой вкладке
+  open-in-a-new-tab: Открыть в новой вкладке
+  close-the-guide: Закрыть руководство
+  close: Закрыть
+  focus-mode-dock-tabs-and-chat-are: 'Режим фокусировки: панель, вкладки и чат скрыты'
+  exit-focus-esc: Выйти · Esc
+  unsaved-changes: Есть несохранённые изменения
+  dock-back-show-it-over-the-list: 'Вернуть: показать поверх списка'
+  dock-back: ↙ Вернуть
+  close-pane: Закрыть панель
+  this-page-could-not-open-here: 'Эту страницу не удалось открыть здесь:'
+  is-a-map-page: — страница с картой
+  map-pages-use-the-map-behind-the: Страницы с картой используют карту под окнами.
+  open-in-the-main-window: Открыть в основном окне
+  you-re-offline-live-updates-are-paused: 'Нет связи. Обновления приостановлены; ваши изменения отправятся, когда связь вернётся.'
+  offline: Не на связи
+  live-updates-are-paused-what-you-change: '. Обновления приостановлены; ваши изменения отправятся, когда связь вернётся.'
+  back-online: Связь восстановлена
+  context: Контекст
+  home: Главная
+  breadcrumb: Путь к странице
+  status: Статус
+  split-view-open-a-page-beside-this: 'Разделить: открыть страницу рядом с этой'
+  split-view-open-a-page-beside-this-2: Разделить — открыть страницу рядом с этой
+  split: Разделить
+  all-apps: Все приложения
+  find-an-app: Найти приложение
+  in-the-dock: На панели
+  more-apps: Другие приложения
+  no-app-matches: Нет приложений по запросу «
+  customize-dock: Настроить панель
+  opens-in-a-new-window: Открывается в новом окне
+  split-2: ⧉ Рядом
+  new-tab-2: новая вкладка
+  page-matches: — страниц по запросу «
+  find-a-setting: Найти настройку
+  edited: Изменено
+  no-setting-matches: Нет настроек по запросу «
+  default-dock-for-this-role: Панель по умолчанию для этой роли
+  just-for-you: Только для вас
+  editing-2: Настройка
+  whose-dock-to-edit: Чью панель настроить
+  just-for-me: Только для меня
+  role: 'Роль:'
+  in-the-dock-drag-to-reorder: 'На панели · перетащите, чтобы изменить порядок'
+  always-in-the-dock-at-the-bottom: 'Всегда на панели, внизу'
+  always-last-in-the-dock: Всегда последнее на панели
+  pinned-to-the-bottom-of-the-dock: Закреплено внизу панели; нельзя переместить или убрать
+  pinned: Закреплено
+  locked-by-your-admin: Закреплено администратором
+  in-all-apps: В разделе «Все приложения» ·
+  in-all-apps-2: В разделе «Все приложения»
+  add: + Добавить
+  choosing-and-ordering-modules-needs-a-newer: 'Чтобы выбирать и упорядочивать модули, нужна более новая версия Fleetbase. Настройки поведения работают.'
+  behaviour: Поведение
+  show-badges-and-status-dots: Показывать счётчики и точки состояния
+  open-flyout-on-hover: Открывать меню при наведении
+  keep-module-pages-pinned-as-a-rail: Держать страницы модуля закреплёнными сбоку
+  position: Расположение
+  auto-hide-the-dock-until-the-pointer: 'Скрывать панель, пока курсор не дойдёт до края'
+  size: Размер
+  shortcuts-follow-dock-order-the-first-module: 'Сочетания клавиш следуют порядку панели: первый модуль —'
+  all-apps-is-always-last-and-opens: . «Все приложения» всегда последние и открываются через
+  reset-to-company-default: Вернуть настройки компании
+  modules: Модули
+  close-tab: Закрыть вкладку
+  go-back: Назад
+  error-id: Код ошибки
+  dark-mode: Тёмный режим
+  customise-navigation: Настроить навигацию
+  customise-navigation-2: Настройка навигации
+  pinned-to-bar: Закреплено на панели
+  drag-to-reorder: 'Перетащите, чтобы изменить порядок'
+  remove-from-bar: Убрать с панели
+  no-extensions-pinned-yet: Закреплённых расширений пока нет.
+  add-extensions-from-the-list-on-the: Добавьте расширения из списка справа.
+  all-extensions: Все расширения
+  reset-to-default: Сбросить по умолчанию
+  apply: Применить
+  more-extensions: Другие расширения
+  search-extensions: Поиск расширений...
+  search-extensions-2: Поиск расширений
+  extension-list: Список расширений
+  no-extensions-match: Расширений не найдено
+  pin-to-navigation-bar: Закрепить на панели навигации
+  extension-navigation: Навигация по расширениям
+  viewing-as: Вы смотрите как
+  menu: Меню
+  your-role: Ваша роль
+  can-t-open-it: не может это открыть.
+  your-role-can-t-open-it: Вашей роли это недоступно.
+  ask-an-admin-of-your-organization-for: Попросите доступ у администратора вашей организации.
+  got-it: Понятно
+  notifications: Уведомления
+  mark-all-read: Прочитать все
+  notification-settings: Настройки уведомлений
+  filter-notifications: Фильтр уведомлений
+  open-2: Открыть
+  mark-read: Отметить прочитанным
+  unread: Непрочитанные
+  you-re-all-caught-up: Всё прочитано
+  nothing-new-alerts-still-come-through-as: 'Нового нет. Оповещения придут сразу, когда что-то случится.'
+  nothing-here: Здесь пусто
+  no-notifications-of-this-kind: Таких уведомлений нет.
+  open-as-tab-2: Открыть вкладкой ↗
+  from: С
+  invited-by: ', приглашение от'
+  invited-by-2: Приглашение от
+  join: Присоединиться
+  decline: Отклонить
+  go-to: Перейти к
+  search-or-go-to: Найти или перейти…
+  search-or-go-to-2: Найти или перейти
+  tabs: Вкладки
+  new-tab-3: + Новая вкладка
+  open-from-search: Открыть из поиска
+  app: Приложение
+  me: Я
+  more-actions: Другие действия
+  open-as: Открыть как
+  more: Ещё
+  clear-selection: Снять выбор
+  keyboard-shortcuts: Сочетания клавиш
+  filter-shortcuts: Фильтр сочетаний
+  no-shortcuts-match: Нет сочетаний по запросу «
+  press: Нажмите
+  anywhere-you-aren-t-typing-to-open: 'в любом месте, где не вводите текст, чтобы открыть этот список.'
+  close-search: Закрыть поиск
+  navigation-search-results: Результаты поиска по навигации
+  searching-2: Ищем...
+  no-navigation-results-found: Ничего не найдено.
+  start-typing-to-search: 'Начните вводить, чтобы найти'
+  workspace-tabs: Вкладки рабочего пространства
+  more-tabs: Другие вкладки
+  new-tab-4: Новая вкладка
+  parked-panels: Отложенные панели
+  parked: Отложено
+  no-matches: Совпадений нет
+  you-re-viewing-sandbox-data-not-live: 'Вы видите тестовые данные, а не рабочие'
+  test-mode: Тестовый режим
+  exit: Выйти
+  invitations: Приглашения
+  your-organizations: Ваши организации
+  add-or-set-up: Добавить или настроить
+  create-an-organization: Создать организацию
+  join-with-a-code: Присоединиться по коду
+  organization-settings: Настройки организации
+  organization: Организация
+  preferences: Настройки
+  dates-numbers-and-currency-follow-the-language: 'Даты, числа и валюта зависят от языка.'
+  time-zone: Часовой пояс
+  search-time-zones: Поиск часового пояса
+  theme: Тема
+  show-sandbox-data-across-the-console-instead: Показывать во всей консоли тестовые данные вместо рабочих
+  help: Помощь
+  profile-security: Профиль и безопасность
+  system-admin: Системный администратор
+  focus-mode: Режим фокусировки
+  help-docs: Помощь и документация
+  what-s-new: Что нового
+  session: Сеанс
+  sign-out: Выйти
+  this-release-has-no-highlights-the-full: В этой версии нет главных новостей. Полный список изменений на GitHub.
+  full-changelog: Полный список изменений
+  page-controls: Управление страницей
+  dock-back-show-it-over-its-list: 'Вернуть: показать поверх списка'
+  swap-windows: Поменять окна местами
+  swap: ⇄ Поменять
+  split-open-a-page-beside-this-one: 'Разделить: открыть страницу рядом с этой'
+  minimize: Свернуть
+  snap: Прикрепить
+  snap-drag-the-title-bar-to-an: Прикрепить (перетащите заголовок к краю или дважды щёлкните по нему)
+  snap-this-window: Прикрепить это окно
+  check-your-connection-and-try-again-if: 'Проверьте связь и попробуйте снова. Если не загружается, обновите страницу: возможно, вышла новая версия Fleetbase.'
+  reload-page: Обновить страницу
+  loading-2: Загрузка
+  filter-keys: Фильтр ключей…
+  key: Ключ
+  value: Значение
+  type: Тип
+  e-g-order-number: 'например, order_number'
+  true-false: Да / нет
+  text: Текст
+  number: Число
+  boolean: Да или нет
+  no-metadata-click: Дополнительных данных нет. Нажмите
+  add-2: Добавить
+  to-create-one: ', чтобы добавить.'
+  please-fix-invalid-duplicate-keys-above: Исправьте неверные или повторяющиеся ключи выше.
+  'true': Да
+  'false': Нет
+  yes-or-no: Да или нет
+  no-metadata: Дополнительных данных нет.
+  no-metadata-2: Дополнительных данных нет
+  no-metadata-to-display: Дополнительных данных нет
+  to-confirm: для подтверждения
+  are-you-sure-you-want-to: 'Вы уверены, что хотите'
+  you-have-selected: Вы выбрали
+  are-you-sure-you-want-to-delete: 'Вы уверены, что хотите удалить'
+  for-deletion: для удаления.
+  back: Назад
+  waiting-for-you: Ожидают вас
+  create-a-new-one: Создать новую
+  its-own-orders-team-and-settings: 'Со своими заказами, командой и настройками'
+  from-an-invitation-email: Из письма с приглашением
+  invitation-code: Код приглашения
+  ask-the-person-who-invited-you-to: 'Попросите того, кто вас пригласил, отправить новое.'
+  from-the-invitation-email-not-case-sensitive: Из письма с приглашением. Регистр не важен.
+  continue: Продолжить
+  invited-you: приглашает вас
+  you-keep: У вас останется
+  switch-between-them-from-the-top-right: Переключаться между ними можно справа вверху
+  not-now: Не сейчас
+  organization-name: Название организации
+  northway-couriers: Северный экспресс
+  country: Страна
+  currency: Валюта
+  this-country-has-several: В этой стране их несколько.
+  phone-number: Номер телефона
+  description: Описание
+  what-it-does: Чем занимается
+  more-details: Подробнее
+  you-will-be-its-administrator: Вы будете её администратором.
+  field-group-name: Название группы полей
+  channel-name: Название чата
+  input-a-new-name-for-your-chat: Введите новое название чата.
+  format: Формат
+  select-export-format: Выберите формат экспорта...
+  export: Экспорт
+  rows-of-data-in-your-preferred-format: строк данных в выбранном формате.
+  export-format: Формат экспорта
+  csv-export-options: Параметры экспорта в CSV
+  data-will-be-exported-as-comma-separated: 'Данные сохранятся через запятую: такой файл открывают Excel и другие таблицы.'
+  json-export-options: Параметры экспорта в JSON
+  data-will-be-exported-as-structured-json: 'Данные сохранятся в формате JSON: он подходит для API и обработки данных.'
+  file-name: Имя файла
+  file-extension-will-be-added-automatically: Расширение файла добавится автоматически
+  open-source-and-commercial-licensing: Открытая и коммерческая лицензии
+  copyright: Авторские права ©
+  open-source-license: Открытая лицензия
+  fleetbase-is-licensed-under-the-gnu-affero: 'Fleetbase распространяется по лицензии GNU Affero General Public License v3.0 или новее, если у вас нет отдельной коммерческой лицензии Fleetbase.'
+  no-warranty: Без гарантий
+  this-program-is-distributed-without-warranty-you: Программа распространяется без гарантий. Её можно передавать и изменять на условиях AGPL-3.0-or-later.
+  commercial-license: Коммерческая лицензия
+  need-to-keep-proprietary-modifications-private-b: 'Нужно не раскрывать свои изменения, создать SaaS-продукт или выпустить Fleetbase под своей маркой? Коммерческая лицензия Fleetbase снимает обязательства AGPL для такого использования.'
+  view-licensing-options: Варианты лицензий
+  view-commercial-license: Коммерческая лицензия
+  view-source-code: Исходный код
+  view-agpl-license: Лицензия AGPL
+  download-import-template-xlsx: Скачать шаблон импорта (XLSX)
+  you-are-attempting-to-install-the-extension: Вы устанавливаете расширение «
+  are-you-sure-you-wish-to-proceed: ». Продолжить установку?
+  some-extensions-require-access-to-your-resources: Некоторые расширения требуют доступа к вашим ресурсам.
+  display-label: Отображаемое название
+  the-human-readable-label-shown-in-reports: 'Понятное название, которое видно в отчётах'
+  column-name: Имя колонки
+  the-internal-name-for-this-column-lowercase: 'Внутреннее имя колонки (строчные латинские буквы, цифры и подчёркивания). Оставьте пустым, чтобы взять название.'
+  data-type: Тип данных
+  the-expected-data-type-of-the-computed: Ожидаемый тип вычисленного значения
+  select-data-type: Выберите тип данных
+  expression: Выражение
+  sql-expression-using-allowed-functions-and-colum: Выражение SQL с разрешёнными функциями и колонками
+  e-g-datediff-end-date-start-date: 'например, DATEDIFF(end_date, start_date) + 1'
+  validating-expression: Проверяем выражение...
+  expression-is-valid: Выражение верное
+  optional-description-of-what-this-column-calcula: 'Что вычисляет эта колонка, необязательно'
+  allowed-functions: Разрешённые функции
+  example-expressions: Примеры выражений
+  use: Использовать
+  verify-your-email-address: Подтвердите свою почту.
+  re-verify-your-email-address-and-click: 'Проверьте адрес почты ещё раз и нажмите «Отправить», чтобы продолжить.'
+  verify-your-email-address-2: Подтвердите ваш адрес электронной почты
+  have-a-second-look-and-confirm-your: 'Посмотрите ещё раз и убедитесь, что адрес почты верный.'
+  report-title: Название отчёта
+  enter-report-title: Введите название отчёта...
+  optional-description: 'Описание, необязательно...'
+  category: Категория
+  select-category: Выберите категорию...
+  schedule-this-report: Отправлять отчёт по расписанию
+  frequency: Частота
+  time: Время
+  rows: Строк
+  the-number-of-rows-for-the-table: Количество строк таблицы
+  the-number-of-columns-for-the-table: Количество колонок таблицы
+  youtube-video-url: Ссылка на видео YouTube
+  the-url-to-the-youtube-video-you: 'Ссылка на видео YouTube, которое нужно вставить'
+  height: Высота
+  the-height-of-the-youtube-video: Высота видео YouTube
+  width: Ширина
+  the-width-of-the-youtube-video: Ширина видео YouTube
+  let-s-verify-your-phone-number-instead: Давайте подтвердим номер телефона.
+  confirm-your-phone-number-below-and-click: 'Проверьте номер телефона ниже и нажмите «Отправить», чтобы получить код по SMS.'
+  verify-your-phone-number: Подтвердите номер телефона
+  have-a-second-look-and-confirm-your-2: 'Посмотрите ещё раз и убедитесь, что номер телефона верный.'
+  enter-verification-code: Введите код подтверждения
+  enter-the-code-you-received-in-your: 'Введите код из письма. Если его нет во входящих, проверьте спам.'
+  create: Создать «
+  new: Новое
+  received: 'Получено:'
+  no-unread-notifications: Непрочитанных уведомлений нет
+  view-all-notifications: Все уведомления
+  previous: Назад
+  next: Далее
+  no-results: Нет результатов
+  showing: Показано
+  actions: Действия
+  query-operations: Операции с запросом
+  execute: Выполнить
+  select-fields: Выберите поля
+  search-for-a-column: Найти колонку
+  alias: 'Псевдоним:'
+  select-a-data-source: Выберите источник данных
+  choose-a-table-to-see-available-fields: 'Выберите таблицу, чтобы увидеть её поля'
+  selected-fields: 'Выбранные поля:'
+  select-all: Выбрать все
+  clear-all-2: Очистить всё
+  computed-columns: Вычисляемые колонки
+  add-computed-column: Добавить вычисляемую колонку
+  edit-computed-column: Изменить вычисляемую колонку
+  remove-computed-column: Удалить вычисляемую колонку
+  no-computed-columns-defined-yet: Вычисляемых колонок пока нет
+  computed-columns-allow-you-to-create-calculated: Вычисляемые колонки создают новые поля с помощью выражений SQL
+  add-the-first-computed-column: Добавить первую вычисляемую колонку
+  conditions: Условия
+  select-field: Выберите поле...
+  operator-2: Условие...
+  to: По
+  select-values: Выберите значения...
+  select-value: Выберите значение...
+  enter-value: Введите значение...
+  add-condition: Добавить условие
+  no-conditions-set: Условий нет
+  add-conditions-to-filter-your-data: 'Добавьте условия, чтобы отфильтровать данные'
+  add-inner-group: Добавить вложенную группу
+  select-fields-first: Сначала выберите поля
+  choose-columns-to-enable-filtering: 'Чтобы фильтровать, выберите колонки'
+  group-by: Группировка
+  group-by-column: Колонка группировки
+  select-column: Выберите колонку...
+  calculate: Вычислить
+  select-function: Выберите функцию...
+  of-column: По колонке
+  add-grouping: Добавить группировку
+  active-groupings: Включённые группировки
+  group-by-2: Группировать по
+  select-columns-in-the-select-fields-section: Сначала выберите колонки в разделе «Выберите поля»
+  grouping-rules: 'Правила группировки:'
+  you-can-only-group-by-columns-that: • Группировать можно только по выбранным колонкам
+  aggregate-functions-calculate-values-for-each-gr: • Функции вычисляют значение для каждой группы
+  use-count-to-count-records-in-each: • COUNT(*) считает записи в каждой группе
+  joins: Связи
+  available-relationships: Доступные связи
+  select-columns-from: Выберите колонки из
+  select-none: Снять выбор
+  alias-optional: Псевдоним (необязательно)
+  performance-warning: Отчёт может работать медленно
+  you-have: Выбрано
+  joined-columns-selected-consider-selecting-only: 'колонок из связанных таблиц. Оставьте только нужные, чтобы отчёт строился быстрее.'
+  no-relationships-available: Связей нет
+  this-table-has-no-defined-relationships-to: У этой таблицы нет связей с другими таблицами
+  limit-results: Ограничить результат
+  maximum-rows: 'Максимум строк:'
+  enter-limit-e-g-100: 'Введите ограничение (например, 100)'
+  quick-options: 'Быстрый выбор:'
+  remove-limit: Снять ограничение
+  performance-notice: Отчёт может работать медленно
+  large-result-sets-may-take-longer-to: Большой результат может обрабатываться и показываться дольше.
+  sort-by: Сортировать по
+  sort-column: Колонка сортировки
+  direction: Направление
+  select-direction: Выберите направление...
+  add-sort: Добавить сортировку
+  sort-order-drag-to-reorder: 'Порядок сортировки (перетащите, чтобы изменить)'
+  toggle-sort-direction: Изменить направление сортировки
+  sorting-rules: 'Правила сортировки:'
+  you-can-only-sort-by-columns-that: • Сортировать можно только по выбранным колонкам
+  sort-order-matters-drag-to-reorder-priority: '• Порядок важен: перетащите, чтобы изменить приоритет'
+  both-regular-and-aggregated-columns-can-be: '• Сортировать можно и обычные, и вычисленные колонки'
+  data-source: Источник данных
+  select-data-source: Выберите источник данных...
+  table-information: Сведения о таблице
+  columns-2: 'Колонки:'
+  relationships: 'Связи:'
+  no-report-preview: Предпросмотра пока нет
+  configure-the-report-and-press-the-execute: 'Настройте отчёт и нажмите «Выполнить», чтобы увидеть результат.'
+  report-details: Сведения об отчёте
+  title: Заголовок
+  date-created: Дата создания
+  tags: Теги
+  search-reports-by-keyword: Поиск отчётов...
+  select: Выбрать
+  no-reports-available: Отчётов нет
+  system-found-no-reports-available: В системе нет доступных отчётов.
+  export-format-2: Формат экспорта...
+  query-builder: Конструктор запроса
+  execute-query: Выполнить запрос
+  save-report: Сохранить отчёт
+  primary-table: Основная таблица
+  select-a-table: Выберите таблицу...
+  select-columns: Выберите колонки
+  add-tags-to-the-report: Добавьте теги к отчёту
+  panel-stack: Стопка панелей
+  widen-panel: Расширить панель
+  park-stack-in-taskbar: Отложить стопку на панель задач
+  park: Отложить
+  close-stack: Закрыть стопку
+  park-in-taskbar: Отложить на панель задач
+  add-new-tab: Добавить вкладку
+  no-driver-assigned: Водитель не назначен
+  column-options: Параметры колонки
+  sort-ascending: Сортировать по возрастанию
+  sort-descending: Сортировать по убыванию
+  pin-to-left: Закрепить слева
+  pin-to-right: Закрепить справа
+  unpin: Открепить
+  fit-to-content: По содержимому
+  wider: Шире
+  narrower: Уже
+  move-left: Сдвинуть влево
+  move-right: Сдвинуть вправо
+  hide-column: Скрыть колонку
+  removing: Если убрать
+  may-bring-records-back: ', записи могут вернуться.'
+  retry: Повторить
+  pagination: Страницы
+  previous-page: Предыдущая страница
+  next-page: Следующая страница
+  home-2: 'Главная:'
+  split-with: ', рядом с'
+  minimized: ', свёрнуто'
+  name: Название
+  delete-2: Удалить «
+  its-tabs-close: »? Вкладки закроются.
+  workspaces: Рабочие пространства
+  switch-workspace: Сменить рабочее пространство
+  manage-workspaces: Управление рабочими пространствами
+  new-workspace: Новое рабочее пространство…
+  rename: Переименовать…
+  delete-workspace: Удалить рабочее пространство…
+  image: Изображение
+  no-columns-defined: Колонки не заданы
+  layers: Слои
+  layer-name: Название слоя
+  double-click-to-rename: 'Дважды щёлкните, чтобы переименовать'
+  move-layer-up: Поднять слой
+  move-layer-down: Опустить слой
+  delete-element: Удалить элемент
+  no-elements-yet: Элементов пока нет.
+  use-the-toolbar-to-add-elements: Добавьте элементы с панели инструментов.
+  properties: Свойства
+  rotation: Поворот
+  z-index: Порядок (Z)
+  opacity: Непрозрачность
+  content: Содержимое
+  enter-text-or-use-variable-name-syntax: 'Введите текст или используйте ''{variable.name}''...'
+  insert-variable-or-formula: Вставить переменную или формулу
+  image-source: Источник изображения
+  change-variable: Изменить переменную
+  uploading-2: Загрузка...
+  replace-image: Заменить изображение
+  click-to-upload-image: 'Нажмите, чтобы загрузить изображение'
+  use-variable-e-g-company-logo: 'Использовать переменную (например, ''{company.logo}'')'
+  alt-text: Описание изображения
+  describe-the-image: Опишите изображение
+  object-fit: Заполнение
+  border-radius: Скругление углов
+  column-label: Название колонки
+  remove-column: Удалить колонку
+  no-columns-defined-add-one-below: Колонок нет. Добавьте ниже.
+  add-column: Добавить колонку
+  variable: Переменная
+  query: Запрос
+  manual: Вручную
+  data-variable: Переменная с данными
+  insert-variable: Вставить переменную
+  the-variable-must-resolve-to-an-array: Переменная должна содержать массив объектов. Ключи объектов должны совпадать с ключами колонок выше. Сохранённые запросы находятся здесь в разделе
+  api-endpoint: Адрес API
+  a-path-on-the-fleetbase-api-requests: 'Путь в API Fleetbase. Запросы идут с вашим сеансом, поэтому полные адреса других серверов не принимаются.'
+  query-parameters: Параметры запроса
+  remove-parameter: Удалить параметр
+  no-parameters: Параметров нет.
+  add-parameter: Добавить параметр
+  values-may-hold-variable-tokens-such-as: 'В значениях можно использовать переменные, например'
+  resolved-when-the-template-is-rendered: ': они подставляются при построении шаблона.'
+  response-path: Путь в ответе
+  dotted-path-to-the-array-of-rows: 'Путь через точку к массиву строк в ответе. Оставьте пустым, если ответ сам является массивом.'
+  testing: Проверяем…
+  test-query: Проверить запрос
+  returned: Получено
+  sent-without-unresolved-parameters: 'Отправлено без параметров, которые не удалось подставить:'
+  keys: 'Ключи:'
+  use-these-as-columns: Взять как колонки
+  row: Строка
+  remove-row: Удалить строку
+  define-columns-first: Сначала задайте колонки.
+  no-rows-yet: Строк пока нет.
+  add-row: Добавить строку
+  table-style: Стиль таблицы
+  header-bg: Фон заголовка
+  header-text: Текст заголовка
+  border-color: Цвет рамки
+  cell-padding: Отступ в ячейке
+  row-alt-color: Цвет чётных строк
+  line: Линия
+  color: Цвет
+  width-px: Ширина (px)
+  style: Стиль
+  shape: Форма
+  fill-color: Цвет заливки
+  font-family: Шрифт
+  size-px: Размер (px)
+  weight: Толщина
+  line-height: Высота строки
+  letter-spacing: Межбуквенный интервал
+  alignment: Выравнивание
+  background: Фон
+  padding-px: Отступ (px)
+  border: Рамка
+  radius-px: Скругление (px)
+  canvas-settings: Настройки листа
+  template-name: Название шаблона
+  template-name-2: Название шаблона
+  paper-size: Размер бумаги
+  orientation: Ориентация
+  background-color: Цвет фона
+  queries: Запросы
+  add-query: Добавить запрос
+  edit-query: Изменить запрос
+  delete-query: Удалить запрос
+  no-queries-yet: Запросов пока нет.
+  queries-load-data-from-fleetbase-models-at: Запросы загружают данные Fleetbase при построении и сохраняются вместе с шаблоном.
+  basic-info: Основное
+  label: Название
+  e-g-recent-orders: 'например, последние заказы'
+  variable-name: Имя переменной
+  auto-derived-from-label-if-left-blank: 'Если оставить пустым, возьмётся из названия.'
+  optional-description-2: 'Описание, необязательно'
+  resource-type: Тип данных
+  select-the-fleetbase-model-this-query-runs: 'Выберите, какие данные Fleetbase запрашивать.'
+  filter-conditions: Условия фильтра
+  value-or-variable: 'значение или ''{variable}'''
+  no-conditions-all-records-will-be-returned: 'Условий нет: вернутся все записи.'
+  sort: Сортировка
+  add-sort-2: Добавить сортировку
+  field-e-g-created-at: 'поле (например, created_at)'
+  ascending: По возрастанию
+  descending: По убыванию
+  remove-sort: Удалить сортировку
+  no-sort-default-model-order-will-be: 'Сортировки нет: используется порядок по умолчанию.'
+  limit: Лимит
+  no-limit: Без ограничения
+  max-number-of-rows-to-return: 'Сколько строк вернуть, не больше.'
+  eager-load-with: Загрузить вместе (with)
+  e-g-driver-vehicle: 'например, driver,vehicle'
+  comma-separated-relationship-names-to-eager-load: Названия связей через запятую.
+  zoom-out: Отдалить
+  reset-zoom: Сбросить масштаб
+  zoom-in: Приблизить
+  rotate-left-90: Повернуть влево на 90°
+  rotate-right-90: Повернуть вправо на 90°
+  undo: Отменить
+  redo: Вернуть
+  preview-template: Предпросмотр шаблона
+  preview: Предпросмотр
+  insert-variable-or-formula-2: Вставить переменную или формулу
+  variables: Переменные
+  formula: Формула
+  search-variables: Поиск переменных...
+  global: Общие
+  always-available: Доступны всегда
+  no-variables-match: Нет переменных по запросу "
+  formula-syntax: Как писать формулы
+  use-variables-inside-the-expression: 'Переменные внутри выражения:'
+  supported-round-abs-ceil-floor: 'Можно использовать: + − × ÷ ( ) round() abs() ceil() floor()'
+  quick-insert-variable: Быстрая вставка переменной
+  insert-formula: Вставить формулу
+  heading: Заголовок
+  font: Шрифт
+  clear-color: Сбросить цвет
+  align-left: По левому краю
+  align-center: По центру
+  align-right: По правому краю
+  paragraph: Абзац
+  blockquote: Цитата
+  codeblock: Блок кода
+  insert-horizontal-rule: Вставить горизонтальную линию
+  bold: Жирный
+  italic: Курсив
+  strikethrough: Зачёркнутый
+  list: Список
+  ordered-list: Нумерованный список
+  insert-table: Вставить таблицу
+  table: Таблица
+  modify-current-table: Изменить таблицу
+  insert-image: Вставить изображение
+  insert-youtube-video: Вставить видео YouTube
+  add-language: Добавить язык
+  add-new-translation: Добавить перевод
+  translation-key: Ключ перевода
+  translation-value: Текст перевода
+  running-report: Строим отчёт...
+  last-run: Последний запуск
+  showing-saved-results: Показан сохранённый результат
+  refresh: Обновить
+  change-report: Сменить отчёт
+  showing-first: Показаны первые
+  loading-report: Загружаем отчёт...
+  no-report: Отчёта нет
+  select-a-report-to-view: Выберите отчёт для просмотра.
+  select-report: Выберите отчёт
+  activity: Активность
+  comment: Комментарий
+  write-a-reply-2: Напишите ответ…
+  write-a-comment: Напишите комментарий…
+  sending: Отправляем…
+  bulk-search: Массовый поиск
+  input-comma-delimited-id-s-to-perform: 'Введите ID через запятую, чтобы найти сразу несколько'
+  fleetbase-user: Пользователь Fleetbase
+  no-conversations-match: Подходящих чатов нет.
+  no-conversations-yet: Чатов пока нет.
+  untitled-chat: Чат без названия
+  write-a-comment-2: Напишите комментарий
+  discard: Отменить изменения
+  saving: Сохраняем…
+  deleting: Удаляем…
+  'yes': Да
+  records: Записи
+  full-row: Вся строка
+  add-values: Добавьте значения...
+  min: Мин.
+  max: Макс.
+  edit-filter: Изменить фильтр
+  update-filter: Обновить фильтр
+  stop-using-as-default: Не использовать по умолчанию
+  make-default: Сделать планом по умолчанию
+  stop-sharing-with-team: Закрыть доступ команде
+  share-with-team: Открыть доступ команде
+  kanban-board: Канбан-доска
+  discarding: Отменяем…
+  save-changes-2: Сохранить изменения
+  open-as-its-own-window: Открыть в отдельном окне
+  open-as-its-own-tab: Открыть в отдельной вкладке
+  unpin-pages-rail: Открепить список страниц
+  pin-pages-as-a-rail: Закрепить список страниц сбоку
+  collapse-menu: Свернуть меню
+  show-menu: Показать меню
+  collapse-settings-menu: Свернуть меню настроек
+  show-settings-menu: Показать меню настроек
+  left: Слева
+  right: Справа
+  compact: Компактно
+  default: По умолчанию
+  copied-2: Скопировано
+  copy-details: Скопировать сведения
+  click-to-unpin: 'Нажмите, чтобы открепить'
+  click-to-pin-to-bar: 'Нажмите, чтобы закрепить на панели'
+  ending: Завершаем…
+  end-session: Завершить сеанс
+  all-read: Всё прочитано
+  create-new: Создать
+  search-or-jump-to: Найти или перейти...
+  search-navigation: Поиск по навигации
+  taskbar: Панель задач
+  sandbox-data: Тестовые данные
+  live-data: Рабочие данные
+  view: Просмотр
+  what-s-new-in-fleetbase: Что нового в Fleetbase
+  guide-open-this-page-s-docs-beside: 'Руководство: открыть справку рядом со страницей'
+  restore-split: Вернуть размер
+  maximize: Развернуть
+  hide-raw-metadata: Скрыть исходные данные
+  view-raw-metadata: Показать исходные данные
+  confirm: Подтвердить
+  destructive: Необратимо
+  joining: Присоединяемся
+  select-a-time-zone: Выберите часовой пояс
+  creating: Создаём
+  create-2: Создать
+  verification-code: Код подтверждения
+  none-selected: Ничего не выбрано
+  no-conditions: Нет условий
+  no-grouping: Нет группировки
+  no-joins: Нет связей
+  no-sorting: Нет сортировки
+  no-source-selected: Источник не выбран
+  put-back-beside-the-sheet: Вернуть к карточке
+  pop-out-beside: Открыть рядом
+  no-records-match-these-filters: Нет записей по этим фильтрам
+  couldn-t-load-these-records: Не удалось загрузить записи
+  no-records-found: Записей не найдено
+  jobs: заказов
+  live: Сейчас
+  hide-element: Скрыть элемент
+  show-element: Показать элемент
+  qr-code: QR-код
+  barcode: Штрихкод
+  edit-query-2: Изменить запрос
+  new-query: Новый запрос
+  create-query: Создать запрос
+  translations: Переводы
+  upload-new: Загрузить новый
+  ok: ОК

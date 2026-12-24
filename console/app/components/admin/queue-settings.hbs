@@ -24,7 +24,7 @@
     <Settings::Section @title={{t "console-ui.worker"}}>
         <Settings::Row
             @label={{t "console-ui.queue-worker"}}
-            @sub={{if this.worker (or this.worker.detail this.worker.summary) (if this.hasLiveChecks "Not reported" this.pendingNote)}}
+            @sub={{if this.worker (or this.worker.detail this.worker.summary) (if this.hasLiveChecks (t "console-ui.not-reported") this.pendingNote)}}
             data-test-queue-worker
         >
             {{#if this.worker}}

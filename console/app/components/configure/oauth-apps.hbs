@@ -25,7 +25,7 @@
 {{/if}}
 
 {{#if this.form}}
-    <ContentPanel @title={{if this.editing (concat "Edit " this.editing.name) "Register an app"}} @open={{true}} @wrapperClass="bordered-classic" data-test-oauth-app-form>
+    <ContentPanel @title={{if this.editing (concat "Edit " this.editing.name) (t "console-ui.register-an-app")}} @open={{true}} @wrapperClass="bordered-classic" data-test-oauth-app-form>
         <div class="space-y-6">
             <section>
                 <h4 class="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{{t "console-ui.app"}}</h4>
@@ -45,7 +45,7 @@
                                     <span>{{t "console-ui.uploading"}}</span>
                                 {{else}}
                                     <FaIcon @icon="image" class="mr-1.5" />
-                                    <span>{{if this.form.logo_url "Replace logo" "Upload logo"}}</span>
+                                    <span>{{if this.form.logo_url (t "console-ui.replace-logo") (t "console-ui.upload-logo")}}</span>
                                 {{/if}}
                             </a>
                         </FileUpload>
@@ -54,7 +54,7 @@
                         {{/if}}
                     </div>
                 </InputGroup>
-                <InputGroup @name={{t "console-ui.name"}} @helpText="Shown on the consent screen as “{{if this.form.name this.form.name 'App'}} wants to access your Fleetbase account”.">
+                <InputGroup @name={{t "console-ui.name"}} @helpText="Shown on the consent screen as “{{if this.form.name this.form.name (t "console-ui.app")}} wants to access your Fleetbase account”.">
                     <Input class="form-input w-full" @value={{this.form.name}} placeholder={{t "console-ui.e-g-apphelm"}} {{on "input" (fn this.setField "name")}} />
                 </InputGroup>
                 <InputGroup @name={{t "console-ui.description"}}>
@@ -138,7 +138,7 @@
             <Button
                 @type="primary"
                 @icon="save"
-                @text={{if this.editing "Save changes" "Register app"}}
+                @text={{if this.editing (t "console-ui.save-changes-2") (t "console-ui.register-app")}}
                 @isLoading={{this.save.isRunning}}
                 @disabled={{this.isUploadingLogo}}
                 @onClick={{perform this.save}}
@@ -172,7 +172,7 @@
                             <div class="truncate text-sm font-semibold text-text">{{app.name}}</div>
                             <ClickToCopy @value={{app.id}} class="block truncate font-mono text-xs text-muted">{{app.id}}</ClickToCopy>
                         </div>
-                        <Badge @status={{if app.disabled_at "danger" "success"}} @size="xs" class="ml-2 shrink-0">{{if app.disabled_at "Off" "Active"}}</Badge>
+                        <Badge @status={{if app.disabled_at "danger" "success"}} @size="xs" class="ml-2 shrink-0">{{if app.disabled_at (t "console-ui.off") (t "console-ui.active")}}</Badge>
                     </div>
                 </Card.header>
                 <Card.body class="flex-1 space-y-2 px-3 py-2.5 text-xs text-muted">
@@ -180,7 +180,7 @@
                         <p class="line-clamp-2">{{app.description}}</p>
                     {{/if}}
                     <div class="flex flex-wrap items-center gap-1">
-                        <Badge @status="default" @hideStatusDot={{true}} @size="xs">{{if app.confidential "Confidential" "Public"}}</Badge>
+                        <Badge @status="default" @hideStatusDot={{true}} @size="xs">{{if app.confidential (t "console-ui.confidential") (t "console-ui.public")}}</Badge>
                         {{#if app.official}}
                             <Badge @status="info" @hideStatusDot={{true}} @size="xs">{{t "console-ui.made-by-fleetbase"}}</Badge>
                         {{/if}}
@@ -208,7 +208,7 @@
                                             <div class="min-w-0">
                                                 <div class="truncate text-text">{{grant.user.name}}
                                                     <span class="text-muted">{{grant.user.email}}</span></div>
-                                                <div class="truncate text-muted">{{if grant.organization grant.organization.name "Sign-in only"}}</div>
+                                                <div class="truncate text-muted">{{if grant.organization grant.organization.name (t "console-ui.sign-in-only")}}</div>
                                             </div>
                                             <Button
                                                 @size="xs"
@@ -239,7 +239,7 @@
                                 @size="xs"
                                 @icon="users"
                                 @type={{if (eq this.grantsFor.id app.id) "primary" "default"}}
-                                @helpText={{if (eq this.grantsFor.id app.id) "Hide who authorized it" "Who authorized it"}}
+                                @helpText={{if (eq this.grantsFor.id app.id) (t "console-ui.hide-who-authorized-it") (t "console-ui.who-authorized-it")}}
                                 @isLoading={{and this.showGrants.isRunning (eq this.grantsFor.id app.id)}}
                                 @onClick={{if (eq this.grantsFor.id app.id) this.hideGrants (perform this.showGrants app)}}
                             />
@@ -247,7 +247,7 @@
                                 @size="xs"
                                 @icon="power-off"
                                 @type={{if app.disabled_at "primary" "danger"}}
-                                @helpText={{if app.disabled_at "Turn on" "Turn off"}}
+                                @helpText={{if app.disabled_at (t "console-ui.turn-on") (t "console-ui.turn-off")}}
                                 @onClick={{fn this.confirmToggle app}}
                             />
                         </div>

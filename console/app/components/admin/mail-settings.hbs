@@ -41,7 +41,7 @@
                     <span class="console-sp-value console-admin-mono">{{or this.aws.region "—"}}</span>
                 </Settings::Row>
                 <Settings::Row @label={{t "console-ui.credentials"}} @sub="AWS keys from Services">
-                    <Admin::Pill @tone={{if this.aws.configured "info" "warn"}}>{{if this.aws.configured "Shared with AWS" "No AWS keys"}}</Admin::Pill>
+                    <Admin::Pill @tone={{if this.aws.configured "info" "warn"}}>{{if this.aws.configured (t "console-ui.shared-with-aws") (t "console-ui.no-aws-keys")}}</Admin::Pill>
                     <LinkTo @route="console.admin.virtual" @model="platform" @query={{hash view="services" tab=null}} class="btn btn-default btn-xs console-admin-button">{{t "console-ui.open"}}</LinkTo>
                 </Settings::Row>
             {{/if}}
@@ -75,7 +75,7 @@
         <Settings::Row @label={{t "console-ui.from-name"}} @for="mail-from-name">
             <input id="mail-from-name" class="form-input" value={{this.fromName}} placeholder="Fleetbase" {{on "input" (fn this.set "fromName")}} />
         </Settings::Row>
-        <Settings::Row @label={{t "console-ui.from-address"}} @sub={{if this.isSes "Must be verified in SES"}} @for="mail-from-address">
+        <Settings::Row @label={{t "console-ui.from-address"}} @sub={{if this.isSes (t "console-ui.must-be-verified-in-ses")}} @for="mail-from-address">
             <input id="mail-from-address" class="form-input" type="email" value={{this.fromAddress}} placeholder="hello@example.com" {{on "input" (fn this.set "fromAddress")}} />
         </Settings::Row>
     </Settings::Section>

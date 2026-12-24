@@ -18,7 +18,7 @@
             {{/if}}
         </:actions>
         <:default>
-            <Settings::Row @label={{t "console-ui.rate-limiting"}} @sub={{if this.enabled "Throttle API requests per consumer" "Off: any consumer can send unlimited requests"}}>
+            <Settings::Row @label={{t "console-ui.rate-limiting"}} @sub={{if this.enabled (t "console-ui.throttle-api-requests-per-consumer") (t "console-ui.off-any-consumer-can-send-unlimited-requests")}}>
                 <Toggle @isToggled={{this.enabled}} @onToggle={{this.toggleEnabled}} @disabled={{this.isBusy}} aria-label={{t "console-ui.rate-limiting"}} />
             </Settings::Row>
             <Settings::Row @label={{t "console-ui.requests-per-minute"}} @sub="Environment default {{this.defaults.max_attempts}}" @for="rate-limit-max">
@@ -100,7 +100,7 @@
                             <Admin::Pill @tone="critical" @dot={{true}}>{{t "console-ui.orphaned"}}</Admin::Pill>
                             <Button @size="xs" @text={{t "console-ui.remove"}} @onClick={{fn this.remove row.override}} data-test-override-remove />
                         {{else}}
-                            <Button @size="xs" @text={{if row.isEditing "Close" "Edit"}} @onClick={{fn this.edit row.override}} data-test-override-edit />
+                            <Button @size="xs" @text={{if row.isEditing (t "console-ui.close") (t "console-ui.edit")}} @onClick={{fn this.edit row.override}} data-test-override-edit />
                         {{/if}}
                     </:default>
                 </Settings::Row>

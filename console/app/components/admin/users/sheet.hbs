@@ -1,6 +1,6 @@
 {{! U1–U4: one person's sheet; stacked on the organization sheet when opened from Members. }}
 <Sheet
-    @title={{or this.user.name "User"}}
+    @title={{or this.user.name (t "console-ui.user")}}
     @width="lg"
     @onClose={{@onClose}}
     @stackIndex={{or @stackIndex 0}}
@@ -19,7 +19,7 @@
                     <h2 class="console-admin-sheet-title">{{this.user.name}}</h2>
                     <div class="console-admin-sheet-badges">
                         <Admin::Pill @tone={{this.status.tone}} @dot={{true}}>{{this.status.label}}</Admin::Pill>
-                        <Admin::Pill @tone={{if this.user.email_verified_at "ok" "neutral"}}>{{if this.user.email_verified_at "Email verified" "Email unverified"}}</Admin::Pill>
+                        <Admin::Pill @tone={{if this.user.email_verified_at "ok" "neutral"}}>{{if this.user.email_verified_at (t "console-ui.email-verified") (t "console-ui.email-unverified")}}</Admin::Pill>
                         <Admin::Pill @tone={{if this.twoFa "ok" "neutral"}}>{{if this.twoFa "2FA on" "2FA off"}}</Admin::Pill>
                         {{#if this.isAdmin}}<Admin::Pill @tone="info">{{t "console-ui.system-admin"}}</Admin::Pill>{{/if}}
                     </div>

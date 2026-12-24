@@ -12,7 +12,7 @@
             {{else if (eq @row.two_factor_method "email")}}
                 {{t "console-ui.email"}}
             {{else}}
-                {{or @row.two_factor_method "System default"}}
+                {{or @row.two_factor_method (t "console-ui.system-default")}}
             {{/if}}
         </div>
     </div>

@@ -16,7 +16,7 @@
     {{/each}}
 </div>
 <dl class="console-admin-facts">
-    <div><dt>{{t "console-ui.owner"}}</dt><dd>{{or this.owner.name "Missing owner"}}</dd></div>
+    <div><dt>{{t "console-ui.owner"}}</dt><dd>{{or this.owner.name (t "console-ui.missing-owner")}}</dd></div>
     <div><dt>{{t "console-ui.owner-email"}}</dt><dd>{{or this.owner.email "—"}}</dd></div>
     <div><dt>{{t "console-ui.owner-phone"}}</dt><dd>{{or this.owner.phone "—"}}</dd></div>
 </dl>

@@ -36,7 +36,7 @@
                 {{yield to="confirm"}}
                 {{#if @phrase}}
                     <label class="console-admin-flow-field">
-                        <span>{{or @phraseLabel "Type the name to confirm"}}</span>
+                        <span>{{or @phraseLabel (t "console-ui.type-the-name-to-confirm")}}</span>
                         <input
                             type="text"
                             class="form-input"
@@ -89,7 +89,7 @@
                 {{#if this.isLast}}
                     <Button
                         @type={{if (eq (or @tone "critical") "critical") "danger" "primary"}}
-                        @text={{or @submitText "Confirm"}}
+                        @text={{or @submitText (t "console-ui.confirm")}}
                         @isLoading={{this.submit.isRunning}}
                         @disabled={{not this.canSubmit}}
                         @onClick={{perform this.submit}}
@@ -98,7 +98,7 @@
                 {{else}}
                     <Button
                         @type="primary"
-                        @text={{if (eq this.step "details") (if (eq @hasPreview false) "Continue" "Preview") "Continue"}}
+                        @text={{if (eq this.step "details") (if (eq @hasPreview false) (t "console-ui.continue") (t "console-ui.preview")) (t "console-ui.continue")}}
                         @disabled={{not this.canContinue}}
                         @onClick={{this.next}}
                         data-test-flow-next

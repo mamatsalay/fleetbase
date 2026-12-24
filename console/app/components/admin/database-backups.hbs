@@ -5,7 +5,7 @@
             <div class="grid grid-cols-1 gap-4 text-sm md:grid-cols-2">
                 <div data-test-last-success>
                     <div class="text-xs uppercase tracking-wide text-muted">{{t "console-ui.last-successful-backup"}}</div>
-                    <div class="mt-1 font-semibold text-text">{{or this.lastSuccessLabel "Never"}}</div>
+                    <div class="mt-1 font-semibold text-text">{{or this.lastSuccessLabel (t "console-ui.never")}}</div>
                 </div>
                 <div data-test-last-run>
                     <div class="text-xs uppercase tracking-wide text-muted">{{t "console-ui.last-run"}}</div>
@@ -38,7 +38,7 @@
 
     <ContentPanel @title={{t "console-ui.backup-schedule"}} @open={{true}} @wrapperClass="bordered-classic">
         <InputGroup @name={{t "console-ui.scheduled-backups"}} @helpText={{t "console-ui.when-enabled-each-selected-database-is-dumped"}}>
-            <Toggle @isToggled={{this.enabled}} @onToggle={{this.toggleEnabled}} @label={{if this.enabled "Enabled" "Disabled"}} @disabled={{this.isBusy}} data-test-enabled-toggle />
+            <Toggle @isToggled={{this.enabled}} @onToggle={{this.toggleEnabled}} @label={{if this.enabled (t "console-ui.enabled") (t "console-ui.disabled")}} @disabled={{this.isBusy}} data-test-enabled-toggle />
         </InputGroup>
 
         {{! No @disabled on the selects: Select reads it once, in its constructor, so binding it
@@ -59,7 +59,7 @@
                 @name={{t "console-ui.time-utc"}}
                 @type="time"
                 @value={{this.time}}
-                @helpText={{if this.isHourly "Hourly backups use only the minute, e.g. 00:15 runs at a quarter past every hour." "The time of day the backup starts, in UTC."}}
+                @helpText={{if this.isHourly (t "console-ui.hourly-backups-use-only-the-minute-e") (t "console-ui.the-time-of-day-the-backup-starts")}}
                 disabled={{this.isBusy}}
                 data-test-time
             />
@@ -160,7 +160,7 @@
             <Toggle
                 @isToggled={{this.notifyOnFailure}}
                 @onToggle={{this.toggleNotifyOnFailure}}
-                @label={{if this.notifyOnFailure "Notifying" "Not notifying"}}
+                @label={{if this.notifyOnFailure (t "console-ui.notifying") (t "console-ui.not-notifying")}}
                 @disabled={{this.isBusy}}
                 data-test-notify-toggle
             />

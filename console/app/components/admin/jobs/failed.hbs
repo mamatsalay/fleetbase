@@ -28,7 +28,7 @@
                 <EmptyState
                     @icon="circle-check"
                     @tone="neutral"
-                    @title={{if this.query "No failed jobs match" "No failed jobs"}}
+                    @title={{if this.query (t "console-ui.no-failed-jobs-match") (t "console-ui.no-failed-jobs")}}
                     @description={{t "console-ui.a-job-that-throws-after-its-last"}}
                 />
             </div>

@@ -316,7 +316,7 @@
             <input
                 class="form-input console-admin-mono"
                 value={{this.blockValue}}
-                placeholder={{if (eq this.blockKind "country") "Two-letter code, e.g. KP" "e.g. +881"}}
+                placeholder={{if (eq this.blockKind "country") (t "console-ui.two-letter-code-e-g-kp") "e.g. +881"}}
                 aria-label={{t "console-ui.destination-to-block"}}
                 {{on "input" (fn this.set "blockValue")}}
                 data-test-sms-guard-block-value
@@ -375,7 +375,7 @@
                                 <td data-label="Countries" class="console-admin-mono">{{row.countries}}</td>
                                 <td data-label="Note" class="console-admin-muted" title={{row.override.note}}>{{or row.override.note "—"}}</td>
                                 <td class="is-end">
-                                    <Button @size="xs" @text={{if row.isEditing "Close" "Edit"}} @onClick={{fn this.edit row.override}} data-test-sms-guard-exception-edit />
+                                    <Button @size="xs" @text={{if row.isEditing (t "console-ui.close") (t "console-ui.edit")}} @onClick={{fn this.edit row.override}} data-test-sms-guard-exception-edit />
                                 </td>
                             </tr>
                             {{#if row.isEditing}}

@@ -1,6 +1,6 @@
 {{! OS1–OS6: the organization's sheet over the list; a member's user sheet stacks on it. }}
 <Sheet
-    @title={{or this.organization.name "Organization"}}
+    @title={{or this.organization.name (t "console-ui.organization")}}
     @width="xl"
     @onClose={{@onClose}}
     @stackIndex={{0}}

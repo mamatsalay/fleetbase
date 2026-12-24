@@ -3,7 +3,7 @@
     @title={{t "console-ui.messaging"}}
     @description={{t "console-ui.email-sms-and-push-each-with-a"}}
     @slot="console:admin:platform:messaging"
-    @tabs={{array (hash id="email" label="Email") (hash id="sms" label="SMS") (hash id="push" label="Push")}}
+    @tabs={{array (hash id="email" label=(t "console-ui.email")) (hash id="sms" label="SMS") (hash id="push" label=(t "console-ui.push"))}}
     @tab={{@controller.tab}}
     @onTab={{@controller.setTab}}
     @class="console-sp"

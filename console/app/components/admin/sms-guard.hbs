@@ -6,7 +6,7 @@
 
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <InputGroup @name={{t "console-ui.guard"}} @helpText={{t "console-ui.when-disabled-no-text-message-is-ever"}}>
-                <Toggle @isToggled={{this.enabled}} @onToggle={{this.toggleEnabled}} @label={{if this.enabled "Enabled" "Disabled"}} @disabled={{this.isBusy}} />
+                <Toggle @isToggled={{this.enabled}} @onToggle={{this.toggleEnabled}} @label={{if this.enabled (t "console-ui.enabled") (t "console-ui.disabled")}} @disabled={{this.isBusy}} />
             </InputGroup>
             <InputGroup @name={{t "console-ui.mode"}} @helpText={{t "console-ui.monitor-lets-every-message-through-and-logs"}}>
                 <select class="form-select form-input w-full" disabled={{this.isBusy}} {{on "change" this.changeMode}} data-test-mode>

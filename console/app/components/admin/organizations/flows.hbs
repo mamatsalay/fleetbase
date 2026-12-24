@@ -118,7 +118,7 @@
                                             type="number"
                                             class="form-input console-admin-limit-input"
                                             aria-label="{{limit.title}} limit"
-                                            placeholder={{or limit.default "No limit"}}
+                                            placeholder={{or limit.default (t "console-ui.no-limit")}}
                                             value={{limit.limit}}
                                             {{on "change" (fn this.setLimit limit)}}
                                         /></td>
@@ -146,12 +146,12 @@
                 <div class="console-admin-flow-impact-row"><span>{{t "console-ui.organization"}}</span><strong>{{this.name}}</strong></div>
                 <div class="console-admin-flow-impact-row"><span>{{t "console-ui.ends-after"}}</span><strong>{{if this.legacy "until you end it" (concat this.minutes " minutes")}}</strong></div>
                 <div class="console-admin-flow-impact-row"><span>{{t "console-ui.banner-while-impersonating"}}</span><strong>{{t "console-ui.yes-with-end"}}</strong></div>
-                <div class="console-admin-flow-impact-row"><span>{{t "console-ui.logged-in-the-audit-log"}}</span><strong>{{if this.legacy "No" "Yes"}}</strong></div>
+                <div class="console-admin-flow-impact-row"><span>{{t "console-ui.logged-in-the-audit-log"}}</span><strong>{{if this.legacy (t "console-ui.no") (t "console-ui.yes")}}</strong></div>
             </div>
         {{else if (eq this.id "limits")}}
             <div class="console-admin-flow-impact">
                 {{#each-in this.limitDraft as |key value|}}
-                    <div class="console-admin-flow-impact-row"><span>{{key}}</span><strong>{{if (eq value null) "No limit" value}}</strong></div>
+                    <div class="console-admin-flow-impact-row"><span>{{key}}</span><strong>{{if (eq value null) (t "console-ui.no-limit") value}}</strong></div>
                 {{/each-in}}
             </div>
         {{else}}

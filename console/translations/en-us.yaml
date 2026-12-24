@@ -2129,3 +2129,1004 @@ console-ui:
   alphanumeric-sender-id: Alphanumeric sender ID
   sender-id: Sender ID
   organization-2fa: Organization 2FA
+  never: Never
+  hourly-backups-use-only-the-minute-e: 'Hourly backups use only the minute, e.g. 00:15 runs at a quarter past every hour.'
+  the-time-of-day-the-backup-starts: 'The time of day the backup starts, in UTC.'
+  notifying: Notifying
+  not-notifying: Not notifying
+  not-reported: Not reported
+  type-the-name-to-confirm: Type the name to confirm
+  continue: Continue
+  preview: Preview
+  no-failed-jobs-match: No failed jobs match
+  no-failed-jobs: No failed jobs
+  shared-with-aws: Shared with AWS
+  no-aws-keys: No AWS keys
+  must-be-verified-in-ses: Must be verified in SES
+  'yes': 'Yes'
+  remove-for-org: Remove for org
+  install-for-org: Install for org
+  missing-owner: Missing owner
+  loading-apps: Loading apps…
+  no-apps-in-this-view: No apps in this view.
+  disable: Disable
+  turn-on: Turn on
+  settings: Settings
+  grants: Grants
+  replace-logo: Replace logo
+  upload-logo: Upload logo
+  a-public-app-it-has-no-secret: 'A public app: it has no secret and must use PKCE.'
+  no-website: No website
+  no-description: No description
+  sign-in-only: Sign-in only
+  loading-2: Loading…
+  nothing-logged-for-this-app-yet: Nothing logged for this app yet.
+  registers-the-app: Registers the app
+  unsaved-changes-to-this-app: Unsaved changes to this app
+  register-app: Register app
+  save-changes-2: Save changes
+  realtime: Realtime
+  push: Push
+  consumers: Consumers
+  not-checked-yet: Not checked yet
+  security: Security
+  generate-platform-api-token: Generate platform API token
+  hide: Hide
+  show: Show
+  rotate-2: Rotate
+  generate-2: Generate
+  uploaded: Uploaded
+  a-p8-file: A .p8 file
+  replace: Replace
+  upload: Upload
+  app-store-and-testflight-builds: App Store and TestFlight builds
+  sandbox-builds-run-from-xcode: 'Sandbox: builds run from Xcode'
+  the-service-account-s-json-key: The service account's JSON key
+  throttle-api-requests-per-consumer: Throttle API requests per consumer
+  off-any-consumer-can-send-unlimited-requests: 'Off: any consumer can send unlimited requests'
+  tracking: Tracking
+  not-tracking: Not tracking
+  reachable: Reachable
+  not-reachable: Not reachable
+  verify-socket-tokens-and-authorize-subscriptions: Verify socket tokens and authorize subscriptions
+  set-socketcluster-auth-key-on-the-api-2: Set SOCKETCLUSTER_AUTH_KEY on the API and the socket server first
+  two-letter-code-e-g-kp: 'Two-letter code, e.g. KP'
+  budgets-per-destination-ip-and-organization: 'Budgets per destination, IP and organization'
+  hide-advanced: Hide advanced
+  advanced: Advanced
+  json-key-file: JSON key file
+  upload-the-service-account-s-json-key: Upload the service account's JSON key
+  system-default: System default
+  no-phone: No phone
+  nothing-recorded-yet: Nothing recorded yet.
+  add-to-organization: Add to organization…
+  type-to-search: Type to search
+  not-possible-while-owner-transfer-ownership-firs: 'Not possible while owner: transfer ownership first'
+  activation-waits-until-their-2fa-is-on: Activation waits until their 2FA is on
+  no-sessions-or-tokens: No sessions or tokens.
+  user: User
+  email-verified: Email verified
+  email-unverified: Email unverified
+  public: Public
+  hide-who-authorized-it: Hide who authorized it
+  who-authorized-it: Who authorized it
+  turn-off: Turn off
+  hide-advanced-settings: Hide Advanced Settings
+  advanced-settings: Advanced Settings
+  no-status-was-returned: No status was returned.
+  console-setting: Console setting
+  socket-server-default-env: Socket server default (env)
+  catch: Catch
+  account: Account
+  database-configuration: Database Configuration
+  filesystem-configuration: Filesystem Configuration
+  mail-configuration: Mail Configuration
+  notification-channels-configuration: Notification Channels Configuration
+  queue-configuration: Queue Configuration
+  services-configuration: Services Configuration
+  socket-configuration: Socket Configuration
+  system-configuration: System Configuration
+  no-users-found: No users found
+  this-organization-does-not-have-users-matching: This organization does not have users matching the current view.
+  no-users-match-your-filters: No users match your filters
+  adjust-the-search-or-filters-to-find: Adjust the search or filters to find another organization user.
+  dashboard: Dashboard
+  invite: Invite
+  'no': 'No'
+
+ember-ui:
+  reply: Reply
+  delete: Delete
+  show: Show
+  comments-couldn-t-load: Comments couldn’t load.
+  try-again: Try again
+  replying-to: Replying to
+  cancel-reply: Cancel reply
+  changed-attributes: Changed attributes
+  attribute: Attribute
+  previous-value: Previous value
+  new-value: New value
+  no-activity-yet: No activity yet
+  data-input: Data Input
+  remove: Remove
+  'no': 'No'
+  search: Search
+  search-input: Search Input
+  directory: Directory
+  loading: Loading...
+  clear: Clear
+  history: History
+  open-as-tab: Open as tab
+  close-chat: Close chat
+  suggestions: Suggestions
+  send: Send
+  new-chat: New Chat
+  select-one-or-more-teammates: Select one or more teammates
+  close-new-chat: Close new chat
+  chat-name: Chat name
+  optional: Optional
+  contacts: Contacts
+  search-teammates: Search teammates
+  no-contacts-found: No contacts found
+  try-a-different-name-email-or-phone: 'Try a different name, email, or phone number.'
+  cancel: Cancel
+  create-chat: Create Chat
+  attachment: Attachment
+  end-chat: End chat
+  open-in-its-own-window: Open in its own window
+  attach-file: Attach file
+  you-are-not-in-this-conversation: You are not in this conversation.
+  messages: Messages
+  close-chat-inbox: Close chat inbox
+  search-conversations: Search conversations
+  no-conversations-found: No conversations found
+  start-a-new-chat-or-adjust-your: Start a new chat or adjust your search.
+  open-chat-inbox: Open chat inbox
+  chat: Chat
+  conversations: Conversations
+  new-message: New message
+  loading-conversations: Loading conversations…
+  choose-a-conversation-or-start-a-new: 'Choose a conversation, or start a new one.'
+  click-to-download-attachment: Click to download attachment
+  add-attachment: Add Attachment
+  type-your-message-here: Type your message here
+  copied: Copied!
+  click-to-copy: Click to copy
+  search-modules-pages-records-and-actions: 'Search modules, pages, records and actions'
+  tab-to-scope-esc-to-close: Tab to scope · Esc to close
+  scope: Scope
+  opens-beside-this-page: ⧉ Opens beside this page
+  opens-in-a-new-tab: Opens in a new tab
+  results: Results
+  tab: ↗ Tab
+  beside: ⧉ Beside
+  nothing-matches: Nothing matches “
+  searching: Searching…
+  move: ↑↓ move
+  open: ⏎ open
+  new-tab: ⏎ new tab
+  open-beside: ⇧⏎ open beside
+  tab-scope: Tab scope
+  esc-close: Esc close
+  not-saved-your-text-is-kept: Not saved. Your text is kept.
+  team-only: Team only
+  write-a-reply: Write a reply
+  none-yet-write-what-your-team-should: None yet. Write what your team should know.
+  save: Save
+  edit-your-comment: Edit your comment
+  in-reply-to: In reply to
+  keep-it: Keep it
+  edit: Edit
+  delete-your-comment: Delete your comment
+  comments-did-not-load: Comments did not load.
+  the-rest-is-fine: The rest is fine.
+  loading-comments: Loading comments
+  no-comments-yet: No comments yet
+  write-down-what-your-team-should-know: Write down what your team should know.
+  latitude: Latitude
+  longitude: Longitude
+  select-from-map: Select from map
+  draggable-map-marker: Draggable map marker
+  address-search: Address Search
+  enter-address: Enter address
+  lookup: Lookup
+  done: Done
+  search-by-currency-code: Search by currency code
+  field-label: Field Label
+  field-description: Field Description
+  field-help-text: Field Help Text
+  field-is-required: Field is required
+  field-is-editable: Field is editable
+  field-type: Field Type
+  select-field-type: Select field type...
+  field-model-type: Field Model Type
+  select-model-type: Select model type
+  width-in-the-form: Width in the form
+  yyyy-mm-dd: YYYY-MM-DD
+  uploading: Uploading
+  saved: Saved
+  options: Options
+  no-options-yet-add-the-choices-people: No options yet. Add the choices people pick from.
+  add-option: Add option
+  signature: Signature
+  download: Download
+  save-changes: Save Changes
+  columns: Columns
+  new-field: New field
+  delete-group: Delete group
+  required: Required
+  width-in-the-form-click-to-change: 'Width in the form: click to change'
+  edit-field: Edit field
+  delete-field: Delete field
+  no-fields-in-this-group-yet: No fields in this group yet.
+  no-custom-field-groups: No custom field groups
+  add-your-first-field-group-to-start: Add your first field group to start adding custom fields for
+  field-group: Field group
+  form-preview: Form preview
+  dd-mm-yyyy: dd/mm/yyyy
+  choose: Choose
+  upload: Upload
+  the-form-shows-here-as-you-add: The form shows here as you add fields.
+  remove-widget: Remove widget
+  remove-widget-from-the-dashboard: Remove widget from the dashboard
+  clear-search: Clear search
+  editing-dashboard: Editing dashboard
+  editing: Editing ·
+  drag-to-move-drag-a-corner-to: Drag to move · drag a corner to resize
+  save-layout: Save layout
+  date-input: Date Input
+  time-input: Time Input
+  loading-documentation: Loading documentation...
+  open-fleetbase-documentation: Open Fleetbase documentation
+  this-page-cannot-be-embedded-here-but: 'This page cannot be embedded here, but you can open it in a new tab.'
+  open-documentation: Open documentation
+  open-documentation-in-a-new-tab: Open documentation in a new tab
+  close-documentation: Close documentation
+  extensions: Extensions
+  filter-input: Filter Input
+  find-a-field: Find a field
+  fields: Fields
+  no-fields-match: No fields match “
+  operator: Operator
+  pick-a-field-to-filter-by: Pick a field to filter by.
+  advanced-filters: Advanced filters
+  match: Match
+  of-the-following: of the following
+  group-match: Group · match
+  group-match-2: Group match
+  remove-group: Remove group
+  condition: + Condition
+  no-conditions-yet: No conditions yet.
+  group: + Group
+  this-table-can-only-match-all-of: This table can only match all of its filters. Groups and “match any” need the server to read a filter tree.
+  apply-filters: Apply filters
+  active-filters: Active filters
+  group-2: Group
+  add-filter: Add filter
+  filter: Filter
+  advanced-and-or: Advanced · AND/OR
+  clear-all: Clear all
+  field: Field
+  field-2: Field…
+  remove-condition: Remove condition
+  saved-views: Saved views
+  rename-view: Rename view
+  name-this-view: Name this view
+  view-name: View name
+  new-view: New view
+  save-current-as-a-view: + Save current as a view
+  views-save-filters-columns-pins-sort-and: 'Views save filters, columns, pins, sort and density.'
+  modified: ● modified
+  update: Update “
+  save-as-new-view: Save as new view
+  powered-by: Powered by
+  legal: Legal
+  add-a: + Add a
+  language: Language
+  search-languages: Search languages
+  step: Step
+  privacy: Privacy
+  terms: Terms
+  guide: Guide
+  open-the-guide-in-a-new-tab: Open the guide in a new tab
+  open-in-a-new-tab: Open in a new tab
+  close-the-guide: Close the guide
+  close: Close
+  focus-mode-dock-tabs-and-chat-are: 'Focus mode — dock, tabs and chat are hidden'
+  exit-focus-esc: Exit focus · Esc
+  unsaved-changes: Unsaved changes
+  dock-back-show-it-over-the-list: 'Dock back: show it over the list'
+  dock-back: ↙ Dock back
+  close-pane: Close pane
+  this-page-could-not-open-here: 'This page could not open here:'
+  is-a-map-page: is a map page
+  map-pages-use-the-map-behind-the: Map pages use the map behind the windows.
+  open-in-the-main-window: Open in the main window
+  you-re-offline-live-updates-are-paused: You’re offline. Live updates are paused; what you change is sent when you’re back.
+  offline: Offline
+  live-updates-are-paused-what-you-change: . Live updates are paused; what you change is sent when you’re back.
+  back-online: Back online
+  context: Context
+  home: Home
+  breadcrumb: Breadcrumb
+  status: Status
+  split-view-open-a-page-beside-this: 'Split view: open a page beside this one'
+  split-view-open-a-page-beside-this-2: Split view — open a page beside this one
+  split: Split
+  all-apps: All apps
+  find-an-app: Find an app
+  in-the-dock: In the dock
+  more-apps: More apps
+  no-app-matches: No app matches “
+  customize-dock: Customize dock
+  opens-in-a-new-window: Opens in a new window
+  split-2: ⧉ Split
+  new-tab-2: new tab
+  page-matches: page matches “
+  find-a-setting: Find a setting
+  edited: Edited
+  no-setting-matches: No setting matches “
+  default-dock-for-this-role: Default dock for this role
+  just-for-you: Just for you
+  editing-2: Editing
+  whose-dock-to-edit: Whose dock to edit
+  just-for-me: Just for me
+  role: 'Role:'
+  in-the-dock-drag-to-reorder: In the dock · drag to reorder
+  always-in-the-dock-at-the-bottom: 'Always in the dock, at the bottom'
+  always-last-in-the-dock: Always last in the dock
+  pinned-to-the-bottom-of-the-dock: Pinned to the bottom of the dock; it cannot be moved or removed
+  pinned: Pinned
+  locked-by-your-admin: Locked by your admin
+  in-all-apps: In “All apps” ·
+  in-all-apps-2: In All apps
+  add: + Add
+  choosing-and-ordering-modules-needs-a-newer: Choosing and ordering modules needs a newer version of Fleetbase. The behaviour settings still apply.
+  behaviour: Behaviour
+  show-badges-and-status-dots: Show badges and status dots
+  open-flyout-on-hover: Open flyout on hover
+  keep-module-pages-pinned-as-a-rail: Keep module pages pinned as a rail
+  position: Position
+  auto-hide-the-dock-until-the-pointer: Auto-hide the dock until the pointer reaches its edge
+  size: Size
+  shortcuts-follow-dock-order-the-first-module: 'Shortcuts follow dock order: the first module is'
+  all-apps-is-always-last-and-opens: . “All apps” is always last and opens with
+  reset-to-company-default: Reset to company default
+  modules: Modules
+  close-tab: Close tab
+  go-back: Go back
+  error-id: Error ID
+  dark-mode: Dark Mode
+  customise-navigation: Customise navigation
+  customise-navigation-2: Customise Navigation
+  pinned-to-bar: Pinned to bar
+  drag-to-reorder: Drag to reorder
+  remove-from-bar: Remove from bar
+  no-extensions-pinned-yet: No extensions pinned yet.
+  add-extensions-from-the-list-on-the: Add extensions from the list on the right.
+  all-extensions: All extensions
+  reset-to-default: Reset to default
+  apply: Apply
+  more-extensions: More extensions
+  search-extensions: Search extensions...
+  search-extensions-2: Search extensions
+  extension-list: Extension list
+  no-extensions-match: No extensions match
+  pin-to-navigation-bar: Pin to navigation bar
+  extension-navigation: Extension navigation
+  viewing-as: Viewing as
+  menu: Menu
+  your-role: Your role
+  can-t-open-it: can’t open it.
+  your-role-can-t-open-it: Your role can’t open it.
+  ask-an-admin-of-your-organization-for: Ask an admin of your organization for access.
+  got-it: Got it
+  notifications: Notifications
+  mark-all-read: Mark all read
+  notification-settings: Notification settings
+  filter-notifications: Filter notifications
+  open-2: Open
+  mark-read: Mark read
+  unread: Unread
+  you-re-all-caught-up: You’re all caught up
+  nothing-new-alerts-still-come-through-as: Nothing new. Alerts still come through as they happen.
+  nothing-here: Nothing here
+  no-notifications-of-this-kind: No notifications of this kind.
+  open-as-tab-2: Open as tab ↗
+  from: From
+  invited-by: ', invited by'
+  invited-by-2: Invited by
+  join: Join
+  decline: Decline
+  go-to: Go to
+  search-or-go-to: Search or go to…
+  search-or-go-to-2: Search or go to
+  tabs: Tabs
+  new-tab-3: + New tab
+  open-from-search: Open from search
+  app: App
+  me: Me
+  more-actions: More actions
+  open-as: Open as
+  more: More
+  clear-selection: Clear selection
+  keyboard-shortcuts: Keyboard shortcuts
+  filter-shortcuts: Filter shortcuts
+  no-shortcuts-match: No shortcuts match “
+  press: Press
+  anywhere-you-aren-t-typing-to-open: anywhere you aren’t typing to open this sheet.
+  close-search: Close search
+  navigation-search-results: Navigation search results
+  searching-2: Searching...
+  no-navigation-results-found: No navigation results found.
+  start-typing-to-search: Start typing to search
+  workspace-tabs: Workspace tabs
+  more-tabs: More tabs
+  new-tab-4: New tab
+  parked-panels: Parked panels
+  parked: Parked
+  no-matches: No matches
+  you-re-viewing-sandbox-data-not-live: 'You’re viewing sandbox data, not live data'
+  test-mode: Test mode
+  exit: Exit
+  invitations: Invitations
+  your-organizations: Your organizations
+  add-or-set-up: Add or set up
+  create-an-organization: Create an organization
+  join-with-a-code: Join with a code
+  organization-settings: Organization settings
+  organization: Organization
+  preferences: Preferences
+  dates-numbers-and-currency-follow-the-language: 'Dates, numbers and currency follow the language.'
+  time-zone: Time zone
+  search-time-zones: Search time zones
+  theme: Theme
+  show-sandbox-data-across-the-console-instead: Show sandbox data across the console instead of live data
+  help: Help
+  profile-security: Profile & security
+  system-admin: System admin
+  focus-mode: Focus mode
+  help-docs: Help & docs
+  what-s-new: What’s new
+  session: Session
+  sign-out: Sign out
+  this-release-has-no-highlights-the-full: This release has no highlights. The full changelog is on GitHub.
+  full-changelog: Full changelog
+  page-controls: Page controls
+  dock-back-show-it-over-its-list: 'Dock back: show it over its list'
+  swap-windows: Swap windows
+  swap: ⇄ Swap
+  split-open-a-page-beside-this-one: 'Split: open a page beside this one'
+  minimize: Minimize
+  snap: Snap
+  snap-drag-the-title-bar-to-an: 'Snap (drag the title bar to an edge, or double-click it)'
+  snap-this-window: Snap this window
+  check-your-connection-and-try-again-if: 'Check your connection and try again. If it still doesn’t load, reload the page: Fleetbase may have been updated.'
+  reload-page: Reload page
+  loading-2: Loading
+  filter-keys: Filter keys…
+  key: Key
+  value: Value
+  type: Type
+  e-g-order-number: e.g. order_number
+  true-false: True / False
+  text: Text
+  number: Number
+  boolean: Boolean
+  no-metadata-click: No metadata. Click
+  add-2: Add
+  to-create-one: to create one.
+  please-fix-invalid-duplicate-keys-above: Please fix invalid/duplicate keys above.
+  'true': 'True'
+  'false': 'False'
+  yes-or-no: Yes or no
+  no-metadata: No metadata.
+  no-metadata-2: No metadata
+  no-metadata-to-display: No metadata to display
+  to-confirm: to confirm
+  are-you-sure-you-want-to: Are you sure you want to
+  you-have-selected: You have selected
+  are-you-sure-you-want-to-delete: Are you sure you want to delete these
+  for-deletion: for deletion.
+  back: Back
+  waiting-for-you: Waiting for you
+  create-a-new-one: Create a new one
+  its-own-orders-team-and-settings: 'Its own orders, team and settings'
+  from-an-invitation-email: From an invitation email
+  invitation-code: Invitation code
+  ask-the-person-who-invited-you-to: Ask the person who invited you to send a new one.
+  from-the-invitation-email-not-case-sensitive: From the invitation email. Not case sensitive.
+  continue: Continue
+  invited-you: invited you
+  you-keep: You keep
+  switch-between-them-from-the-top-right: Switch between them from the top right
+  not-now: Not now
+  organization-name: Organization name
+  northway-couriers: Northway Couriers
+  country: Country
+  currency: Currency
+  this-country-has-several: This country has several.
+  phone-number: Phone number
+  description: Description
+  what-it-does: What it does
+  more-details: More details
+  you-will-be-its-administrator: You will be its administrator.
+  field-group-name: Field Group Name
+  channel-name: Channel Name
+  input-a-new-name-for-your-chat: Input a new name for your chat channel.
+  format: Format
+  select-export-format: Select export format...
+  export: Export
+  rows-of-data-in-your-preferred-format: rows of data in your preferred format.
+  export-format: Export Format
+  csv-export-options: CSV Export Options
+  data-will-be-exported-as-comma-separated: 'Data will be exported as comma-separated values, suitable for Excel and other spreadsheet applications.'
+  json-export-options: JSON Export Options
+  data-will-be-exported-as-structured-json: 'Data will be exported as structured JSON, suitable for API consumption and data processing.'
+  file-name: File Name
+  file-extension-will-be-added-automatically: File extension will be added automatically
+  open-source-and-commercial-licensing: Open source and commercial licensing
+  copyright: Copyright ©
+  open-source-license: Open Source License
+  fleetbase-is-licensed-under-the-gnu-affero: 'Fleetbase is licensed under the GNU Affero General Public License v3.0 or later, unless you have a separate commercial license from Fleetbase.'
+  no-warranty: No Warranty
+  this-program-is-distributed-without-warranty-you: This program is distributed without warranty. You may convey and modify it under the terms of the AGPL-3.0-or-later.
+  commercial-license: Commercial License
+  need-to-keep-proprietary-modifications-private-b: 'Need to keep proprietary modifications private, build a SaaS product, or white-label Fleetbase? A Fleetbase Commercial License removes AGPL copyleft obligations for covered commercial use.'
+  view-licensing-options: View licensing options
+  view-commercial-license: View commercial license
+  view-source-code: View source code
+  view-agpl-license: View AGPL license
+  download-import-template-xlsx: Download Import Template (XLSX)
+  you-are-attempting-to-install-the-extension: You are attempting to install the extension "
+  are-you-sure-you-wish-to-proceed: '". Are you sure you wish to proceed with this installation?'
+  some-extensions-require-access-to-your-resources: Some extensions require access to your resources.
+  display-label: Display Label
+  the-human-readable-label-shown-in-reports: The human-readable label shown in reports
+  column-name: Column Name
+  the-internal-name-for-this-column-lowercase: 'The internal name for this column (lowercase letters, numbers and underscores). Leave it empty to use the label.'
+  data-type: Data Type
+  the-expected-data-type-of-the-computed: The expected data type of the computed value
+  select-data-type: Select data type
+  expression: Expression
+  sql-expression-using-allowed-functions-and-colum: SQL expression using allowed functions and column references
+  e-g-datediff-end-date-start-date: 'e.g., DATEDIFF(end_date, start_date) + 1'
+  validating-expression: Validating expression...
+  expression-is-valid: Expression is valid
+  optional-description-of-what-this-column-calcula: Optional description of what this column calculates
+  allowed-functions: Allowed Functions
+  example-expressions: Example Expressions
+  use: Use
+  verify-your-email-address: Verify your email address.
+  re-verify-your-email-address-and-click: Re-verify your email address and click Send to continue.
+  verify-your-email-address-2: Verify your email address
+  have-a-second-look-and-confirm-your: Have a second look and confirm your email address is correct.
+  report-title: Report Title
+  enter-report-title: Enter report title...
+  optional-description: Optional description...
+  category: Category
+  select-category: Select category...
+  schedule-this-report: Schedule this report
+  frequency: Frequency
+  time: Time
+  rows: Rows
+  the-number-of-rows-for-the-table: The number of rows for the table
+  the-number-of-columns-for-the-table: The number of columns for the table
+  youtube-video-url: Youtube Video URL
+  the-url-to-the-youtube-video-you: The URL to the Youtube video you want to insert
+  height: Height
+  the-height-of-the-youtube-video: The Height of the Youtube video
+  width: Width
+  the-width-of-the-youtube-video: The Width of the Youtube video
+  let-s-verify-your-phone-number-instead: Let's verify your phone number instead.
+  confirm-your-phone-number-below-and-click: Confirm your phone number below and click send to receive a verification code by SMS.
+  verify-your-phone-number: Verify your phone number
+  have-a-second-look-and-confirm-your-2: Have a second look and confirm your phone number is correct.
+  enter-verification-code: Enter verification code
+  enter-the-code-you-received-in-your: 'Enter the code you received in your email, please check spam if not in inbox.'
+  create: Create “
+  new: New
+  received: 'Received:'
+  no-unread-notifications: No unread notifications
+  view-all-notifications: View all notifications
+  previous: Previous
+  next: Next
+  no-results: No results
+  showing: Showing
+  actions: Actions
+  query-operations: Query operations
+  execute: Execute
+  select-fields: Select fields
+  search-for-a-column: Search for a column
+  alias: 'Alias:'
+  select-a-data-source: Select a data source
+  choose-a-table-to-see-available-fields: Choose a table to see available fields
+  selected-fields: 'Selected Fields:'
+  select-all: Select All
+  clear-all-2: Clear All
+  computed-columns: Computed Columns
+  add-computed-column: Add Computed Column
+  edit-computed-column: Edit computed column
+  remove-computed-column: Remove computed column
+  no-computed-columns-defined-yet: No computed columns defined yet
+  computed-columns-allow-you-to-create-calculated: Computed columns allow you to create calculated fields using SQL expressions
+  add-the-first-computed-column: Add the first computed column
+  conditions: Conditions
+  select-field: Select field...
+  operator-2: Operator...
+  to: To
+  select-values: Select values...
+  select-value: Select value...
+  enter-value: Enter value...
+  add-condition: Add condition
+  no-conditions-set: No conditions set
+  add-conditions-to-filter-your-data: Add conditions to filter your data
+  add-inner-group: Add inner group
+  select-fields-first: Select fields first
+  choose-columns-to-enable-filtering: Choose columns to enable filtering
+  group-by: Group By
+  group-by-column: Group By Column
+  select-column: Select column...
+  calculate: Calculate
+  select-function: Select function...
+  of-column: Of Column
+  add-grouping: Add Grouping
+  active-groupings: Active Groupings
+  group-by-2: Group by
+  select-columns-in-the-select-fields-section: Select columns in the "Select Fields" section first
+  grouping-rules: 'Grouping Rules:'
+  you-can-only-group-by-columns-that: • You can only group by columns that are selected
+  aggregate-functions-calculate-values-for-each-gr: • Aggregate functions calculate values for each group
+  use-count-to-count-records-in-each: • Use COUNT(*) to count records in each group
+  joins: Joins
+  available-relationships: Available Relationships
+  select-columns-from: Select columns from
+  select-none: Select None
+  alias-optional: Alias (optional)
+  performance-warning: Performance Warning
+  you-have: You have
+  joined-columns-selected-consider-selecting-only: joined columns selected. Consider selecting only the columns you need for better performance.
+  no-relationships-available: No relationships available
+  this-table-has-no-defined-relationships-to: This table has no defined relationships to join with other tables
+  limit-results: Limit Results
+  maximum-rows: 'Maximum rows:'
+  enter-limit-e-g-100: 'Enter limit (e.g., 100)'
+  quick-options: 'Quick options:'
+  remove-limit: Remove Limit
+  performance-notice: Performance Notice
+  large-result-sets-may-take-longer-to: Large result sets may take longer to process and display.
+  sort-by: Sort By
+  sort-column: Sort Column
+  direction: Direction
+  select-direction: Select direction...
+  add-sort: Add Sort
+  sort-order-drag-to-reorder: Sort Order (drag to reorder)
+  toggle-sort-direction: Toggle sort direction
+  sorting-rules: 'Sorting Rules:'
+  you-can-only-sort-by-columns-that: • You can only sort by columns that are selected
+  sort-order-matters-drag-to-reorder-priority: • Sort order matters - drag to reorder priority
+  both-regular-and-aggregated-columns-can-be: • Both regular and aggregated columns can be sorted
+  data-source: Data Source
+  select-data-source: Select data source...
+  table-information: Table Information
+  columns-2: 'Columns:'
+  relationships: 'Relationships:'
+  no-report-preview: No report preview
+  configure-the-report-and-press-the-execute: Configure the report and press the execute button to preview the results.
+  report-details: Report Details
+  title: Title
+  date-created: Date Created
+  tags: Tags
+  search-reports-by-keyword: Search reports by keyword...
+  select: Select
+  no-reports-available: No reports available
+  system-found-no-reports-available: System found no reports available.
+  export-format-2: Export format...
+  query-builder: Query Builder
+  execute-query: Execute Query
+  save-report: Save Report
+  primary-table: Primary Table
+  select-a-table: Select a table...
+  select-columns: Select Columns
+  add-tags-to-the-report: Add tags to the report
+  panel-stack: Panel stack
+  widen-panel: Widen panel
+  park-stack-in-taskbar: Park stack in taskbar
+  park: Park
+  close-stack: Close stack
+  park-in-taskbar: Park in taskbar
+  add-new-tab: Add new tab
+  no-driver-assigned: No driver assigned
+  column-options: Column options
+  sort-ascending: Sort ascending
+  sort-descending: Sort descending
+  pin-to-left: Pin to left
+  pin-to-right: Pin to right
+  unpin: Unpin
+  fit-to-content: Fit to content
+  wider: Wider
+  narrower: Narrower
+  move-left: Move left
+  move-right: Move right
+  hide-column: Hide column
+  removing: Removing
+  may-bring-records-back: may bring records back.
+  retry: Retry
+  pagination: Pagination
+  previous-page: Previous page
+  next-page: Next page
+  home-2: 'Home:'
+  split-with: ', split with'
+  minimized: ', minimized'
+  name: Name
+  delete-2: Delete “
+  its-tabs-close: ”? Its tabs close.
+  workspaces: Workspaces
+  switch-workspace: Switch workspace
+  manage-workspaces: Manage workspaces
+  new-workspace: New workspace…
+  rename: Rename…
+  delete-workspace: Delete workspace…
+  image: Image
+  no-columns-defined: No columns defined
+  layers: Layers
+  layer-name: Layer name
+  double-click-to-rename: Double-click to rename
+  move-layer-up: Move layer up
+  move-layer-down: Move layer down
+  delete-element: Delete element
+  no-elements-yet: No elements yet.
+  use-the-toolbar-to-add-elements: Use the toolbar to add elements.
+  properties: Properties
+  rotation: Rotation
+  z-index: Z-Index
+  opacity: Opacity
+  content: Content
+  enter-text-or-use-variable-name-syntax: 'Enter text or use ''{variable.name}'' syntax...'
+  insert-variable-or-formula: Insert variable or formula
+  image-source: Image Source
+  change-variable: Change variable
+  uploading-2: Uploading...
+  replace-image: Replace image
+  click-to-upload-image: Click to upload image
+  use-variable-e-g-company-logo: 'Use variable (e.g. ''{company.logo}'')'
+  alt-text: Alt Text
+  describe-the-image: Describe the image
+  object-fit: Object Fit
+  border-radius: Border Radius
+  column-label: Column label
+  remove-column: Remove column
+  no-columns-defined-add-one-below: No columns defined. Add one below.
+  add-column: Add column
+  variable: Variable
+  query: Query
+  manual: Manual
+  data-variable: Data Variable
+  insert-variable: Insert variable
+  the-variable-must-resolve-to-an-array: The variable must resolve to an array of objects. Each object's keys should match the column keys defined above. Saved queries appear here under
+  api-endpoint: API Endpoint
+  a-path-on-the-fleetbase-api-requests: 'A path on the Fleetbase API. Requests carry your session, so full URLs to other hosts are not accepted.'
+  query-parameters: Query Parameters
+  remove-parameter: Remove parameter
+  no-parameters: No parameters.
+  add-parameter: Add parameter
+  values-may-hold-variable-tokens-such-as: Values may hold variable tokens such as
+  resolved-when-the-template-is-rendered: ', resolved when the template is rendered.'
+  response-path: Response Path
+  dotted-path-to-the-array-of-rows: Dotted path to the array of rows in the response. Leave blank when the response is that array itself.
+  testing: Testing…
+  test-query: Test query
+  returned: Returned
+  sent-without-unresolved-parameters: 'Sent without unresolved parameters:'
+  keys: 'Keys:'
+  use-these-as-columns: Use these as columns
+  row: Row
+  remove-row: Remove row
+  define-columns-first: Define columns first.
+  no-rows-yet: No rows yet.
+  add-row: Add row
+  table-style: Table Style
+  header-bg: Header BG
+  header-text: Header Text
+  border-color: Border Color
+  cell-padding: Cell Padding
+  row-alt-color: Row Alt Color
+  line: Line
+  color: Color
+  width-px: Width (px)
+  style: Style
+  shape: Shape
+  fill-color: Fill Color
+  font-family: Font Family
+  size-px: Size (px)
+  weight: Weight
+  line-height: Line Height
+  letter-spacing: Letter Spacing
+  alignment: Alignment
+  background: Background
+  padding-px: Padding (px)
+  border: Border
+  radius-px: Radius (px)
+  canvas-settings: Canvas Settings
+  template-name: Template Name
+  template-name-2: Template name
+  paper-size: Paper Size
+  orientation: Orientation
+  background-color: Background Color
+  queries: Queries
+  add-query: Add query
+  edit-query: Edit query
+  delete-query: Delete query
+  no-queries-yet: No queries yet.
+  queries-load-data-from-fleetbase-models-at: Queries load data from Fleetbase models at render time and are saved with the template.
+  basic-info: Basic Info
+  label: Label
+  e-g-recent-orders: e.g. Recent Orders
+  variable-name: Variable Name
+  auto-derived-from-label-if-left-blank: Auto-derived from label if left blank.
+  optional-description-2: Optional description
+  resource-type: Resource Type
+  select-the-fleetbase-model-this-query-runs: Select the Fleetbase model this query runs against.
+  filter-conditions: Filter Conditions
+  value-or-variable: 'value or ''{variable}'''
+  no-conditions-all-records-will-be-returned: No conditions — all records will be returned.
+  sort: Sort
+  add-sort-2: Add sort
+  field-e-g-created-at: field (e.g. created_at)
+  ascending: Ascending
+  descending: Descending
+  remove-sort: Remove sort
+  no-sort-default-model-order-will-be: No sort — default model order will be used.
+  limit: Limit
+  no-limit: No limit
+  max-number-of-rows-to-return: Max number of rows to return.
+  eager-load-with: Eager Load (with)
+  e-g-driver-vehicle: 'e.g. driver,vehicle'
+  comma-separated-relationship-names-to-eager-load: Comma-separated relationship names to eager-load.
+  zoom-out: Zoom out
+  reset-zoom: Reset zoom
+  zoom-in: Zoom in
+  rotate-left-90: Rotate left 90°
+  rotate-right-90: Rotate right 90°
+  undo: Undo
+  redo: Redo
+  preview-template: Preview template
+  preview: Preview
+  insert-variable-or-formula-2: Insert Variable or Formula
+  variables: Variables
+  formula: Formula
+  search-variables: Search variables...
+  global: Global
+  always-available: Always available
+  no-variables-match: No variables match "
+  formula-syntax: Formula Syntax
+  use-variables-inside-the-expression: 'Use variables inside the expression:'
+  supported-round-abs-ceil-floor: 'Supported: + − × ÷ ( ) round() abs() ceil() floor()'
+  quick-insert-variable: Quick-insert variable
+  insert-formula: Insert Formula
+  heading: Heading
+  font: Font
+  clear-color: Clear Color
+  align-left: Align Left
+  align-center: Align Center
+  align-right: Align Right
+  paragraph: Paragraph
+  blockquote: Blockquote
+  codeblock: Codeblock
+  insert-horizontal-rule: Insert Horizontal Rule
+  bold: Bold
+  italic: Italic
+  strikethrough: Strikethrough
+  list: List
+  ordered-list: Ordered List
+  insert-table: Insert Table
+  table: Table
+  modify-current-table: Modify Current Table
+  insert-image: Insert Image
+  insert-youtube-video: Insert Youtube Video
+  add-language: Add Language
+  add-new-translation: Add new translation
+  translation-key: Translation Key
+  translation-value: Translation Value
+  running-report: Running report...
+  last-run: Last run
+  showing-saved-results: Showing saved results
+  refresh: Refresh
+  change-report: Change Report
+  showing-first: Showing first
+  loading-report: Loading report...
+  no-report: No report
+  select-a-report-to-view: Select a report to view.
+  select-report: Select Report
+  activity: Activity
+  comment: Comment
+  write-a-reply-2: Write a reply…
+  write-a-comment: Write a comment…
+  sending: Sending…
+  bulk-search: Bulk Search
+  input-comma-delimited-id-s-to-perform: Input comma delimited ID's to perform a bulk search
+  fleetbase-user: Fleetbase user
+  no-conversations-match: No conversations match.
+  no-conversations-yet: No conversations yet.
+  untitled-chat: Untitled Chat
+  write-a-comment-2: Write a comment
+  discard: Discard
+  saving: Saving…
+  deleting: Deleting…
+  'yes': 'Yes'
+  records: Records
+  full-row: Full row
+  add-values: Add values...
+  min: Min
+  max: Max
+  edit-filter: Edit filter
+  update-filter: Update filter
+  stop-using-as-default: Stop using as default
+  make-default: Make default
+  stop-sharing-with-team: Stop sharing with team
+  share-with-team: Share with team
+  kanban-board: Kanban Board
+  discarding: Discarding…
+  save-changes-2: Save changes
+  open-as-its-own-window: Open as its own window
+  open-as-its-own-tab: Open as its own tab
+  unpin-pages-rail: Unpin pages rail
+  pin-pages-as-a-rail: Pin pages as a rail
+  collapse-menu: Collapse menu
+  show-menu: Show menu
+  collapse-settings-menu: Collapse settings menu
+  show-settings-menu: Show settings menu
+  left: Left
+  right: Right
+  compact: Compact
+  default: Default
+  copied-2: Copied
+  copy-details: Copy details
+  click-to-unpin: Click to unpin
+  click-to-pin-to-bar: Click to pin to bar
+  ending: Ending…
+  end-session: End session
+  all-read: All read
+  create-new: Create New
+  search-or-jump-to: Search or jump to...
+  search-navigation: Search navigation
+  taskbar: Taskbar
+  sandbox-data: Sandbox data
+  live-data: Live data
+  view: View
+  what-s-new-in-fleetbase: What's new in Fleetbase
+  guide-open-this-page-s-docs-beside: 'Guide: open this page''s docs beside it'
+  restore-split: Restore split
+  maximize: Maximize
+  hide-raw-metadata: Hide raw metadata
+  view-raw-metadata: View raw metadata
+  confirm: Confirm
+  destructive: Destructive
+  joining: Joining
+  select-a-time-zone: Select a time zone
+  creating: Creating
+  create-2: Create
+  verification-code: Verification code
+  none-selected: None selected
+  no-conditions: No conditions
+  no-grouping: No grouping
+  no-joins: No joins
+  no-sorting: No sorting
+  no-source-selected: No source selected
+  put-back-beside-the-sheet: Put back beside the sheet
+  pop-out-beside: Pop out beside
+  no-records-match-these-filters: No records match these filters
+  couldn-t-load-these-records: Couldn't load these records
+  no-records-found: No records found
+  jobs: Jobs
+  live: Live
+  hide-element: Hide element
+  show-element: Show element
+  qr-code: QR Code
+  barcode: Barcode
+  edit-query-2: Edit Query
+  new-query: New Query
+  create-query: Create Query
+  translations: Translations
+  upload-new: Upload new
+  ok: Ok

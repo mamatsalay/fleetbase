@@ -4,7 +4,7 @@
             <Button
                 @size="sm"
                 @icon="user-shield"
-                @text={{if this.picking "Cancel" "Grant admin…"}}
+                @text={{if this.picking (t "console-ui.cancel") (t "console-ui.grant-admin")}}
                 @disabled={{not (this.adminCapabilities.has "user_admin_grant")}}
                 title={{this.adminCapabilities.note "user_admin_grant"}}
                 @onClick={{this.togglePicking}}

@@ -10,14 +10,14 @@
             {{on "click" this.toggle}}
             data-test-admin-menu-trigger
         >
-            <span>{{or @text "Moderate"}}</span>
+            <span>{{or @text (t "console-ui.moderate")}}</span>
             <FaIcon @icon="chevron-down" @size="xs" />
         </button>
     {{else}}
         <button
             type="button"
             class="console-admin-menu-icon"
-            aria-label={{or @label "Actions"}}
+            aria-label={{or @label (t "console-ui.actions")}}
             aria-haspopup="menu"
             aria-expanded={{if this.isOpen "true" "false"}}
             aria-controls={{this.menuId}}

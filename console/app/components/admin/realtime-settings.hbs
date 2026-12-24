@@ -2,7 +2,7 @@
 <Settings::Page @isLoading={{this.isFirstLoad}} @loadingLabel="Loading socket settings" class="console-admin-settings" data-test-admin-realtime ...attributes>
     <Settings::Section @title={{t "console-ui.socket-server"}}>
         <Settings::Row @label={{t "console-ui.status"}} @sub={{this.statusSub}} data-test-socket-reachable={{if this.status "yes" "no"}}>
-            <Admin::Pill @tone={{if this.reachable "ok" "crit"}} @dot={{true}}>{{if this.reachable "Reachable" "Not reachable"}}</Admin::Pill>
+            <Admin::Pill @tone={{if this.reachable "ok" "crit"}} @dot={{true}}>{{if this.reachable (t "console-ui.reachable") (t "console-ui.not-reachable")}}</Admin::Pill>
             <Button @size="xs" @icon="arrows-rotate" @text={{t "console-ui.refresh"}} @onClick={{this.refresh}} @isLoading={{this.load.isRunning}} data-test-socket-refresh />
         </Settings::Row>
         {{#unless this.status}}
@@ -45,11 +45,11 @@
         @tip="Settings saved here override the environment on the API and the socket server, which picks them up within about 30 seconds, without a restart. Use environment clears an override."
     >
         <Settings::Row @label={{t "console-ui.auth-key"}} @sub="SOCKETCLUSTER_AUTH_KEY, never stored or shown here" data-test-socket-key>
-            <Admin::Pill @tone={{if this.keyConfigured "ok" "warn"}} @dot={{true}}>{{if this.keyConfigured "Configured" "Not configured"}}</Admin::Pill>
+            <Admin::Pill @tone={{if this.keyConfigured "ok" "warn"}} @dot={{true}}>{{if this.keyConfigured (t "console-ui.configured") (t "console-ui.not-configured")}}</Admin::Pill>
         </Settings::Row>
         <Settings::Row
             @label={{t "console-ui.socket-authentication"}}
-            @sub={{if this.keyConfigured "Verify socket tokens and authorize subscriptions" "Set SOCKETCLUSTER_AUTH_KEY on the API and the socket server first"}}
+            @sub={{if this.keyConfigured (t "console-ui.verify-socket-tokens-and-authorize-subscriptions") (t "console-ui.set-socketcluster-auth-key-on-the-api-2")}}
             data-test-socket-effective-enabled
         >
             {{#if this.inherits.enabled}}

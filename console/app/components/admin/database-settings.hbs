@@ -3,7 +3,7 @@
     <Settings::Section @title={{t "console-ui.database-and-cache"}} @tip="Both come from the server's environment (the DB_*, CACHE_* and REDIS_* variables), so they can't be changed here.">
         <Settings::Row
             @label={{t "console-ui.database"}}
-            @sub={{if this.database (or this.database.detail this.database.summary) (if this.hasLiveChecks "Not reported" this.pendingNote)}}
+            @sub={{if this.database (or this.database.detail this.database.summary) (if this.hasLiveChecks (t "console-ui.not-reported") this.pendingNote)}}
             data-test-database-connection
         >
             {{#if this.database}}
@@ -14,7 +14,7 @@
                 <Admin::Pill @tone="violet">{{t "console-ui.live-checks-pending"}}</Admin::Pill>
             {{/if}}
         </Settings::Row>
-        <Settings::Row @label={{t "console-ui.cache"}} @sub={{if this.cache (or this.cache.detail this.cache.summary) (if this.hasLiveChecks "Not reported" this.pendingNote)}} data-test-database-cache>
+        <Settings::Row @label={{t "console-ui.cache"}} @sub={{if this.cache (or this.cache.detail this.cache.summary) (if this.hasLiveChecks (t "console-ui.not-reported") this.pendingNote)}} data-test-database-cache>
             {{#if this.cache}}
                 <Admin::Pill @tone={{this.cache.tone}} @dot={{true}} title={{this.cache.summary}}>{{this.cache.label}}</Admin::Pill>
             {{else if this.hasLiveChecks}}

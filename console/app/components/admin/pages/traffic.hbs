@@ -3,7 +3,7 @@
     @title={{t "console-ui.traffic-and-abuse"}}
     @description={{t "console-ui.rate-limits-api-consumers-and-sms-guard"}}
     @slot="console:admin:security:traffic"
-    @tabs={{array (hash id="rate-limits" label="Rate limits") (hash id="consumers" label="Consumers") (hash id="sms-guard" label="SMS Guard")}}
+    @tabs={{array (hash id="rate-limits" label=(t "console-ui.rate-limits")) (hash id="consumers" label=(t "console-ui.consumers")) (hash id="sms-guard" label=(t "console-ui.sms-guard"))}}
     @tab={{@controller.tab}}
     @onTab={{@controller.setTab}}
     @class="console-sp"

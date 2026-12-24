@@ -29,14 +29,14 @@
                         </Settings::Row>
                     {{/if}}
                     <Settings::Row @label={{t "console-ui.last-checked"}}>
-                        <span>{{if this.status.checked_at (format-date this.status.checked_at "d MMM yyyy, HH:mm") "Not checked yet"}}</span>
+                        <span>{{if this.status.checked_at (format-date this.status.checked_at "d MMM yyyy, HH:mm") (t "console-ui.not-checked-yet")}}</span>
                     </Settings::Row>
                 </Settings::Section>
                 {{#if this.status.security_advisories.length}}
                     <Settings::Section @title={{t "console-ui.security-advisories"}}>
                         {{#each this.status.security_advisories as |advisory|}}
                             <Settings::Row @label={{or advisory.title advisory.id}} @sub={{advisory.summary}}>
-                                <Badge @status="danger">{{or advisory.severity "Security"}}</Badge>
+                                <Badge @status="danger">{{or advisory.severity (t "console-ui.security")}}</Badge>
                             </Settings::Row>
                         {{/each}}
                     </Settings::Section>

@@ -111,7 +111,7 @@
                             </Settings::Row>
                             <Settings::Row
                                 @label={{t "console-ui.private-key"}}
-                                @sub={{if this.apn.private_key_file this.apn.private_key_file.original_filename (if this.apn.private_key_file_id "Uploaded" "A .p8 file")}}
+                                @sub={{if this.apn.private_key_file this.apn.private_key_file.original_filename (if this.apn.private_key_file_id (t "console-ui.uploaded") (t "console-ui.a-p8-file"))}}
                             >
                                 <FileUpload
                                     @name="apn-key"
@@ -122,7 +122,7 @@
                                 >
                                     <a tabindex={{0}} class="btn btn-xs btn-default console-sp-upload" disabled={{queue.files.length}} data-test-push-apn-upload>
                                         <FaIcon @icon={{if queue.files.length "spinner" "upload"}} @spin={{queue.files.length}} @size="xs" />
-                                        <span>{{if this.apn.private_key_file_id "Replace" "Upload"}}</span>
+                                        <span>{{if this.apn.private_key_file_id (t "console-ui.replace") (t "console-ui.upload")}}</span>
                                     </a>
                                 </FileUpload>
                                 {{#if this.apn.private_key_file_id}}
@@ -131,7 +131,7 @@
                             </Settings::Row>
                         </Settings::Section>
                         <Settings::Section @title={{t "console-ui.environment"}}>
-                            <Settings::Row @label={{t "console-ui.production"}} @sub={{if this.apn.production "App Store and TestFlight builds" "Sandbox: builds run from Xcode"}}>
+                            <Settings::Row @label={{t "console-ui.production"}} @sub={{if this.apn.production (t "console-ui.app-store-and-testflight-builds") (t "console-ui.sandbox-builds-run-from-xcode")}}>
                                 <Toggle @isToggled={{this.apn.production}} @onToggle={{this.toggleApnProduction}} aria-label={{t "console-ui.production"}} />
                             </Settings::Row>
                         </Settings::Section>
@@ -142,7 +142,7 @@
                                 @sub={{if
                                     this.firebase.credentials_file
                                     this.firebase.credentials_file.original_filename
-                                    (if (eq row.state "ready") "Uploaded" "The service account's JSON key")
+                                    (if (eq row.state "ready") (t "console-ui.uploaded") (t "console-ui.the-service-account-s-json-key"))
                                 }}
                             >
                                 <FileUpload
@@ -154,7 +154,7 @@
                                 >
                                     <a tabindex={{0}} class="btn btn-xs btn-default console-sp-upload" disabled={{queue.files.length}} data-test-push-fcm-upload>
                                         <FaIcon @icon={{if queue.files.length "spinner" "upload"}} @spin={{queue.files.length}} @size="xs" />
-                                        <span>{{if (eq row.state "ready") "Replace" "Upload"}}</span>
+                                        <span>{{if (eq row.state "ready") (t "console-ui.replace") (t "console-ui.upload")}}</span>
                                     </a>
                                 </FileUpload>
                                 {{#if (eq row.state "ready")}}

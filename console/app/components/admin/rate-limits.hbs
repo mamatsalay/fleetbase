@@ -5,7 +5,7 @@
         </p>
 
         <InputGroup @name={{t "console-ui.rate-limiting"}} @helpText={{t "console-ui.when-disabled-no-api-request-is-ever"}}>
-            <Toggle @isToggled={{this.enabled}} @onToggle={{this.toggleEnabled}} @label={{if this.enabled "Enabled" "Disabled"}} @disabled={{this.isBusy}} />
+            <Toggle @isToggled={{this.enabled}} @onToggle={{this.toggleEnabled}} @label={{if this.enabled (t "console-ui.enabled") (t "console-ui.disabled")}} @disabled={{this.isBusy}} />
         </InputGroup>
 
         {{#unless this.enabled}}
@@ -35,7 +35,7 @@
         </div>
 
         <InputGroup @name={{t "console-ui.track-api-consumers"}} @helpText={{t "console-ui.count-requests-per-consumer-for-the-api"}}>
-            <Toggle @isToggled={{this.trackConsumers}} @onToggle={{this.toggleTrackConsumers}} @label={{if this.trackConsumers "Tracking" "Not tracking"}} @disabled={{this.isBusy}} />
+            <Toggle @isToggled={{this.trackConsumers}} @onToggle={{this.toggleTrackConsumers}} @label={{if this.trackConsumers (t "console-ui.tracking") (t "console-ui.not-tracking")}} @disabled={{this.isBusy}} />
         </InputGroup>
 
         {{#if this.unlimitedKeys}}
