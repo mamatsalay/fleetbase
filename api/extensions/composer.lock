@@ -12,7 +12,7 @@
             "dist": {
                 "type": "path",
                 "url": "core-platform",
-                "reference": "a594928cffce580afe7e485392a4b1509a4d7ab4"
+                "reference": "2e808f00aadfb5eb37cf8b74a95a28d354207498"
             },
             "require": {
                 "php": ">=8.2 <8.5"
@@ -69,6 +69,7 @@
                 "geocoder-php/geo-plugin-provider": "*",
                 "geocoder-php/google-maps-places-provider": "*",
                 "geocoder-php/google-maps-provider": "*",
+                "geocoder-php/photon-provider": "*",
                 "giggsey/libphonenumber-for-php": "*",
                 "giggsey/libphonenumber-for-php-lite": "*",
                 "giggsey/locale": "*",
@@ -338,7 +339,7 @@
                 "fleetbase/core-api": "2.1.1.0",
                 "fleetbase/countries": "0.9.1.0",
                 "fleetbase/customer-portal-api": "0.2.0.0",
-                "fleetbase/fleetops-api": "0.8.1.0",
+                "fleetbase/fleetops-api": "0.8.1.2",
                 "fleetbase/laravel-mysql-spatial": "2.0.0.0",
                 "fleetbase/ledger-api": "0.2.0.0",
                 "fleetbase/twilio": "6.0.0.0",
@@ -351,6 +352,7 @@
                 "geocoder-php/geo-plugin-provider": "4.4.0.0",
                 "geocoder-php/google-maps-places-provider": "1.5.0.0",
                 "geocoder-php/google-maps-provider": "4.8.0.0",
+                "geocoder-php/photon-provider": "0.10.0.0",
                 "geocoder-php/provider-implementation": "1.0",
                 "giggsey/libphonenumber-for-php": "9.0.46.0",
                 "giggsey/libphonenumber-for-php-lite": "9.0.46.0",

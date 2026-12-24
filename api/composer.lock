@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ef4c4fc3c638e345b4d9686317c2ddfd",
+    "content-hash": "9c99ae9cf4af59a11bcb4d009d293ff0",
     "packages": [
         {
             "name": "aaronfrancis/fast-paginate",
@@ -2527,16 +2527,16 @@
         },
         {
             "name": "fleetbase/fleetops-api",
-            "version": "0.8.1",
+            "version": "0.8.1.2",
             "source": {
                 "type": "git",
-                "url": "https://github.com/fleetbase/fleetops.git",
-                "reference": "2a3f4214c397ed9978c8714888b3044866ced628"
+                "url": "https://github.com/mamatsalay/fleetops.git",
+                "reference": "9886b0312ae49a4395ee8cc16c9708ee93bc712f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/fleetbase/fleetops/zipball/2a3f4214c397ed9978c8714888b3044866ced628",
-                "reference": "2a3f4214c397ed9978c8714888b3044866ced628",
+                "url": "https://api.github.com/repos/mamatsalay/fleetops/zipball/9886b0312ae49a4395ee8cc16c9708ee93bc712f",
+                "reference": "9886b0312ae49a4395ee8cc16c9708ee93bc712f",
                 "shasum": ""
             },
             "require": {
@@ -2595,7 +2595,47 @@
                     "Fleetbase\\FleetOps\\Seeders\\": "server/seeders/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "Fleetbase\\Tests\\": "server/tests/"
+                }
+            },
+            "scripts": {
+                "coverage:baseline": [
+                    "@test:coverage:clover",
+                    "@coverage:summary"
+                ],
+                "coverage:check": [
+                    "@test:coverage:clover",
+                    "php scripts/coverage-summary.php coverage/clover.xml --fail-under=100"
+                ],
+                "coverage:summary": [
+                    "php scripts/coverage-summary.php coverage/clover.xml"
+                ],
+                "lint": [
+                    "php-cs-fixer fix -v"
+                ],
+                "test:lint": [
+                    "php-cs-fixer fix -v --dry-run"
+                ],
+                "test:coverage": [
+                    "php scripts/coverage-runner.php --coverage --coverage-text --colors=always"
+                ],
+                "test:coverage:clover": [
+                    "mkdir -p coverage && php scripts/coverage-file-runner.php --coverage-clover=coverage/clover.xml --colors=always"
+                ],
+                "test:types": [
+                    "phpstan analyse --ansi --memory-limit=4G"
+                ],
+                "test:unit": [
+                    "php scripts/pest-file-runner.php --colors=always"
+                ],
+                "test": [
+                    "@test:lint",
+                    "@test:types",
+                    "@test:unit"
+                ]
+            },
             "license": [
                 "AGPL-3.0-or-later"
             ],
@@ -2618,10 +2658,9 @@
                 "tms"
             ],
             "support": {
-                "issues": "https://github.com/fleetbase/fleetops/issues",
-                "source": "https://github.com/fleetbase/fleetops/tree/v0.8.1"
+                "source": "https://github.com/mamatsalay/fleetops/tree/0.8.1.2"
             },
-            "time": "2026-12-24T02:53:42+00:00"
+            "time": "2026-12-24T12:17:18+00:00"
         },
         {
             "name": "fleetbase/laravel-mysql-spatial",
@@ -3371,6 +3410,58 @@
                 "source": "https://github.com/geocoder-php/google-maps-provider/tree/4.8.0"
             },
             "time": "2025-04-15T13:24:32+00:00"
+        },
+        {
+            "name": "geocoder-php/photon-provider",
+            "version": "0.10.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/geocoder-php/photon-provider.git",
+                "reference": "4475d3dbad224f2ddcf0738e86104cdd4a94a3ae"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/geocoder-php/photon-provider/zipball/4475d3dbad224f2ddcf0738e86104cdd4a94a3ae",
+                "reference": "4475d3dbad224f2ddcf0738e86104cdd4a94a3ae",
+                "shasum": ""
+            },
+            "require": {
+                "geocoder-php/common-http": "^4.1",
+                "php": "^8.0",
+                "willdurand/geocoder": "^4.0|^5.0"
+            },
+            "provide": {
+                "geocoder-php/provider-implementation": "1.0"
+            },
+            "require-dev": {
+                "geocoder-php/provider-integration-tests": "^1.6.3",
+                "php-http/message": "^1.0",
+                "phpunit/phpunit": "^9.5"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Geocoder\\Provider\\Photon\\": ""
+                },
+                "exclude-from-classmap": [
+                    "/Tests/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Jonathan Beliën"
+                }
+            ],
+            "description": "Geocoder Photon adapter",
+            "homepage": "http://geocoder-php.org/Geocoder/",
+            "support": {
+                "source": "https://github.com/geocoder-php/photon-provider/tree/0.10.0"
+            },
+            "time": "2025-03-23T13:40:53+00:00"
         },
         {
             "name": "giggsey/libphonenumber-for-php",
