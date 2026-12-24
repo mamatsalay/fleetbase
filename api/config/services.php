@@ -52,6 +52,7 @@ return [
 
     'google_maps' => [
         'locale' => env('GOOGLE_MAPS_LOCALE', 'us'),
-        'api_key' => env('GOOGLE_MAPS_API_KEY'),
+        // Never null: without a key, Fleet-Ops' map settings fail on anything but a string.
+        'api_key' => env('GOOGLE_MAPS_API_KEY') ?? '',
     ]
 ];
