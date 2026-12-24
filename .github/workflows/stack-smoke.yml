@@ -63,7 +63,7 @@ jobs:
       - name: Check composer auth availability
         id: auth
         env:
-          GITHUB_AUTH_TOKEN: ${{ secrets._GITHUB_AUTH_TOKEN }}
+          GITHUB_AUTH_TOKEN: ${{ secrets._GITHUB_AUTH_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           if [[ -n "$GITHUB_AUTH_TOKEN" ]]; then
             echo "available=true" >> "$GITHUB_OUTPUT"
@@ -75,7 +75,7 @@ jobs:
       - name: Build API image from source
         if: steps.auth.outputs.available == 'true'
         env:
-          GITHUB_AUTH_TOKEN: ${{ secrets._GITHUB_AUTH_TOKEN }}
+          GITHUB_AUTH_TOKEN: ${{ secrets._GITHUB_AUTH_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           docker build \
             --file docker/Dockerfile \
