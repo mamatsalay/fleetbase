@@ -18,7 +18,7 @@
         {{/if}}
         {{#if this.isS3}}
             <Settings::Row @label={{t "console-ui.credentials"}} @sub="AWS keys from Services" @indent={{true}}>
-                <Admin::Pill @tone={{if this.aws.configured "info" "warn"}}>{{if this.aws.configured "Shared with AWS" "No AWS keys"}}</Admin::Pill>
+                <Admin::Pill @tone={{if this.aws.configured "info" "warn"}}>{{if this.aws.configured (t "console-ui.shared-with-aws") (t "console-ui.no-aws-keys")}}</Admin::Pill>
                 <LinkTo @route="console.admin.virtual" @model="platform" @query={{hash view="services" tab=null}} class="btn btn-default btn-xs console-admin-button">{{t "console-ui.open"}}</LinkTo>
             </Settings::Row>
             <Settings::Row @label={{t "console-ui.region"}} @sub="From Services › AWS" @indent={{true}}>
@@ -41,7 +41,7 @@
         {{#if this.isGcs}}
             <Settings::Row
                 @label={{t "console-ui.service-account-key"}}
-                @sub={{if this.gcsCredentialsFile "JSON key file" "Upload the service account's JSON key"}}
+                @sub={{if this.gcsCredentialsFile (t "console-ui.json-key-file") (t "console-ui.upload-the-service-account-s-json-key")}}
                 @indent={{true}}
                 data-test-storage-gcs-key
             >

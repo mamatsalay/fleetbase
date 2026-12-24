@@ -47,7 +47,7 @@
                             </tr>
                         {{else}}
                             <tr>
-                                <td colspan="5" class="console-admin-muted">{{if this.load.isRunning "Loading apps…" "No apps in this view."}}</td>
+                                <td colspan="5" class="console-admin-muted">{{if this.load.isRunning (t "console-ui.loading-apps") (t "console-ui.no-apps-in-this-view")}}</td>
                             </tr>
                         {{/each}}
                     </tbody>
@@ -74,7 +74,7 @@
                                 <Button @size="xs" @text={{t "console-ui.open"}} @onClick={{fn this.open row}} />
                             </Settings::Row>
                         {{else}}
-                            <p class="console-sp-empty">{{if this.load.isRunning "Loading apps…" "No apps yet. Register one to offer “Continue with Fleetbase”."}}</p>
+                            <p class="console-sp-empty">{{if this.load.isRunning (t "console-ui.loading-apps") (t "console-ui.no-apps-yet-register-one-to-offer")}}</p>
                         {{/each}}
                     </:default>
                 </Settings::Section>
@@ -83,7 +83,7 @@
 
         {{#if (or this.selected this.creating)}}
             <Sheet
-                @title={{if this.creating "New app" this.selected.name}}
+                @title={{if this.creating (t "console-ui.new-app") this.selected.name}}
                 @width={{520}}
                 @onClose={{this.closeSheet}}
                 class="console-admin-sheet"
@@ -93,7 +93,7 @@
                     <div class="console-admin-sheet-head">
                         <span class="console-admin-tile" aria-hidden="true"><FaIcon @icon="plug" /></span>
                         <div class="console-admin-sheet-titles">
-                            <h2 class="console-admin-sheet-title">{{if this.creating "New app" this.selected.name}}</h2>
+                            <h2 class="console-admin-sheet-title">{{if this.creating (t "console-ui.new-app") this.selected.name}}</h2>
                             {{#if this.selected}}
                                 <div class="console-admin-sheet-badges">
                                     {{#if this.selected.isActive}}
@@ -111,7 +111,7 @@
                             <Button
                                 @size="xs"
                                 @type={{if this.selected.isActive "default" "primary"}}
-                                @text={{if this.selected.isActive "Disable" "Turn on"}}
+                                @text={{if this.selected.isActive (t "console-ui.disable") (t "console-ui.turn-on")}}
                                 @onClick={{fn this.confirmToggle this.selected.app}}
                                 data-test-api-access-disable
                             />
@@ -121,7 +121,7 @@
                 <:body>
                     {{#if this.selected}}
                         <nav class="console-admin-tabs console-sp-sheet-tabs" aria-label={{t "console-ui.app-sections"}}>
-                            {{#each (array (hash id="settings" label="Settings") (hash id="grants" label="Grants") (hash id="activity" label="Activity")) as |tab|}}
+                            {{#each (array (hash id="settings" label=(t "console-ui.settings")) (hash id="grants" label=(t "console-ui.grants")) (hash id="activity" label=(t "console-ui.activity"))) as |tab|}}
                                 <button
                                     type="button"
                                     class="console-admin-tab {{if (eq tab.id this.sheetTab) 'is-active'}}"
@@ -143,7 +143,7 @@
                                     <label class="console-sp-field">
                                         <span>{{t "console-ui.name"}}</span>
                                         <input class="form-input" value={{this.form.name}} placeholder={{t "console-ui.e-g-apphelm"}} {{on "input" (fn this.setField "name")}} />
-                                        <small>{{t "console-ui.shown-on-the-consent-screen"}}{{or this.form.name "App"}} {{t "console-ui.wants-to-access-your-fleetbase-account"}}</small>
+                                        <small>{{t "console-ui.shown-on-the-consent-screen"}}{{or this.form.name (t "console-ui.app")}} {{t "console-ui.wants-to-access-your-fleetbase-account"}}</small>
                                     </label>
                                     <label class="console-sp-field">
                                         <span>{{t "console-ui.description"}}</span>
@@ -182,7 +182,7 @@
                                             <FileUpload @name="oauth-app-logo" @accept="image/*" @onFileAdded={{this.uploadLogo}} @labelClass="mb-0i" as |queue|>
                                                 <a tabindex={{0}} class="btn btn-sm btn-default console-sp-upload" disabled={{queue.files.length}}>
                                                     <FaIcon @icon={{if queue.files.length "spinner" "image"}} @spin={{queue.files.length}} @size="sm" />
-                                                    <span>{{if this.form.logo_url "Replace logo" "Upload logo"}}</span>
+                                                    <span>{{if this.form.logo_url (t "console-ui.replace-logo") (t "console-ui.upload-logo")}}</span>
                                                 </a>
                                             </FileUpload>
                                         </div>
@@ -230,7 +230,7 @@
                                                 </div>
                                                 <div class="console-sp-reveal-value console-admin-mono">{{or
                                                         this.revealedSecret.secret
-                                                        "A public app: it has no secret and must use PKCE."
+                                                        (t "console-ui.a-public-app-it-has-no-secret")
                                                     }}</div>
                                             </div>
                                         </div>
@@ -273,7 +273,7 @@
 
                             <Settings::Section @title={{t "console-ui.scopes"}}>
                                 <Settings::Row @label={{t "console-ui.requested-scopes"}} @sub={{this.scopeLabel}}>
-                                    <Button @size="xs" @text={{if this.editingScopes "Close" "Edit"}} @onClick={{this.toggleEditingScopes}} />
+                                    <Button @size="xs" @text={{if this.editingScopes (t "console-ui.close") (t "console-ui.edit")}} @onClick={{this.toggleEditingScopes}} />
                                 </Settings::Row>
                                 {{#if (or this.editingScopes this.creating)}}
                                     {{#each this.scopes as |scope|}}
@@ -289,15 +289,15 @@
 
                             {{#unless this.creating}}
                                 <Settings::Section @title={{t "console-ui.details"}}>
-                                    <Settings::Row @label={{or this.selected.app.website_url "No website"}} @sub={{or this.selected.app.description "No description"}}>
-                                        <Button @size="xs" @text={{if this.editingDetails "Close" "Edit"}} @onClick={{this.toggleEditingDetails}} />
+                                    <Settings::Row @label={{or this.selected.app.website_url (t "console-ui.no-website")}} @sub={{or this.selected.app.description (t "console-ui.no-description")}}>
+                                        <Button @size="xs" @text={{if this.editingDetails (t "console-ui.close") (t "console-ui.edit")}} @onClick={{this.toggleEditingDetails}} />
                                     </Settings::Row>
                                 </Settings::Section>
                             {{/unless}}
                         {{else if (eq this.sheetTab "grants")}}
                             <Settings::Section @title={{t "console-ui.organizations-that-authorized-it"}} @count={{this.grants.length}}>
                                 {{#each this.grants key="id" as |grant|}}
-                                    <Settings::Row @label={{if grant.organization grant.organization.name "Sign-in only"}} @sub="{{grant.user.name}} · {{grant.user.email}}">
+                                    <Settings::Row @label={{if grant.organization grant.organization.name (t "console-ui.sign-in-only")}} @sub="{{grant.user.name}} · {{grant.user.email}}">
                                         <Button
                                             @size="xs"
                                             @icon="ban"
@@ -308,7 +308,7 @@
                                         />
                                     </Settings::Row>
                                 {{else}}
-                                    <p class="console-sp-empty">{{if this.showGrants.isRunning "Loading…" "Nobody has authorized this app yet."}}</p>
+                                    <p class="console-sp-empty">{{if this.showGrants.isRunning (t "console-ui.loading-2") (t "console-ui.nobody-has-authorized-this-app-yet")}}</p>
                                 {{/each}}
                             </Settings::Section>
                         {{else}}
@@ -317,7 +317,7 @@
                                     {{#each this.activity key="id" as |entry|}}
                                         <Settings::Row @label={{or entry.title entry.action}} @sub="{{entry.when}} · {{entry.admin.name}}" />
                                     {{else}}
-                                        <p class="console-sp-empty">{{if this.loadActivity.isRunning "Loading…" "Nothing logged for this app yet."}}</p>
+                                        <p class="console-sp-empty">{{if this.loadActivity.isRunning (t "console-ui.loading-2") (t "console-ui.nothing-logged-for-this-app-yet")}}</p>
                                     {{/each}}
                                 </Settings::Section>
                             {{else}}
@@ -334,14 +334,14 @@
                 <:footer>
                     {{#if (or this.creating this.isDirty)}}
                         <div class="console-sp-sheet-foot">
-                            <span class="console-sp-hint">{{if this.creating "Registers the app" "Unsaved changes to this app"}}</span>
+                            <span class="console-sp-hint">{{if this.creating (t "console-ui.registers-the-app") (t "console-ui.unsaved-changes-to-this-app")}}</span>
                             <span class="console-sp-spacer"></span>
-                            <Button @size="sm" @text={{if this.creating "Cancel" "Discard"}} @onClick={{if this.creating this.closeSheet this.revert}} />
+                            <Button @size="sm" @text={{if this.creating (t "console-ui.cancel") (t "console-ui.discard")}} @onClick={{if this.creating this.closeSheet this.revert}} />
                             <Button
                                 @size="sm"
                                 @type="primary"
                                 @icon="check"
-                                @text={{if this.creating "Register app" "Save changes"}}
+                                @text={{if this.creating (t "console-ui.register-app") (t "console-ui.save-changes-2")}}
                                 @isLoading={{this.saveApp.isRunning}}
                                 @disabled={{or this.isUploadingLogo (not this.form.name)}}
                                 @onClick={{perform this.saveApp}}

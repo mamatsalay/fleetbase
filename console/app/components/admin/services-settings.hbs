@@ -11,7 +11,7 @@
                 {{#if row.testable}}
                     <Button @size="xs" @text={{t "console-ui.test"}} @disabled={{not row.configured}} @onClick={{fn this.toggleTest row.key}} data-test-service-test={{row.key}} />
                 {{/if}}
-                <Button @size="xs" @text={{if row.configured "Edit" "Set up"}} @onClick={{fn this.edit row.key}} data-test-service-edit={{row.key}} />
+                <Button @size="xs" @text={{if row.configured (t "console-ui.edit") (t "console-ui.set-up")}} @onClick={{fn this.edit row.key}} data-test-service-edit={{row.key}} />
                 {{#if (eq this.testing row.key)}}
                     <div class="console-sp-popover" role="dialog" aria-label="Send a test event to {{row.name}}" data-test-service-test-popover>
                         <strong>{{t "console-ui.send-a-test-event-to"}} {{row.name}}</strong>

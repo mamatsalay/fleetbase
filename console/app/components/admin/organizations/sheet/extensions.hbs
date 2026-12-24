@@ -20,7 +20,7 @@
                         {{#if row.canInstall}}
                             <Button
                                 @size="xs"
-                                @text={{if row.isInstalled "Remove for org" "Install for org"}}
+                                @text={{if row.isInstalled (t "console-ui.remove-for-org") (t "console-ui.install-for-org")}}
                                 @disabled={{true}}
                                 title={{t "console-ui.needs-an-admin-install-for-org-endpoint"}}
                             />

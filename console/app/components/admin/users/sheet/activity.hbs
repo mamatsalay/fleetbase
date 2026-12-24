@@ -32,7 +32,7 @@
                         <td class="console-admin-muted">{{or event.detail "—"}}</td>
                     </tr>
                 {{else}}
-                    <tr><td colspan="4" class="console-admin-muted">{{if this.load.isRunning "Loading…" "Nothing recorded yet."}}</td></tr>
+                    <tr><td colspan="4" class="console-admin-muted">{{if this.load.isRunning (t "console-ui.loading-2") (t "console-ui.nothing-recorded-yet")}}</td></tr>
                 {{/each}}
             </tbody>
         </table>

@@ -1,4 +1,4 @@
-{{page-title "Users"}}
+{{page-title (t "console-ui.users")}}
 {{! template-lint-disable no-unbound }}
 
 <div class="mx-auto flex w-full max-w-7xl flex-col gap-4 p-4 md:p-6">
@@ -48,11 +48,11 @@
                 "table/empty-state"
                 variant="compact"
                 icon="users"
-                title="No users found"
-                description="This organization does not have users matching the current view."
-                filteredTitle="No users match your filters"
-                filteredDescription="Adjust the search or filters to find another organization user."
-                primaryText="Refresh"
+                title=(t "console-ui.no-users-found")
+                description=(t "console-ui.this-organization-does-not-have-users-matching")
+                filteredTitle=(t "console-ui.no-users-match-your-filters")
+                filteredDescription=(t "console-ui.adjust-the-search-or-filters-to-find")
+                primaryText=(t "console-ui.refresh")
                 primaryIcon="refresh"
                 primaryAction=this.refresh
             }}

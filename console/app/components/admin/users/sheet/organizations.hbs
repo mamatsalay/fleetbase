@@ -3,7 +3,7 @@
     <h3 class="console-admin-subhead">{{this.summary}}</h3>
     <Button
         @size="xs"
-        @text={{if this.adding "Cancel" "Add to organization…"}}
+        @text={{if this.adding (t "console-ui.cancel") (t "console-ui.add-to-organization")}}
         @disabled={{not this.canAdd}}
         title={{this.adminCapabilities.note "user_directory"}}
         @onClick={{this.toggleAdd}}
@@ -13,7 +13,7 @@
     <div class="console-admin-inline-fields" data-test-user-add-org>
         <input type="search" class="form-input" placeholder={{t "console-ui.find-an-organization"}} aria-label={{t "console-ui.find-an-organization"}} {{on "input" (perform this.searchOrganizations)}} />
         <select class="form-select" aria-label={{t "console-ui.organization"}} {{on "change" this.setPick}}>
-            <option value="">{{if this.candidates.length "Choose…" "Type to search"}}</option>
+            <option value="">{{if this.candidates.length (t "console-ui.choose") (t "console-ui.type-to-search")}}</option>
             {{#each this.candidates as |organization|}}
                 <option value={{organization.uuid}}>{{organization.name}}</option>
             {{/each}}
@@ -55,7 +55,7 @@
                                     @size="xs"
                                     @text={{t "console-ui.remove-2"}}
                                     @disabled={{membership.is_owner}}
-                                    title={{if membership.is_owner "Not possible while owner: transfer ownership first"}}
+                                    title={{if membership.is_owner (t "console-ui.not-possible-while-owner-transfer-ownership-firs")}}
                                     @onClick={{fn this.askRemove membership}}
                                 />
                             {{/if}}

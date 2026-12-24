@@ -23,7 +23,7 @@
         <div class="console-admin-flow is-warn" role="dialog" aria-modal="true" aria-label={{t "console-ui.rotate-platform-api-token"}}>
             <header class="console-admin-flow-head">
                 <span class="console-admin-flow-tile" aria-hidden="true"><FaIcon @icon="key" @size="sm" /></span>
-                <h2 class="console-admin-flow-title">{{if this.isConfigured "Rotate platform API token" "Generate platform API token"}}</h2>
+                <h2 class="console-admin-flow-title">{{if this.isConfigured (t "console-ui.rotate-platform-api-token") (t "console-ui.generate-platform-api-token")}}</h2>
                 <button type="button" class="console-admin-flow-close" aria-label={{t "console-ui.close"}} disabled={{this.rotate.isRunning}} {{on "click" this.closeDialog}}><FaIcon
                         @icon="xmark"
                         @size="sm"
@@ -63,7 +63,7 @@
                             <strong>{{t "console-ui.new-token"}}</strong>
                             <span class="console-sp-hint">{{t "console-ui.shown-once"}}</span>
                             <span class="console-sp-spacer"></span>
-                            <Button @size="xs" @icon={{if this.revealed "eye-slash" "eye"}} @helpText={{if this.revealed "Hide" "Show"}} @onClick={{this.toggleReveal}} />
+                            <Button @size="xs" @icon={{if this.revealed "eye-slash" "eye"}} @helpText={{if this.revealed (t "console-ui.hide") (t "console-ui.show")}} @onClick={{this.toggleReveal}} />
                             <Button @size="xs" @icon="copy" @text={{t "console-ui.copy"}} @onClick={{this.copyNewToken}} data-test-platform-token-copy />
                         </div>
                         <div class="console-sp-reveal-value console-admin-mono">{{this.maskedToken}}</div>
@@ -81,7 +81,7 @@
                     <Button
                         @type="warning"
                         @icon="rotate"
-                        @text={{if this.isConfigured "Rotate" "Generate"}}
+                        @text={{if this.isConfigured (t "console-ui.rotate-2") (t "console-ui.generate-2")}}
                         @isLoading={{this.rotate.isRunning}}
                         @onClick={{perform this.rotate}}
                         data-test-platform-token-confirm

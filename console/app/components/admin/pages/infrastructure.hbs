@@ -2,7 +2,7 @@
     @title={{t "console-ui.infrastructure"}}
     @description={{t "console-ui.queue-realtime-database-and-cache"}}
     @slot="console:admin:platform:infrastructure"
-    @tabs={{array (hash id="queue" label="Queue") (hash id="realtime" label="Realtime") (hash id="database" label="Database")}}
+    @tabs={{array (hash id="queue" label=(t "console-ui.queue")) (hash id="realtime" label=(t "console-ui.realtime")) (hash id="database" label=(t "console-ui.database"))}}
     @tab={{@controller.tab}}
     @onTab={{@controller.setTab}}
     @class="console-sp"

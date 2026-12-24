@@ -114,7 +114,7 @@
     </Settings::Section>
 
     <Settings::Section @title={{t "console-ui.abuse-protection"}}>
-        <Settings::Row @label={{t "console-ui.sms-guard"}} @sub={{or this.guardSummary.sub "Budgets per destination, IP and organization"}}>
+        <Settings::Row @label={{t "console-ui.sms-guard"}} @sub={{or this.guardSummary.sub (t "console-ui.budgets-per-destination-ip-and-organization")}}>
             {{#if this.guardSummary}}
                 <Admin::Pill @tone={{this.guardSummary.tone}} @dot={{true}}>{{this.guardSummary.label}}</Admin::Pill>
             {{/if}}
@@ -186,7 +186,7 @@
                                 <Toggle @isToggled={{this.selectedSmsProviderConfig.tls}} @onToggle={{this.setTls}} aria-label={{t "console-ui.use-tls"}} />
                                 <span>{{t "console-ui.use-tls"}}</span>
                             </label>
-                            <Button @size="xs" @icon="sliders" @text={{if this.showAdvanced "Hide advanced" "Advanced"}} @onClick={{this.toggleAdvanced}} />
+                            <Button @size="xs" @icon="sliders" @text={{if this.showAdvanced (t "console-ui.hide-advanced") (t "console-ui.advanced")}} @onClick={{this.toggleAdvanced}} />
                             {{#if this.showAdvanced}}
                                 <div class="console-sp-field-grid">
                                     {{#each this.advancedFields as |field|}}
