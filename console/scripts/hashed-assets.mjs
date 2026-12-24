@@ -3,7 +3,7 @@
 //   chunk.123.0a1b…(20).js   named by webpack
 //
 // A new build gives changed content a new name, so browsers may keep these for good.
-// Keep in step with console/nginx.conf, .s3deploy.yml and .s3deploy.brotli.yml.
+// Keep in step with console/nginx.conf.
 export const HASHED = /(-[0-9a-f]{32}|\/chunk\.[^/]+\.[0-9a-f]{20})\.[a-z0-9]+$/;
 
 /** A file's name without its hash, so the same file can be found in another build. */

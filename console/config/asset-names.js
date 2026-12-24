@@ -4,7 +4,7 @@ const { createHash } = require('node:crypto');
 const path = require('node:path');
 
 /**
- * Names for the build's scripts that browsers may keep for a year (nginx.conf, .s3deploy.yml).
+ * Names for the build's scripts that browsers may keep for a year (nginx.conf).
  *
  * ember-cli names a script after its content before minifying it, and webpack names a chunk
  * after the modules in it. Upgrading one of the tools below can therefore change a script and

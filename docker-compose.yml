@@ -1,3 +1,13 @@
+# The API image is built from this repository, not pulled: the published fleetbase/fleetbase-api image
+# ships every upstream module, whatever api/composer.json says. After changing api/, run
+# `docker compose build application queue scheduler`.
+x-api-image: &api-image
+  image: fleetbase-local/api:latest
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+    target: app-release
+
 services:
   cache:
     image: redis:4-alpine
@@ -55,11 +65,11 @@ services:
       # For development, use: SOCKETCLUSTER_OPTIONS: '{"origins":"http://localhost:*"}'
 
   scheduler:
-    image: fleetbase/fleetbase-api:latest
+    <<: *api-image
     command: ["go-crond", "--verbose", "root:./crontab"]
     restart: unless-stopped
     volumes:
-      # Extensions installed from the registry (see application)
+      # Extensions added to api/extensions (see application)
       - api_extensions:/fleetbase/api/extensions
     environment:
       DATABASE_URL: "mysql://root@database/fleetbase"
@@ -87,11 +97,11 @@ services:
       - queue
 
   queue:
-    image: fleetbase/fleetbase-api:latest
+    <<: *api-image
     command: ["php", "artisan", "queue:work"]
     restart: unless-stopped
     volumes:
-      # Extensions installed from the registry (see application)
+      # Extensions added to api/extensions (see application)
       - api_extensions:/fleetbase/api/extensions
     healthcheck:
       test: ["CMD", "php", "artisan", "queue:status"]
@@ -130,12 +140,12 @@ services:
 
   application:
     restart: unless-stopped
-    image: fleetbase/fleetbase-api:latest
+    <<: *api-image
     volumes:
       - ./api/.env:/fleetbase/api/.env
       - ./api/storage/app:/fleetbase/api/storage/app
-      # Extensions installed from the registry (api/extensions, its own Composer project): a named volume,
-      # seeded from the image on first start, so installs survive image upgrades. Shared with queue and scheduler.
+      # Extensions added to api/extensions (its own Composer project): a named volume,
+      # seeded from the image on first start, so they survive image upgrades. Shared with queue and scheduler.
       - api_extensions:/fleetbase/api/extensions
     environment:
       ENVIRONMENT: development
@@ -151,14 +161,6 @@ services:
       MAIL_FROM_NAME: Fleetbase
       APP_NAME: Fleetbase
       LOG_CHANNEL: daily
-      # The Registry Service extensions are installed from (registry-bridge reads it; this is its default).
-      REGISTRY_SERVICE_URL: https://registry.fleetbase.io
-      # Installs from the registry run here: the installer's queue worker starts beside Octane and reloads
-      # its workers after each install. Backend packages go to the api_extensions volume, prebuilt console
-      # engines to storage/app/registry-runtime-engines, which this API serves to the console (no rebuild).
-      REGISTRY_INSTALLER_WORKER: "true"
-      REGISTRY_INSTALLER_RELOAD_OCTANE: "true"
-      REGISTRY_HOST_MODULES_PATH: http://console:4200/host-modules.json
       # After an image upgrade, re-resolve the installed extensions against the new core before starting.
       EXTENSIONS_SYNC_ON_START: "true"
       OSRM_HOST: https://router.project-osrm.org

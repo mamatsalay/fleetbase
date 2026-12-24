@@ -32,11 +32,6 @@ php artisan route:clear
 php artisan config:cache
 php artisan route:cache
 
-# Initialize registry. registry:init reports an unreachable or refusing registry itself and exits 0,
-# so an install or an upgrade on a private network carries on. The fallback is for the command not
-# running at all (registry-bridge missing, or the app failing to boot).
-php artisan registry:init || echo "registry:init did not run, continuing."
-
 # Notify open install pages that setup has completed
 php artisan fleetbase:notify-installed || true
 
