@@ -1,6 +1,7 @@
 [submodule "packages/fleetops"]
 	path = packages/fleetops
-	url = git@github.com:fleetbase/fleetops.git
+	url = https://github.com/mamatsalay/fleetops.git
+	branch = forwarding
 [submodule "packages/core-api"]
 	path = packages/core-api
 	url = git@github.com:fleetbase/core-api.git
@@ -11,15 +12,16 @@
 	branch = main
 [submodule "packages/ember-ui"]
 	path = packages/ember-ui
-	url = git@github.com:fleetbase/ember-ui.git
-	branch = main
+	url = https://github.com/mamatsalay/ember-ui.git
+	branch = forwarding
 [submodule "packages/iam-engine"]
 	path = packages/iam-engine
-	url = git@github.com:fleetbase/iam-engine.git
+	url = https://github.com/mamatsalay/iam-engine.git
+	branch = forwarding
 [submodule "packages/dev-engine"]
 	path = packages/dev-engine
-	url = git@github.com:fleetbase/dev-engine.git
-	branch = main
+	url = https://github.com/mamatsalay/dev-engine.git
+	branch = forwarding
 [submodule "packages/fleetbase-extensions-indexer"]
 	path = packages/fleetbase-extensions-indexer
 	url = git@github.com:fleetbase/fleetbase-extensions-indexer.git
@@ -29,7 +31,13 @@
 	branch = main
 [submodule "packages/ledger"]
 	path = packages/ledger
-	url = git@github.com:fleetbase/ledger.git
+	url = https://github.com/mamatsalay/ledger.git
+	branch = forwarding
 [submodule "packages/customer-portal"]
 	path = packages/customer-portal
-	url = git@github.com:fleetbase/customer-portal.git
+	url = https://github.com/mamatsalay/customer-portal.git
+	branch = forwarding
+[submodule "packages/valhalla"]
+	path = packages/valhalla
+	url = https://github.com/mamatsalay/valhalla.git
+	branch = forwarding

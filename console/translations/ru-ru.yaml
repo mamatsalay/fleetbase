@@ -1,5 +1,36 @@
 app:
   name: Fleetbase
+  language-unavailable: Не удалось загрузить {language}. Проверьте подключение и нажмите здесь, чтобы повторить.
+  language-unavailable-reload: '{language} всё ещё не загружается. Нажмите здесь, чтобы обновить страницу: возможно, Fleetbase обновился.'
+boot:
+  opening: 'Открываем: {page}'
+  still: 'Всё ещё открываем: {page}'
+  modules: 'Готово модулей: {done} из {total}'
+  slow: Это занимает больше времени, чем обычно
+  slowFiles: Файлы консоли ещё загружаются.
+  slowModule: '{name} не отвечает уже {seconds} с.'
+  slowServer: Fleetbase не отвечает уже {seconds} с.
+  offline: Нет связи с Fleetbase
+  offlineRetry: Повторим через {seconds} с.
+  offlineNow: Пробуем ещё раз.
+  offlineDesk: Раскладка взята с этого компьютера. Данные здесь не обновляются.
+  failedFile: Часть Fleetbase не загрузилась
+  failedFileBody: Обновите страницу, чтобы повторить. Если ошибка повторяется, проверьте подключение или обратитесь к администратору.
+  failed: Не удалось запустить Fleetbase
+  failedBody: Обновите страницу, чтобы повторить. Если ошибка повторяется, отправьте администратору список шагов ниже.
+  skip: Запустить без {name}
+  reload: Обновить страницу
+  retry: Попробовать сейчас
+  show: Показать шаги
+  hide: Скрыть шаги
+  ready: '{page}: готово'
+  files: Файлы консоли
+  module: Модули
+  account: Ваш аккаунт
+  workspace: Ваше рабочее пространство
+  page: Страница
+  signin: вход
+  unavailable: 'Запущено без: {names}. Всё остальное работает. Обновите страницу, чтобы повторить.'
 common:
   new: Новый
   create: Создать
@@ -8,9 +39,14 @@ common:
   update: Обновить
   save: Сохранить
   save-changes: Сохранить изменения
+  close-and-save: Закрыть и сохранить
   delete: Удалить
   delete-selected: Удалить выбранное
   delete-selected-count: Удалить {count} выбранных
+  your-profile: Ваш профиль
+  date-of-birth: Дата рождения
+  organization: Организация
+  two-factor: Двухфакторная защита
   remove: Удалить
   cancel: Отмена
   confirm: Подтвердить
@@ -103,6 +139,7 @@ common:
   warning: Предупреждение
   info: Информация
   ready: Готово
+  activity: Активность
   active: Активный
   inactive: Неактивный
   enabled: Включено
@@ -136,9 +173,11 @@ common:
   forgot-password: Забыли пароль
   reset-password: Сбросить пароль
   change-password: Изменить пароль
+  authentication: Аутентификация
   password: Пароль
   confirm-password: Подтвердите пароль
   email: Электронная почта
+  phone: Телефон
   username: Имя пользователя
   remember-me: Запомнить меня
   welcome: Добро пожаловать
@@ -163,7 +202,17 @@ common:
   price: Цена
   quantity: Количество
   status: Статус
+  placeholders:
+    password: Ваш пароль
+    current-password: Текущий пароль
+    new-password: Придумайте пароль
+    password-again: Введите ещё раз
+    emailed-code: Код из письма
+    full-name: Имя и фамилия
+    organization: ООО «Логистика»
   date: Дата
+  country: Страна
+  currency: Валюта
   date-created: Дата создания
   date-updated: Дата обновления
   time: Время
@@ -178,6 +227,7 @@ common:
   notes: Заметки
   reference: Ссылка
   filter-by: Фильтр по
+  filter-by-field: 'Фильтр: {field}'
   sort-by: Сортировать по
   ascending: По возрастанию
   descending: По убыванию
@@ -218,6 +268,7 @@ common:
   contact: Контакт
   documentation: Документация
   language: Язык
+  timezone: Часовой пояс
   version: Версия
   theme: Тема
   light-mode: Светлый режим
@@ -286,8 +337,8 @@ common:
   zoom-out: Уменьшить
   fullscreen: Полноэкранный режим
   exit-fullscreen: Выйти из полноэкранного режима
-  true: 'true'
-  false: 'false'
+  'yes': Да
+  'no': Нет
   ok: ОК
   none-available: Нет доступных
   default: По умолчанию
@@ -308,11 +359,11 @@ common:
   cancel-resource: Отменить {resource}
   delete-resource: Удалить {resource}
   delete-resource-name: 'Удалить: {resourceName}'
+  resource-actions: '{resource}: действия'
+  resource-location: '{resource}: местоположение'
   delete-resource-named: Удалить {resource} ({resourceName})
-  delete-resource-prompt: Это действие нельзя отменить. После удаления запись будет
-    удалена навсегда.
-  delete-cannot-be-undone: Это действие нельзя отменить. После удаления запись будет
-    удалена навсегда.
+  delete-resource-prompt: Это действие нельзя отменить. После удаления запись будет удалена навсегда.
+  delete-cannot-be-undone: Это действие нельзя отменить. После удаления запись будет удалена навсегда.
   create-resource: Создать {resource}
   edit-resource: Редактировать {resource}
   edit-resource-details: Редактировать детали {resource}
@@ -330,8 +381,11 @@ common:
   resource-deleted-success: '{resource} ({resourceName}) успешно удалён.'
   resource-deleted: '{resource} ({resourceName}) удалён.'
   continue-without-saving: Продолжить без сохранения?
-  continue-without-saving-prompt: У вас есть несохранённые изменения в этом {resource}.
-    Продолжение приведёт к их потере. Нажмите Продолжить, чтобы продолжить.
+  continue-without-saving-prompt: У вас есть несохранённые изменения в этом {resource}. Продолжение приведёт к их потере. Нажмите Продолжить, чтобы продолжить.
+  changelog: История изменений
+  reload: Обновить страницу
+  'true': 'true'
+  'false': 'false'
 resource:
   alert: Оповещение
   alerts: Оповещения
@@ -387,6 +441,7 @@ resource:
   user-devices: Устройства пользователя
   user: Пользователь
   users: Пользователи
+  country: Страна
 dropzone:
   file: файл
   drop-to-upload: Перетащите для загрузки
@@ -403,9 +458,7 @@ dropzone:
   upload-queue: Очередь загрузки
   uploading: Загрузка...
 two-fa-enforcement-alert:
-  message: Для повышения безопасности вашей учетной записи ваша организация требует
-    двухфакторную аутентификацию (2FA). Включите 2FA в настройках учетной записи для
-    дополнительного уровня защиты.
+  message: Для повышения безопасности вашей учетной записи ваша организация требует двухфакторную аутентификацию (2FA). Включите 2FA в настройках учетной записи для дополнительного уровня защиты.
   button-text: Настроить 2FA
 comment-thread:
   publish-comment-button-text: Опубликовать комментарий
@@ -433,6 +486,14 @@ dashboard-widget-panel:
   widget-name: Виджет {widgetName}
   select-widgets: Выбрать виджеты
   close-and-save: Закрыть и сохранить
+  filter-widgets: Поиск виджетов…
+  no-widgets-match: Нет виджетов по вашему запросу.
+  tab-all: Все
+  tab-default: Рекомендуемые
+  tab-added: На панели
+  badge-default: По умолчанию
+  add: Добавить
+  add-another: Добавить ещё
 filters-picker:
   filters: Фильтры
   filter-data: Фильтровать данные
@@ -468,10 +529,17 @@ component:
     upload-queue: Очередь загрузки
     uploading: Загрузка...
   two-fa-enforcement-alert:
-    message: Для повышения безопасности вашей учетной записи ваша организация требует
-      двухфакторную аутентификацию (2FA). Включите 2FA в настройках учетной записи
-      для дополнительного уровня защиты.
+    message: Для повышения безопасности вашей учетной записи ваша организация требует двухфакторную аутентификацию (2FA). Включите 2FA в настройках учетной записи для дополнительного уровня защиты.
     button-text: Настроить 2FA
+  update-notice:
+    info-message: Доступна версия Fleetbase {latest}. Сейчас установлена {current}.
+    warning-message: Fleetbase {current} больше не поддерживается. Обновитесь до {latest}, чтобы получать исправления.
+    critical-message: В Fleetbase {current} нет важного исправления безопасности. Обновитесь до {latest} как можно скорее.
+    advisory: 'Исправлено в {version}:'
+    advisory-link: Описание уязвимости
+    release-notes: Что нового
+    upgrade-guide: Как обновиться
+    dismiss: Скрыть
   comment-thread:
     publish-comment-button-text: Опубликовать комментарий
     publish-reply-button-text: Опубликовать ответ
@@ -494,124 +562,184 @@ component:
     save-dashboard: Сохранить панель
     you-cannot-delete-this-dashboard: Вы не можете удалить эту панель.
     are-you-sure-you-want-delete-dashboard: Вы уверены, что хотите удалить {dashboardName}?
+    create-to-customize-hint: Создайте панель, чтобы настраивать виджеты.
+    customize: Настроить
+    done: Готово
+    widget: Виджет
+    more: Другие действия с панелью
+    period:
+      label: Период
+      today: Сегодня
+      week: Неделя
+      month: Месяц
   dashboard-widget-panel:
     widget-name: Виджет {widgetName}
     select-widgets: Выбрать виджеты
     close-and-save: Закрыть и сохранить
 services:
   dashboard-service:
-    create-dashboard-success-notification: Новая панель `{dashboardName}` успешно
-      создана.
+    create-dashboard-success-notification: Новая панель `{dashboardName}` успешно создана.
     delete-dashboard-success-notification: Панель `{dashboardName}` была удалена.
 auth:
+  password-rule: 'Не менее 8 символов: заглавные и строчные буквы, цифра и специальный символ.'
+  code:
+    label: Код из 6 цифр
+    nothing-yet: Код не пришёл?
+    send-again: Отправить ещё раз
+    send-new: Отправить новый код
+    text-instead: Прислать в SMS
   verification:
     header-title: Подтверждение аккаунта
+    heading: Подтвердите почту
+    sent: Мы отправили вам на почту код из 6 цифр.
+    sent-to: Мы отправили код из 6 цифр на
     title: Подтвердите ваш адрес электронной почты
-    message-text: <strong>Почти готово!</strong><br> Проверьте вашу электронную почту
-      для кода подтверждения.
-    verification-code-text: Введите код подтверждения, который вы получили по электронной
-      почте.
+    message-text: <strong>Почти готово!</strong><br> Проверьте вашу электронную почту для кода подтверждения.
+    verification-code-text: Введите код подтверждения, который вы получили по электронной почте.
     verification-input-label: Код подтверждения
     verify-button-text: Подтвердить и продолжить
     didnt-receive-a-code: Не получили код?
     not-sent:
       message: Не получили код?
-      alternative-choice: Используйте альтернативные варианты ниже для подтверждения
-        аккаунта.
+      alternative-choice: Используйте альтернативные варианты ниже для подтверждения аккаунта.
       resend-email: Отправить письмо повторно
       send-by-sms: Отправить по SMS
   two-fa:
+    heading: Введите код из 6 цифр
+    from-app: Из приложения-аутентификатора
+    from-email: Мы отправили его вам на почту
+    from-text: Мы отправили его вам в SMS
+    wrong-code: Код неверный. Попробуйте самый последний.
+    another-way: Другой способ
+    app: Приложение-аутентификатор
+    app-hint: Код из 6 цифр, который оно сейчас показывает
+    send-hint: По почте или в SMS
+    recovery: Код восстановления
+    recovery-hint: Один из сохранённых вами кодов
+    recovery-once: Каждый код действует один раз.
     verify-code:
       verification-code: Код подтверждения
+      eyebrow: Шаг 2 · Двухфакторная защита
+      expires-in: Код действует ещё
+      expired-short: Срок действия кода истёк.
+      verify-and-continue: Подтвердить и продолжить
+      back-to-sign-in: Вернуться ко входу
       check-title: Проверьте вашу почту или телефон
-      check-subtitle: Мы отправили вам код подтверждения. Введите код ниже, чтобы
-        завершить процесс входа.
-      expired-help-text: Ваш код двухфакторной аутентификации истек. Вы можете запросить
-        новый код, если вам нужно больше времени.
+      check-subtitle: Мы отправили вам код подтверждения. Введите код ниже, чтобы завершить процесс входа.
+      expired-help-text: Ваш код двухфакторной аутентификации истек. Вы можете запросить новый код, если вам нужно больше времени.
       resend-code: Отправить код повторно
       verify-code: Подтвердить код
       cancel-two-factor: Отменить двухфакторную аутентификацию
-      invalid-session-error-notification: Недействительная сессия. Пожалуйста, попробуйте
-        снова.
+      invalid-session-error-notification: Недействительная сессия. Пожалуйста, попробуйте снова.
       verification-successful-notification: Подтверждение прошло успешно!
-      verification-code-expired-notification: Код подтверждения истек. Пожалуйста,
-        запросите новый.
-      verification-code-failed-notification: Подтверждение не удалось. Пожалуйста,
-        попробуйте снова.
+      verification-code-expired-notification: Код подтверждения истек. Пожалуйста, запросите новый.
+      verification-code-failed-notification: Подтверждение не удалось. Пожалуйста, попробуйте снова.
+      too-many-attempts-notification: Слишком много неверных кодов. Войдите заново.
+      authenticator-title: Откройте приложение-аутентификатор
+      authenticator-subtitle: Введите код из 6 цифр, который приложение показывает для этого аккаунта.
+      recovery-code-title: Введите код восстановления
+      recovery-code-subtitle: Используйте один из кодов восстановления, которые вы сохранили при настройке приложения. Каждый код действует один раз.
+      use-recovery-code: Использовать код восстановления
+      use-authenticator-code: Использовать приложение-аутентификатор
+      send-code-instead: Отправить мне код
     resend-code:
       verification-code-resent-notification: Новый код подтверждения отправлен.
-      verification-code-resent-error-notification: Ошибка при повторной отправке кода
-        подтверждения. Пожалуйста, попробуйте снова.
+      verification-code-resent-error-notification: Ошибка при повторной отправке кода подтверждения. Пожалуйста, попробуйте снова.
   forgot-password:
+    lede: Мы пришлём на почту ссылку для создания нового пароля.
+    send-link: Прислать ссылку
+    check-email: Проверьте почту
+    check-email-text: Если аккаунт существует, ссылка уже отправлена на
+    link-lasts: Ссылка действует 15 минут.
+    wait-to-resend: Запросить новую можно через 5 минут.
+    another-email: Указать другую почту
     success-message: Проверьте вашу электронную почту, чтобы продолжить!
     is-sent:
       title: Почти готово!
-      message: <strong>Проверьте вашу почту!</strong><br> Мы отправили вам волшебную
-        ссылку на электронную почту, которая позволит сбросить пароль. Ссылка действует
-        15 минут.
+      message: <strong>Проверьте вашу почту!</strong><br> Мы отправили вам волшебную ссылку на электронную почту, которая позволит сбросить пароль. Ссылка действует 15 минут.
     not-sent:
       title: Забыли пароль?
-      message: <strong>Не волнуйтесь, мы поможем.</strong><br> Введите электронную
-        почту, которую вы используете для входа в {appName}, и мы отправим вам безопасную
-        ссылку для сброса пароля.
+      message: <strong>Не волнуйтесь, мы поможем.</strong><br> Введите электронную почту, которую вы используете для входа в {appName}, и мы отправим вам безопасную ссылку для сброса пароля.
     form:
       email-label: Ваш адрес электронной почты
       submit-button: ОК, отправьте мне волшебную ссылку!
       nevermind-button: Не важно
   login:
     title: Войдите в свой аккаунт
+    heading-app: Вход в {appName}
+    password-heading: Введите пароль
+    another-way: Войти другим способом
+    change: Изменить
+    email-reset-link: Прислать ссылку для сброса
+    back-to-password: Вернуться к паролю
+    eyebrow: Шаг 1 · Вход
+    heading: С возвращением
+    lede: Войдите в консоль Fleetbase.
+    new-to-fleetbase: Впервые в Fleetbase?
+    create-organization: Создать организацию
     no-identity-notification: Вы забыли ввести электронную почту?
     no-password-notification: Вы забыли ввести пароль?
     unverified-notification: Ваш аккаунт должен быть подтвержден для продолжения.
     password-reset-required: Для продолжения требуется сброс пароля.
     failed-attempt:
-      message: <strong>Забыли пароль?</strong><br> Нажмите кнопку ниже, чтобы сбросить
-        пароль.
+      title: Три попытки не удались
+      send-link: Прислать ссылку для сброса
+      message: <strong>Забыли пароль?</strong><br> Нажмите кнопку ниже, чтобы сбросить пароль.
       button-text: Ок, помогите сбросить!
     form:
       email-label: Адрес электронной почты
       password-label: Пароль
       remember-me-label: Запомнить меня
+      keep-signed-in: Не выходить из системы
       forgot-password-label: Забыли пароль?
+      email-placeholder: you@company.com
+      show-password: Показать
+      hide-password: Скрыть
+      show-password-label: Показать пароль
+      hide-password-label: Скрыть пароль
       sign-in-button: Войти
       create-account-button: Создать новый аккаунт
     oauth:
-      divider: 'Или продолжить через'
-      continue-with: 'Продолжить через {provider}'
-      signing-in: 'Выполняется вход...'
-      finish-signup: 'Завершите настройку учётной записи Fleetbase, чтобы продолжить.'
-      connected-accounts: 'Связанные аккаунты'
-      connected-accounts-help: 'Входите через поставщика вместо пароля. Можно привязать несколько.'
-      linked-heading: 'Привязанные'
-      available-heading: 'Доступные для привязки'
-      link-button: 'Привязать'
-      unlink-button: 'Отвязать'
-      unlink-title: 'Отвязать {provider}?'
-      unlink-body: 'Вы больше не сможете входить через {provider}. Позже его можно привязать снова.'
-      linked: 'Поставщик привязан к вашей учётной записи.'
+      divider: Или продолжить через
+      or: или
+      not-signed-in: Вы не вошли в систему
+      continue-with: Продолжить через {provider}
+      signing-in: Выполняется вход...
+      finish-signup: Завершите настройку учётной записи Fleetbase, чтобы продолжить.
+      connected-accounts: Связанные аккаунты
+      connected-accounts-help: Входите через поставщика вместо пароля. Можно привязать несколько.
+      linked-heading: Привязанные
+      available-heading: Доступные для привязки
+      link-button: Привязать
+      unlink-button: Отвязать
+      unlink-title: Отвязать {provider}?
+      unlink-body: Вы больше не сможете входить через {provider}. Позже его можно привязать снова.
+      linked: Поставщик привязан к вашей учётной записи.
       auto-linked: '{provider} теперь привязан к вашей учётной записи. Теперь вы можете входить через него.'
-      existing-account: 'У вас уже есть учётная запись, поэтому мы выполнили вход.'
+      existing-account: У вас уже есть учётная запись, поэтому мы выполнили вход.
       unlinked: '{provider} отвязан.'
       errors:
-        generic: 'Не удалось завершить вход. Попробуйте ещё раз.'
-        access-denied: 'Вход отменён.'
-        provider-error: 'Поставщик входа сообщил об ошибке. Попробуйте ещё раз.'
-        provider-disabled: 'Этот способ входа недоступен.'
-        invalid-state: 'Эта ссылка для входа больше недействительна. Попробуйте ещё раз.'
-        exchange-failed: 'Не удалось связаться с поставщиком входа. Попробуйте ещё раз.'
-        expired: 'Срок действия сессии входа истёк. Попробуйте ещё раз.'
-        hosted-domain: 'Ваша учётная запись не принадлежит разрешённому домену.'
-        registration-disabled: 'Регистрация новых пользователей недоступна.'
-        link-required: 'Учётная запись с этим адресом электронной почты уже существует. Войдите и привяжите этого поставщика в настройках учётной записи.'
-        customer-account: 'Клиентские учётные записи должны входить через клиентский портал.'
-        not-verified: 'Для продолжения необходимо подтвердить учётную запись.'
-        rate-limited: 'Слишком много попыток. Повторите попытку позже.'
-        already-linked: 'Этот поставщик уже привязан к вашей учётной записи.'
-        identity-already-linked: 'Этот аккаунт уже привязан к другому пользователю Fleetbase.'
-        last-credential: 'Сначала задайте пароль или привяжите другого поставщика, иначе вы не сможете войти.'
-        link-failed: 'Не удалось привязать поставщика. Попробуйте ещё раз.'
+        generic: Не удалось завершить вход. Попробуйте ещё раз.
+        access-denied: Вход отменён.
+        provider-error: Поставщик входа сообщил об ошибке. Попробуйте ещё раз.
+        provider-disabled: Этот способ входа недоступен.
+        invalid-state: Эта ссылка для входа больше недействительна. Попробуйте ещё раз.
+        exchange-failed: Не удалось связаться с поставщиком входа. Попробуйте ещё раз.
+        expired: Срок действия сессии входа истёк. Попробуйте ещё раз.
+        hosted-domain: Ваша учётная запись не принадлежит разрешённому домену.
+        registration-disabled: Регистрация новых пользователей недоступна.
+        link-required: Учётная запись с этим адресом электронной почты уже существует. Войдите и привяжите этого поставщика в настройках учётной записи.
+        customer-account: Клиентские учётные записи должны входить через клиентский портал.
+        not-verified: Для продолжения необходимо подтвердить учётную запись.
+        rate-limited: Слишком много попыток. Повторите попытку позже.
+        already-linked: Этот поставщик уже привязан к вашей учётной записи.
+        identity-already-linked: Этот аккаунт уже привязан к другому пользователю Fleetbase.
+        last-credential: Сначала задайте пароль или привяжите другого поставщика, иначе вы не сможете войти.
+        link-failed: Не удалось привязать поставщика. Попробуйте ещё раз.
     slow-connection-message: Проблемы с подключением.
   reset-password:
+    heading: Придумайте новый пароль
+    save: Сохранить пароль
     success-message: Ваш пароль был сброшен! Войдите, чтобы продолжить.
     invalid-verification-code: Эта ссылка для сброса пароля недействительна или истекла.
     title: Сбросьте пароль
@@ -628,26 +756,41 @@ auth:
       submit-button: Сбросить пароль
       back-button: Назад
   confirm-email-change:
-    success-message: Your email address has been updated.
-    invalid-verification-code: This email change link is invalid or expired.
-    title: Confirm email change
-    message-text: Confirm this change to update the login email for your Fleetbase account.
+    heading: Это ваша новая почта?
+    lede: Подтвердите её, чтобы дальше входить с ней.
+    confirm: Да, подтверждаю
+    success-message: Адрес почты обновлён.
+    invalid-verification-code: Ссылка для смены почты недействительна или устарела.
+    title: Подтвердите смену почты
+    message-text: Подтвердите изменение, чтобы обновить почту для входа в аккаунт Fleetbase.
     form:
       code:
-        label: Confirmation code
-        help-text: The confirmation code from your email.
-      submit-button: Confirm Email Change
-      back-button: Back
-
+        label: Код подтверждения
+        help-text: Код подтверждения из письма.
+      submit-button: Подтвердить смену почты
+      back-button: Назад
+  verify-contact:
+    invalid-link: Ссылка для подтверждения недействительна или устарела.
+    email-title: Подтвердите адрес почты
+    phone-title: Подтвердите номер телефона
+    email-message: Подтвердите, что этот адрес почты принадлежит вам.
+    phone-message: Подтвердите, что этот номер телефона принадлежит вам.
+    email-verified: Адрес почты подтверждён.
+    phone-verified: Номер телефона подтверждён.
+    continue-button: Продолжить
+    form:
+      code:
+        label: Код проверки
+        help-text: Код проверки из письма или SMS.
+      submit-button: Подтвердить
+      back-button: Назад
 console:
-  create-or-join-organization:
-    modal-title: Создать или присоединиться к организации
-    join-success-notification: Вы присоединились к новой организации!
-    create-success-notification: Вы создали новую организацию!
   switch-organization:
+    unsaved-title: Открыть {organizationName}?
+    unsaved-body: Есть несохранённые настройки. При переходе в другую организацию они пропадут.
+    unsaved-accept: Открыть {organizationName}
     modal-title: Вы уверены, что хотите переключиться на организацию {organizationName}?
-    modal-body: Подтвердив, ваш аккаунт останется в системе, но основная организация
-      будет изменена.
+    modal-body: Подтвердив, ваш аккаунт останется в системе, но основная организация будет изменена.
     modal-accept-button-text: Да, хочу переключиться на другую организацию
     success-notification: Вы переключились на другую организацию
   account:
@@ -657,19 +800,22 @@ console:
       photos: фотографии
       timezone: Выберите ваш часовой пояс.
   admin:
+    unavailable: Не удалось загрузить раздел администратора. Проверьте подключение и нажмите здесь, чтобы повторить.
+    unavailable-reload: 'Раздел администратора всё ещё не загружается. Нажмите здесь, чтобы обновить страницу: возможно, Fleetbase обновился.'
     menu:
       overview: Обзор
       organizations: Организации
       branding: Брендинг
       2fa-config: Настройка 2FA
+      platform-api-token: API-токен платформы
       schedule-monitor: Мониторинг расписания
       services: Сервисы
       mail: Почта
       filesystem: Файловая система
       queue: Очередь
       socket: Сокет
-      oauth: 'Вход через OAuth'
-      oauth-apps: "OAuth-приложения"
+      oauth: Вход через OAuth
+      oauth-apps: OAuth-приложения
       push-notifications: Push-уведомления
     schedule-monitor:
       schedule-monitor: Монитор расписания
@@ -692,7 +838,7 @@ console:
       filesystem:
         title: Настройка файловой системы
       oauth:
-        title: 'Настройка входа через OAuth'
+        title: Настройка входа через OAuth
       mail:
         title: Настройка почты
       notification-channels:
@@ -703,6 +849,28 @@ console:
         title: Настройка сервисов
       socket:
         title: Настройка сокета
+    platform-api-token:
+      title: API-токен платформы
+      description: Управление API-токеном платформы. С ним доверенные интеграции получают доступ к защищённым методам, например к списку организаций.
+      loading: Загружаем состояние API-токена платформы...
+      status: Статус
+      configured: Настроен
+      not-configured: Не настроен
+      last-rotated: Последняя замена
+      last-used: Последнее использование
+      never: Никогда
+      generate-token: Создать токен
+      rotate-token: Заменить токен
+      revoke-token: Отозвать токен
+      one-time-warning: Скопируйте токен сейчас. Больше он не будет показан.
+      rotate-confirm-title: Заменить API-токен платформы?
+      rotate-warning: После замены интеграции со старым токеном сразу перестанут работать.
+      revoke-confirm-title: Отозвать API-токен платформы?
+      revoke-warning: После отзыва доступ к защищённым методам платформы по токену будет закрыт.
+      generated: API-токен платформы создан.
+      rotated: API-токен платформы заменён.
+      revoked: API-токен платформы отозван.
+      copied: API-токен платформы скопирован.
     branding:
       title: Брендинг
       icon-text: Иконка
@@ -741,69 +909,110 @@ console:
       logo-help-text: Логотип вашей организации.
       upload-new-logo: Загрузить новый логотип
       backdrop: Фон
-      backdrop-help-text: Необязательный баннер или фоновое изображение для вашей
-        организации.
+      backdrop-help-text: Необязательный баннер или фоновое изображение для вашей организации.
       upload-new-backdrop: Загрузить новый фон
       organization-timezone: Выберите часовой пояс по умолчанию для вашей организации.
       select-timezone: Выбрать часовой пояс.
   extensions:
     title: Расширения скоро появятся!
-    message: Пожалуйста, возвращайтесь в следующих версиях, пока мы готовимся к запуску
-      репозитория и маркетплейса расширений.
+    message: Пожалуйста, возвращайтесь в следующих версиях, пока мы готовимся к запуску репозитория и маркетплейса расширений.
   notifications:
     select-all: Выбрать все
     mark-as-read: Отметить как прочитанное
     received: 'Получено:'
     message: Нет уведомлений для отображения.
+  create-or-join-organization:
+    modal-title: Создать или присоединиться к организации
+    join-success-notification: Вы присоединились к новой организации!
+    create-success-notification: Вы создали новую организацию!
+modals:
+  set-password:
+    message: Аккаунт создан по приглашению, и пароля у него ещё нет. Задайте пароль, чтобы защитить аккаунт.
+    new-password: Новый пароль
+    confirm-password: Повторите пароль
+    help-text: Введите пароль не короче 6 символов, чтобы продолжить.
 invite:
   for-users:
+    join: Присоединиться к {companyName}
+    join-any: Присоединиться к организации
+    invited: Вас пригласили.
+    invited-by: '{name} приглашает вас.'
+    invited-by-as: '{name} приглашает вас, роль: {role}.'
+    code-label: Код приглашения
+    code-placeholder: 7 букв и цифр
+    code-help: Из письма с приглашением. Регистр не важен.
+    go-to-sign-in: Перейти ко входу
+    ended: Приглашение больше не действует
+    ended-text: Оно использовано, отозвано или отправлено больше 48 часов назад. Попросите новое.
     invitation-message: Вас пригласили присоединиться к {companyName}
-    invitation-sent-message: Вас пригласили присоединиться к организации {companyName}
-      в {appName}. Чтобы принять приглашение, введите код приглашения, полученный
-      по электронной почте, и нажмите продолжить.
+    invitation-sent-message: Вас пригласили присоединиться к организации {companyName} в {appName}. Чтобы принять приглашение, введите код приглашения, полученный по электронной почте, и нажмите продолжить.
     invitation-code-sent-text: Ваш код приглашения
     accept-invitation-text: Принять приглашение
 oauth:
   authorize:
-    title: "Продолжить с Fleetbase"
-    loading: "Проверяем запрос..."
-    heading: "{app} запрашивает доступ к вашему аккаунту Fleetbase"
-    official: "Создано Fleetbase"
-    signed-in-as: "Вы вошли как {email}"
-    not-you: "Это не вы?"
-    organization-label: "Организация для доступа"
-    organization-help: "Приложение сможет видеть и изменять только эту организацию. Вы можете отозвать доступ в любой момент в разделе Аккаунт → Авторизация."
-    not-admin: "предоставить доступ могут только администраторы"
-    no-organization: "Вы не администрируете ни одну организацию, к которой могли бы дать доступ. Попросите администратора вашей организации подключить приложение."
-    your-organization: "вашей организации"
-    will-be-able-to: "{app} сможет:"
-    allow: "Разрешить"
-    cancel: "Отмена"
-    footnote: "Вы даёте доступ приложению {app}, а не Fleetbase."
-    privacy: "Политика конфиденциальности"
-    terms: "Условия"
-    reauthenticate: "Войдите снова, чтобы продолжить..."
+    title: Продолжить с Fleetbase
+    loading: Проверяем запрос...
+    heading: '{app} запрашивает доступ к вашему аккаунту Fleetbase'
+    official: Создано Fleetbase
+    signed-in-as: Вы вошли как {email}
+    not-you: Это не вы?
+    organization-label: Организация для доступа
+    organization-help: Приложение сможет видеть и изменять только эту организацию. Вы можете отозвать доступ в любой момент в разделе Аккаунт → Авторизация.
+    not-admin: предоставить доступ могут только администраторы
+    no-organization: Вы не администрируете ни одну организацию, к которой могли бы дать доступ. Попросите администратора вашей организации подключить приложение.
+    your-organization: вашей организации
+    will-be-able-to: '{app} сможет:'
+    allow: Разрешить
+    cancel: Отмена
+    footnote: Вы даёте доступ приложению {app}, а не Fleetbase.
+    privacy: Политика конфиденциальности
+    terms: Условия
+    reauthenticate: Войдите снова, чтобы продолжить...
     errors:
-      generic: "Не удалось выполнить запрос."
-      invalid-client: "Это приложение не зарегистрировано в Fleetbase или отключено."
-      invalid-request: "Ссылка из приложения недействительна. Вернитесь в приложение и попробуйте снова."
-      invalid-scope: "Приложение запросило доступ, который ему не разрешён."
-      no-organization: "Выберите организацию, которую вы администрируете, чтобы дать доступ этому приложению."
-      go-back: "Можно закрыть эту страницу и вернуться в приложение."
+      generic: Не удалось выполнить запрос.
+      invalid-client: Это приложение не зарегистрировано в Fleetbase или отключено.
+      invalid-request: Ссылка из приложения недействительна. Вернитесь в приложение и попробуйте снова.
+      invalid-scope: Приложение запросило доступ, который ему не разрешён.
+      no-organization: Выберите организацию, которую вы администрируете, чтобы дать доступ этому приложению.
+      go-back: Можно закрыть эту страницу и вернуться в приложение.
   connected-apps:
-    title: "Подключённые приложения"
-    help: "Приложения, в которые вы вошли с аккаунтом Fleetbase, и что каждое из них может делать. Если удалить приложение, вы выйдете из него, а его доступ сразу прекратится."
-    organization: "Есть доступ к {organization}"
-    sign-in-only: "Только вход"
-    last-used: "последнее использование {date}"
-    never-used: "ещё не использовалось"
-    remove-button: "Отозвать доступ"
-    remove-title: "Удалить {app}?"
-    remove-body: "{app} будет выведено из аккаунта и сразу потеряет доступ. Чтобы пользоваться им снова, нужно будет авторизовать его заново."
-    removed: "У {app} больше нет доступа."
+    title: Подключённые приложения
+    help: Приложения, в которые вы вошли с аккаунтом Fleetbase, и что каждое из них может делать. Если удалить приложение, вы выйдете из него, а его доступ сразу прекратится.
+    organization: Есть доступ к {organization}
+    sign-in-only: Только вход
+    last-used: последнее использование {date}
+    never-used: ещё не использовалось
+    remove-button: Отозвать доступ
+    remove-title: Удалить {app}?
+    remove-body: '{app} будет выведено из аккаунта и сразу потеряет доступ. Чтобы пользоваться им снова, нужно будет авторизовать его заново.'
+    removed: У {app} больше нет доступа.
 onboard:
+  shell:
+    title: Настройка Fleetbase
+    exit: Сохранить и выйти
+  steps:
+    signup:
+      title: Ваш аккаунт
+      description: Вы и ваша организация
+    verify-email:
+      title: Подтвердите почту
+      description: Введите код из письма
   index:
     title: Создайте свой аккаунт
+    you-title: Как к вам обращаться?
+    organization-title: Название организации
+    organization-lede: Обычно это название компании.
+    organization-help: Не менее 4 символов. Позже можно изменить.
+    routing-title: Включить расстояния по дорогам?
+    routing-lede: Маршруты и время прибытия по реальным дорогам.
+    routing-on: Использовать маршруты Fleetbase
+    routing-on-hint: Бесплатно, 500 маршрутов в день
+    routing-off: Не сейчас
+    routing-off-hint: Прямые линии, пока вы это не включите
+    routing-shares: Система будет зарегистрирована в Fleetbase Cloud с вашей почтой и этим адресом, а координаты маршрутов будут отправляться на серверы Fleetbase в Сингапуре. Они не записываются в журнал. Изменить это можно в любой момент в разделе администратора.
+    create-account: Создать аккаунт
+    have-an-account: Уже есть аккаунт?
+    sign-in: Войти
     welcome-title: <strong>Добро пожаловать в {companyName}!</strong><br />
     welcome-text: Заполните необходимые данные ниже, чтобы начать.
     full-name: Полное имя
@@ -813,37 +1022,43 @@ onboard:
     phone: Номер телефона
     phone-help-text: Ваш номер телефона
     organization-name: Название организации
-    organization-help-text: Название вашей организации, все ваши сервисы и ресурсы
-      будут управляться в рамках этой организации, позже вы сможете создать столько
-      организаций, сколько захотите или потребуется.
+    organization-help-text: Название вашей организации, все ваши сервисы и ресурсы будут управляться в рамках этой организации, позже вы сможете создать столько организаций, сколько захотите или потребуется.
     password: Введите пароль
     password-help-text: Ваш пароль, убедитесь, что он надежный.
     confirm-password: Подтвердите пароль
     confirm-password-help-text: Просто подтвердите пароль, который вы ввели выше.
-    oauth-verified: 'Ваша личность подтверждена. Пароль не нужен — вы будете входить через своего поставщика.'
-    oauth-divider: 'Или зарегистрируйтесь по электронной почте'
+    oauth-verified: Ваша личность подтверждена. Пароль не нужен — вы будете входить через своего поставщика.
+    oauth-divider: Или зарегистрируйтесь по электронной почте
     continue-button-text: Продолжить
+    hosted-routing-label: Использовать сервер маршрутов Fleetbase (бесплатно)
+    hosted-routing-help-text: 'Расстояния по дорогам, время прибытия и маршруты на карте от сервиса Fleetbase, бесплатно: 500 маршрутов в день и 2 500 после подтверждения почты. Система будет зарегистрирована в Fleetbase Cloud с вашей почтой и адресом установки, а при расчёте маршрутов координаты будут отправляться на серверы Fleetbase в Сингапуре. Координаты не записываются в журнал. Отключить это или указать свой сервер можно позже: Администратор → Fleet-Ops → Маршрутизация.'
   verify-email:
     header-title: Подтверждение аккаунта
     title: Подтвердите ваш адрес электронной почты
-    message-text: <strong>Почти готово!</strong><br> Проверьте вашу почту для получения
-      кода подтверждения.
+    message-text: <strong>Почти готово!</strong><br> Проверьте вашу почту для получения кода подтверждения.
     verification-code-text: Введите код подтверждения, полученный по электронной почте.
     verification-input-label: Код подтверждения
     verify-button-text: Подтвердить и продолжить
     didnt-receive-a-code: Код еще не получен?
     not-sent:
       message: Код еще не получен?
-      alternative-choice: Используйте альтернативные варианты ниже для подтверждения
-        аккаунта.
+      alternative-choice: Используйте альтернативные варианты ниже для подтверждения аккаунта.
       resend-email: Отправить письмо повторно
       send-by-sms: Отправить по SMS
 install:
-  not-configured-title: Fleetbase is not installed or configured
-  not-configured-message: Complete setup from the Fleetbase CLI or application container, then reload this page once the database, migrations, and seed data are ready.
-  running-locally-docs: See running locally docs
-  cloud-docs: See cloud deployment docs
-  refreshing: Installation complete, refreshing...
+  heading: Настройка Fleetbase
+  lede: Система ещё не настроена. Где она запущена?
+  this-computer: На этом компьютере
+  this-computer-hint: Docker или командная строка
+  server: На сервере
+  server-hint: В облаке или на своём хостинге
+  check: Я уже выполнил настройку
+  check-hint: Проверить ещё раз
+  not-configured-title: Fleetbase не установлен или не настроен
+  not-configured-message: Завершите настройку через Fleetbase CLI или контейнер приложения. Когда база данных, миграции и начальные данные будут готовы, обновите страницу.
+  running-locally-docs: Инструкция по локальному запуску
+  cloud-docs: Инструкция по запуску в облаке
+  refreshing: Установка завершена, обновляем страницу...
 layout:
   header:
     menus:

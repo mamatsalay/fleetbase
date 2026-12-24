@@ -90,6 +90,30 @@ services:
       retries: 3
       start_period: 30m
 
+  # Address search. On first start it downloads the addresses in PHOTON_DUMP_URL (one .jsonl.zst from
+  # https://download1.graphhopper.com/public/) and builds its database into the volume. Behind a proxy
+  # that re-signs HTTPS, copy the file in instead: docker compose cp dump.jsonl.zst photon:/photon/data/
+  photon:
+    image: fleetbase-local/photon:latest
+    build:
+      context: .
+      dockerfile: docker/photon/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:2322:2322"
+    volumes:
+      - photon_data:/photon/data
+    environment:
+      PHOTON_DUMP_URL: ${PHOTON_DUMP_URL:-https://download1.graphhopper.com/public/asia/central-asia/photon-dump-central-asia-1.0-latest.jsonl.zst}
+      PHOTON_LANGUAGES: ${PHOTON_LANGUAGES:-ru,uz,en}
+      PHOTON_JAVA_OPTS: ${PHOTON_JAVA_OPTS:--Xmx1g}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:2322/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60m
+
   scheduler:
     <<: *api-image
     command: ["go-crond", "--verbose", "root:./crontab"]
@@ -110,6 +134,10 @@ services:
       # Road distances and times come from the valhalla service below, for trucks.
       VALHALLA_HOST: ${VALHALLA_HOST:-http://valhalla:8002}
       VALHALLA_COSTING: ${VALHALLA_COSTING:-truck}
+      # Addresses are looked up on the photon service below, named in this language where known.
+      GEOCODER_PROVIDER: ${GEOCODER_PROVIDER:-photon}
+      PHOTON_URL: ${PHOTON_URL:-http://photon:2322}
+      GOOGLE_MAPS_LOCALE: ${GOOGLE_MAPS_LOCALE:-ru}
       SOCKETCLUSTER_AUTH_ENABLED: ${SOCKETCLUSTER_AUTH_ENABLED:-false}
       SOCKETCLUSTER_AUTH_KEY: ${SOCKETCLUSTER_AUTH_KEY:-}
       SOCKETCLUSTER_PUBLISH_URL: http://socket:8001
@@ -148,6 +176,10 @@ services:
       # Road distances and times come from the valhalla service below, for trucks.
       VALHALLA_HOST: ${VALHALLA_HOST:-http://valhalla:8002}
       VALHALLA_COSTING: ${VALHALLA_COSTING:-truck}
+      # Addresses are looked up on the photon service below, named in this language where known.
+      GEOCODER_PROVIDER: ${GEOCODER_PROVIDER:-photon}
+      PHOTON_URL: ${PHOTON_URL:-http://photon:2322}
+      GOOGLE_MAPS_LOCALE: ${GOOGLE_MAPS_LOCALE:-ru}
       SOCKETCLUSTER_AUTH_ENABLED: ${SOCKETCLUSTER_AUTH_ENABLED:-false}
       SOCKETCLUSTER_AUTH_KEY: ${SOCKETCLUSTER_AUTH_KEY:-}
       SOCKETCLUSTER_PUBLISH_URL: http://socket:8001
@@ -191,6 +223,10 @@ services:
       # Road distances and times come from the valhalla service below, for trucks.
       VALHALLA_HOST: ${VALHALLA_HOST:-http://valhalla:8002}
       VALHALLA_COSTING: ${VALHALLA_COSTING:-truck}
+      # Addresses are looked up on the photon service below, named in this language where known.
+      GEOCODER_PROVIDER: ${GEOCODER_PROVIDER:-photon}
+      PHOTON_URL: ${PHOTON_URL:-http://photon:2322}
+      GOOGLE_MAPS_LOCALE: ${GOOGLE_MAPS_LOCALE:-ru}
       SESSION_DOMAIN: localhost
       BROADCAST_DRIVER: socketcluster
       MAIL_FROM_NAME: Fleetbase
@@ -223,3 +259,4 @@ services:
 volumes:
   api_extensions:
   valhalla_tiles:
+  photon_data:

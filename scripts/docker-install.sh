@@ -324,7 +324,7 @@ fi
 ###############################################################################
 section "Optional Third-Party Services"
 
-IPINFO_API_KEY=""; GOOGLE_MAPS_API_KEY=""; GOOGLE_MAPS_LOCALE="us"
+IPINFO_API_KEY=""; GOOGLE_MAPS_API_KEY=""; GOOGLE_MAPS_LOCALE="ru"
 TWILIO_SID=""; TWILIO_TOKEN=""; TWILIO_FROM=""
 
 CONFIG_3P=false
@@ -336,7 +336,7 @@ fi
 if $CONFIG_3P; then
   read -rp  "  IPInfo API key (geolocation, leave blank to skip): "  IPINFO_API_KEY
   read -rp  "  Google Maps API key (leave blank to skip): "          GOOGLE_MAPS_API_KEY
-  read -rp  "  Google Maps locale [us]: "                            GM_LOCALE_INPUT; GOOGLE_MAPS_LOCALE="${GM_LOCALE_INPUT:-us}"
+  read -rp  "  Address and map language [ru]: "                            GM_LOCALE_INPUT; GOOGLE_MAPS_LOCALE="${GM_LOCALE_INPUT:-ru}"
   read -rp  "  Twilio Account SID (SMS, leave blank to skip): "      TWILIO_SID
   read -srp "  Twilio Auth Token: "                                   TWILIO_TOKEN; echo
   read -rp  "  Twilio From phone number: "                           TWILIO_FROM
