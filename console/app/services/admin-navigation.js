@@ -214,7 +214,7 @@ export const CORE_PANEL_PAGES = {
             icon: 'puzzle-piece',
             priority: 10,
             description: 'What is installed, its version, its health and where it adds pages',
-            keywords: ['installed', 'extensions', 'registry', 'modules', 'engines'],
+            keywords: ['installed', 'extensions', 'modules', 'engines'],
             settings: [{ label: 'Registry connection', section: 'Registry', keywords: ['registry config', 'service url'] }],
         },
     ],

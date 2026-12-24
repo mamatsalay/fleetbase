@@ -6,13 +6,9 @@ services:
   application:
     # Pinned so the watcher survives whichever stage built the image.
     #
-    # docker-compose.yml points `application` at `fleetbase/fleetbase-api:latest`
-    # - the same tag `docker buildx bake release` produces from the app-release
-    # stage (docker-bake.hcl "fleetbase-api"). Whenever that tag already exists
-    # locally, compose runs it instead of building the app-dev stage, and the
-    # app-dev CMD - the only place `--watch` appears - is silently dropped. The
-    # two stages are otherwise byte-identical, so restating the command here is
-    # enough; no dev-specific image is needed.
+    # docker-compose.yml builds `application` from the app-release stage, whose CMD has
+    # no `--watch` (only app-dev has it). The two stages are otherwise byte-identical, so
+    # restating the command here is enough; no dev-specific image is needed.
     #
     # Without this the workers never pick up edits under api/, and a change you
     # made can look like it did not help when it was simply never loaded.

@@ -186,32 +186,20 @@ RUN mkdir -p /fleetbase/api/storage/logs/ && touch /fleetbase/api/storage/logs/l
 RUN chown -R www-data:www-data /fleetbase/api/storage
 RUN chmod -R 755 /fleetbase/api/storage
 
-# Optional, for an image that ships its extensions (REGISTRY_PREINSTALLED_EXTENSIONS=true at runtime, see
-# api/extensions/README.md): fetch the ready-built console files of the extensions api/extensions requires, so
-# this API serves them as runtime engines and the console loads them without being rebuilt. Off by default.
-# REGISTRY_SERVICE_URL (declared above) names another registry than registry.fleetbase.io. Free public
-# extensions need no token; for private or paid ones pass the instance token as the build secret
-# `registry_token`, the one the extensions install uses. --strict fails the build when an extension has no
-# ready-built console files, rather than shipping an image without its console half.
-ARG REGISTRY_FETCH_ENGINES=false
-RUN --mount=type=secret,id=registry_token,mode=0444,required=false \
-  if [ "$REGISTRY_FETCH_ENGINES" = "true" ]; then \
-    if [ -z "$REGISTRY_SERVICE_URL" ]; then unset REGISTRY_SERVICE_URL; fi; \
-    su www-data -s /bin/sh -c 'if [ -s /run/secrets/registry_token ]; then REGISTRY_INSTANCE_TOKEN="$(cat /run/secrets/registry_token)"; export REGISTRY_INSTANCE_TOKEN; fi; php artisan registry:fetch-engines --strict'; \
-  fi
-
 # A pristine copy of the extensions project, which start-api.sh seeds an empty api/extensions mount from.
 RUN cp -a /fleetbase/api/extensions /fleetbase/api/extensions.dist
 
 # Set permissions for deploy script
 RUN chmod +x /fleetbase/api/deploy.sh
 
-# Install go-crond
-RUN curl -L https://github.com/webdevops/go-crond/releases/download/23.12.0/go-crond.linux.amd64 > /usr/local/bin/go-crond && chmod +x /usr/local/bin/go-crond
+# Install go-crond. Docker downloads it (ADD), so it also works where only the host trusts the
+# network's HTTPS proxy, and the checksum fails the build if the file is not the expected release.
+ADD https://github.com/webdevops/go-crond/releases/download/23.12.0/go-crond.linux.amd64 /usr/local/bin/go-crond
+RUN echo "15f3f4cd76d6fbe397eec0ddd3f3f8589d7a98da57e6f5ff54852dec6a49badd  /usr/local/bin/go-crond" | sha256sum -c - && chmod 0755 /usr/local/bin/go-crond
 COPY docker/crontab ./crontab
 RUN chmod 0600 ./crontab
 
-# The API's start command: Octane, plus optionally extensions:sync and the registry installer's worker
+# The API's start command: Octane, plus optionally extensions:sync
 # (docker/scripts/start-api.sh).
 COPY docker/scripts/start-api.sh ./start-api.sh
 RUN chmod 0755 ./start-api.sh

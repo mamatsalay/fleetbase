@@ -111,18 +111,11 @@ module('Integration | Component | admin/pages/extensions', function (hooks) {
         const stubs = stubAdminServices(this.owner, { health: true });
         stubs.routes['get admin/health'] = { checks: [{ extension: '@fleetbase/fleetops-engine', status: 'critical', title: 'Queue', summary: 'down' }] };
         stubs.routes['get schedule-monitor/tasks'] = { tasks: [] };
-        stubs.routes['get registry-extensions/config'] = null;
         await render(hbs`<Admin::Pages::Extensions @controller={{this.controller}} />`);
         const component = this.captured.instance;
 
-        assert.deepEqual(stubs.requests.find((request) => request.path === 'registry-extensions/config').options, { namespace: '~registry/v1' });
         assert.deepEqual(component.health, { checks: [{ extension: '@fleetbase/fleetops-engine', status: 'critical', title: 'Queue', summary: 'down' }], tasks: [] });
         assert.dom('[data-test-admin-extension-health="@fleetbase/fleetops-engine"]').containsText('1 critical');
-        assert.deepEqual(component.tabs, [
-            { id: 'installed', label: 'Installed', count: 4 },
-            { id: 'registry', label: 'Registry connection' },
-        ]);
-
         this.patch(component);
         this.pages = [
             { id: 'navigator', title: 'Navigator app', group: 'platform', item: { component: '#extension-component:@fleetbase/fleetops-engine:navigator' } },
@@ -225,47 +218,10 @@ module('Integration | Component | admin/pages/extensions', function (hooks) {
         assert.deepEqual(this.captured.instance.health.checks, [], 'a failed report has no checks');
     });
 
-    test('the registry callout says whether this instance is linked', async function (assert) {
-        const stubs = stubAdminServices(this.owner, {});
-        stubs.routes['get registry-extensions/config'] = { instance: { registered: false }, auto_register: { enabled: true } };
-        await render(hbs`<Admin::Pages::Extensions @controller={{this.controller}} />`);
-        const component = this.captured.instance;
-
-        assert.deepEqual(component.registryCallout, {
-            tone: 'warn',
-            icon: 'link-slash',
-            text: 'Registry not linked · register this instance to install from the registry · auto-registration on',
-            action: 'Set up',
-        });
-        await click('[data-test-admin-registry-callout-action]');
-        assert.strictEqual(this.controller.tab, 'registry');
-        assert.dom('[data-test-admin-sections="console:admin:extensions:registry"]').exists();
-
-        component.registry = {};
-        assert.strictEqual(component.registryCallout.text, 'Registry not linked · register this instance to install from the registry · auto-registration off');
-
-        component.registry = { instance: { registered: true, id: 'inst_1', registered_at: '2026-12-02T12:00:00Z', linked: false, owner_status: 'pending' } };
-        assert.deepEqual(component.registryCallout, {
-            tone: 'warn',
-            icon: 'user-clock',
-            text: 'Registry linked · instance inst_1 registered 2 Dec · owner confirmation sent · auto-registration off',
-            action: 'Confirm owner',
-        });
-        component.registry = { instance: { registered: true, id: 'inst_1', linked: false } };
-        assert.strictEqual(component.registryCallout.text, 'Registry linked · instance inst_1 · no owner confirmed · auto-registration off');
-        component.registry = { instance: { registered: true, id: 'inst_1', linked: true }, auto_register: { enabled: false } };
-        assert.deepEqual(component.registryCallout, { tone: 'ok', icon: 'check', text: 'Registry linked · instance inst_1 · owner confirmed · auto-registration off', action: null });
-
-        stubs.routes['get registry-extensions/config'] = new Error('x');
-        await component.loadRegistry.perform();
-        assert.strictEqual(component.registryCallout, null);
-    });
-
-    test('without the registry bridge or any extensions', async function (assert) {
-        const stubs = stubAdminServices(this.owner, {});
+    test('without any extensions', async function (assert) {
+        stubAdminServices(this.owner, {});
         this.application.extensions = undefined;
         await render(hbs`<Admin::Pages::Extensions @controller={{this.controller}} />`);
-        assert.strictEqual(stubs.requests.filter((request) => request.path === 'registry-extensions/config').length, 0);
         assert.deepEqual(this.captured.instance.installed, []);
         assert.deepEqual(this.captured.instance.rows, []);
     });

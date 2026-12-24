@@ -8,8 +8,8 @@
 # Every API-side service (application, queue, scheduler) reads the same secrets/app.env, so
 # they can't disagree about the database, the app key, mail or storage.
 #
-# Extensions installed from the Fleetbase registry go to $FLEETBASE_HOME/data/extensions (the API's
-# api/extensions Composer project) and their console files to data/storage, so they survive upgrades.
+# Extensions added to $FLEETBASE_HOME/data/extensions (the API's api/extensions Composer project)
+# survive upgrades.
 # The API seeds data/extensions from its image the first time, and re-resolves it against each new
 # core before it starts serving. Queue and scheduler start once it has, so they never load a
 # half-written vendor/.
@@ -23,17 +23,11 @@ x-logging: &logging
     max-size: 10m
     max-file: '5'
 
-# Override what secrets/app.env says about extensions: installs from the console download and
-# install the extension on this server.
-x-extensions-env: &extensions-env
-  REGISTRY_PREINSTALLED_EXTENSIONS: 'false'
-
 x-api: &api
   image: ${FLEETBASE_API_IMAGE:-fleetbase/fleetbase-api:${FLEETBASE_VERSION}}
   restart: unless-stopped
   logging: *logging
   env_file: ${FLEETBASE_HOME}/secrets/app.env
-  environment: *extensions-env
   volumes:
     - ${FLEETBASE_HOME}/data/storage:/fleetbase/api/storage/app
     - ${FLEETBASE_HOME}/data/extensions:/fleetbase/api/extensions
@@ -96,12 +90,6 @@ services:
   application:
     <<: *api
     environment:
-      <<: *extensions-env
-      # The registry installer's worker runs here, beside Octane, and reloads it after each install.
-      REGISTRY_INSTALLER_WORKER: 'true'
-      REGISTRY_INSTALLER_RELOAD_OCTANE: 'true'
-      # What the console was built with, so an extension's ready-built console files are checked against it.
-      REGISTRY_HOST_MODULES_PATH: http://console:4200/host-modules.json
       # Re-resolve the installed extensions against this image's core before serving.
       EXTENSIONS_SYNC_ON_START: 'true'
     healthcheck:

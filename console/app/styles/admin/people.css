@@ -518,42 +518,6 @@
     cursor: default;
 }
 
-/* EX1: the registry link, one line above the installed table. */
-.console-admin-extensions-bar {
-    flex: none;
-    padding: 0 18px 10px;
-}
-
-.console-admin-callout.is-ok {
-    background-color: var(--fb-ok-subtle);
-    color: var(--fb-ok);
-}
-
-.console-admin-extensions-callout {
-    align-items: center;
-}
-
-.console-admin-callout .console-admin-extensions-callout-icon {
-    margin-top: 0;
-}
-
-.console-admin-extensions-callout-text {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.console-admin-extensions-callout-action {
-    flex: none;
-    color: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-
 .console-admin-users-filter-chips {
     display: flex;
     flex-wrap: wrap;

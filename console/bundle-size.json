@@ -8,11 +8,6 @@
             "/assets/chunk.*.css": 4297,
             "/assets/@fleetbase/console.css": 22053
         },
-        "@fleetbase/ai-engine": {
-            "/engines-dist/@fleetbase/ai-engine/assets/engine.js": 38138,
-            "/engines-dist/@fleetbase/ai-engine/assets/engine.css": 5388,
-            "/engines-dist/@fleetbase/ai-engine/config/environment.js": 87
-        },
         "@fleetbase/customer-portal-engine": {
             "/engines-dist/@fleetbase/customer-portal-engine/assets/engine.css": 8682,
             "/engines-dist/@fleetbase/customer-portal-engine/assets/engine.js": 92163,
@@ -44,31 +39,6 @@
             "/engines-dist/@fleetbase/ledger-engine/assets/engine-vendor.js": 37225,
             "/engines-dist/@fleetbase/ledger-engine/config/environment.js": 121
         },
-        "@fleetbase/pallet-engine": {
-            "/engines-dist/@fleetbase/pallet-engine/assets/engine.js": 508066,
-            "/engines-dist/@fleetbase/pallet-engine/assets/engine.css": 27849,
-            "/engines-dist/@fleetbase/pallet-engine/assets/engine-vendor.css": 2365,
-            "/engines-dist/@fleetbase/pallet-engine/assets/engine-vendor.js": 37225,
-            "/engines-dist/@fleetbase/pallet-engine/config/environment.js": 184
-        },
-        "@fleetbase/registry-bridge-engine": {
-            "/engines-dist/@fleetbase/registry-bridge-engine/assets/engine.js": 55091,
-            "/engines-dist/@fleetbase/registry-bridge-engine/assets/engine.css": 9078,
-            "/engines-dist/@fleetbase/registry-bridge-engine/config/environment.js": 102
-        },
-        "@fleetbase/storefront-engine": {
-            "/engines-dist/@fleetbase/storefront-engine/assets/engine.css": 31502,
-            "/engines-dist/@fleetbase/storefront-engine/assets/engine.js": 257972,
-            "/engines-dist/@fleetbase/storefront-engine/config/environment.js": 198
-        },
-        "@fleetbase/valhalla-engine": {
-            "/engines-dist/@fleetbase/valhalla-engine/assets/engine.js": 20291,
-            "/engines-dist/@fleetbase/valhalla-engine/config/environment.js": 94
-        },
-        "@fleetbase/vroom-engine": {
-            "/engines-dist/@fleetbase/vroom-engine/assets/engine.js": 17252,
-            "/engines-dist/@fleetbase/vroom-engine/config/environment.js": 94
-        },
         "leaflet": {
             "/engines-dist/leaflet/leaflet.contextmenu.css": 303,
             "/engines-dist/leaflet/leaflet.contextmenu.js": 2383,
@@ -78,6 +48,10 @@
             "/engines-dist/leaflet/leaflet.draw-src.js": 12365,
             "/engines-dist/leaflet/leaflet.draw.css": 1010,
             "/engines-dist/leaflet/leaflet.draw.js": 12356
+        },
+        "@fleetbase/valhalla-engine": {
+            "/engines-dist/@fleetbase/valhalla-engine/assets/engine.js": 20291,
+            "/engines-dist/@fleetbase/valhalla-engine/config/environment.js": 94
         }
     },
     "duplicates": {

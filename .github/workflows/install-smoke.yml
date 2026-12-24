@@ -3,7 +3,7 @@ name: Install Smoke Test
 # Proves that a fresh clone actually installs and serves — the thing an end user does.
 # Builds the API image from source, runs the real non-interactive installer
 # (scripts/docker-install.sh, which brings the stack up and runs api/deploy.sh:
-# migrate / sandbox:migrate / seed / create-permissions / registry:init), then
+# migrate / sandbox:migrate / seed / create-permissions), then
 # asserts migrations ran and both the API (:8000/health) and Console (:4200) respond.
 
 on:
@@ -52,7 +52,7 @@ jobs:
           fi
 
       # docker-compose.yml pins application/queue/scheduler to
-      # fleetbase/fleetbase-api:latest. Build that tag locally from THIS checkout so
+      # fleetbase-local/api:latest. Build that tag locally from THIS checkout so
       # the smoke test exercises source, not the last published image.
       #
       # Use the `app-release` target — the same stage the published fleetbase-api
@@ -67,7 +67,7 @@ jobs:
             --file docker/Dockerfile \
             --target app-release \
             --build-arg GITHUB_AUTH_KEY="${{ secrets._GITHUB_AUTH_TOKEN }}" \
-            --tag fleetbase/fleetbase-api:latest \
+            --tag fleetbase-local/api:latest \
             .
 
       # docker-compose.yml points the socket service at fleetbase/fleetbase-socket:latest
@@ -90,11 +90,6 @@ jobs:
       - name: Run non-interactive installer
         if: steps.auth.outputs.available == 'true'
         run: |
-          # The installer keeps an existing api/.env and writes everything else itself, so
-          # this one line is the only thing a fresh clone does not have. A CI stack must not
-          # register itself with the extensions registry: every run is a new database, a new
-          # instance key and a new runner address, so each run would add an instance there.
-          printf 'REGISTRY_AUTO_REGISTER=false\n' > api/.env
           bash scripts/docker-install.sh --non-interactive
 
       - name: Assert migrations ran
@@ -143,18 +138,6 @@ jobs:
           # Console SPA shell.
           wait_for "Console" "http://localhost:4200" "<!DOCTYPE html>" || \
             wait_for "Console" "http://localhost:4200" "<html"
-
-      # Run the official Postman collections against the live stack we just booted.
-      # Reuses this job's running containers (no second boot). Non-blocking for now:
-      # the full collections include data-dependent requests that stay red until the
-      # collections are curated in fleetbase/postman. Drop continue-on-error once green.
-      - name: Postman API contract
-        if: steps.auth.outputs.available == 'true'
-        continue-on-error: true
-        uses: ./.github/actions/postman-contract
-        with:
-          postman-api-key: ${{ secrets.POSTMAN_API_KEY }}
-          github-token: ${{ secrets._GITHUB_AUTH_TOKEN }}
 
       - name: Dump logs on failure
         if: failure() && steps.auth.outputs.available == 'true'

@@ -1,12 +1,6 @@
 [submodule "packages/fleetops"]
 	path = packages/fleetops
 	url = git@github.com:fleetbase/fleetops.git
-[submodule "packages/storefront"]
-	path = packages/storefront
-	url = git@github.com:fleetbase/storefront.git
-[submodule "packages/pallet"]
-	path = packages/pallet
-	url = git@github.com:fleetbase/pallet.git
 [submodule "packages/core-api"]
 	path = packages/core-api
 	url = git@github.com:fleetbase/core-api.git
@@ -33,15 +27,9 @@
 	path = packages/fleetops-data
 	url = git@github.com:fleetbase/fleetops-data.git
 	branch = main
-[submodule "packages/registry-bridge"]
-	path = packages/registry-bridge
-	url = git@github.com:fleetbase/registry-bridge.git
 [submodule "packages/ledger"]
 	path = packages/ledger
 	url = git@github.com:fleetbase/ledger.git
 [submodule "packages/customer-portal"]
 	path = packages/customer-portal
 	url = git@github.com:fleetbase/customer-portal.git
-[submodule "packages/ai"]
-	path = packages/ai
-	url = git@github.com:fleetbase/ai.git

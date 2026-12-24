@@ -30,11 +30,6 @@ docker/database/mysql/*
 .talismanrc
 # asdf
 .tools-versions
-# binary build resources
-builds/osx/frankenphp
-# build artifacts
-/builds/dist/
-/builds/linux/spc/downloads/*
 *.exe
 *.dll
 *.so

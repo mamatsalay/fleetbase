@@ -44,7 +44,6 @@ Every other module is unchanged from v0.10.0.
   - **QPay, cash and console orders:** send the same `checkouts/capture` request again. It creates the order, once.
   - Do this soon. `fleetops:purge-service-quotes` runs daily and deletes unpurchased quotes older than 48 hours, and a delivery checkout whose quote is gone can no longer be captured. Pause it until you are done.
 - **Storefront quotes from integrated vendors are gone**, as Fleet-Ops 0.8 removed them. A store that relied on Lalamove quotes needs service rates of its own.
-- **Stacks with their own extensions** (`.github/stacks/<stack>/extensions`): refresh the lock against this core (`.github/scripts/stack-extensions.sh refresh`).
 
 ---
 ## Need help?

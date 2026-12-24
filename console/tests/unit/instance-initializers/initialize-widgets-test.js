@@ -57,10 +57,7 @@ module('Unit | Instance Initializer | initialize-widgets', function () {
 
         bootCallback();
 
-        const ids = (widgetService.registeredByDashboard.dashboard ?? []).map((widget) => widget.id);
-        assert.ok(ids.includes('fleetbase-blog'), 'the blog widget is registered on the dashboard');
-        assert.ok(ids.includes('fleetbase-github-card'), 'the github card widget is registered on the dashboard');
-        assert.ok(Array.isArray(widgetService.registeredByDashboard.admin), 'admin widgets are registered too');
+        assert.ok(Array.isArray(widgetService.registeredByDashboard.admin), 'admin widgets are registered');
     });
 });
 

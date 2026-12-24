@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Copies a console build and brotli-compresses its .js and .css files in the copy.
 //
-// The deploy uploads the copy with `Content-Encoding: br` (.s3deploy.brotli.yml). The CDN
+// Meant for a deploy that uploads the copy with `Content-Encoding: br`. The CDN
 // passes a file that already has an encoding through as it is, so every browser gets the
 // brotli file, at the best quality, whatever its size. Compressing at the CDN instead
 // would skip files over 10,000,000 bytes and use a faster, weaker setting.
