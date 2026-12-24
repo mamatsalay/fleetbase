@@ -48,6 +48,10 @@
             "/engines-dist/leaflet/leaflet.draw-src.js": 12365,
             "/engines-dist/leaflet/leaflet.draw.css": 1010,
             "/engines-dist/leaflet/leaflet.draw.js": 12356
+        },
+        "@fleetbase/valhalla-engine": {
+            "/engines-dist/@fleetbase/valhalla-engine/assets/engine.js": 20291,
+            "/engines-dist/@fleetbase/valhalla-engine/config/environment.js": 94
         }
     },
     "duplicates": {

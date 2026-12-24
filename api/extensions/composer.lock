@@ -12,7 +12,7 @@
             "dist": {
                 "type": "path",
                 "url": "core-platform",
-                "reference": "c7921ce7dee022971215ec1df2ffef8a9d7b2681"
+                "reference": "a594928cffce580afe7e485392a4b1509a4d7ab4"
             },
             "require": {
                 "php": ">=8.2 <8.5"
@@ -60,6 +60,7 @@
                 "fleetbase/laravel-mysql-spatial": "*",
                 "fleetbase/ledger-api": "*",
                 "fleetbase/twilio": "*",
+                "fleetbase/valhalla-api": "*",
                 "fruitcake/php-cors": "*",
                 "geo-io/interface": "*",
                 "geo-io/wkb-parser": "*",
@@ -341,6 +342,7 @@
                 "fleetbase/laravel-mysql-spatial": "2.0.0.0",
                 "fleetbase/ledger-api": "0.2.0.0",
                 "fleetbase/twilio": "6.0.0.0",
+                "fleetbase/valhalla-api": "0.2.0.0",
                 "fruitcake/php-cors": "1.4.0.0",
                 "geo-io/interface": "1.0.1.0",
                 "geo-io/wkb-parser": "1.0.2.0",

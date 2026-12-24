@@ -21,4 +21,5 @@ minimumReleaseAgeExclude:
   - '@fleetbase/ledger-engine@0.2.0'
   - '@fleetbase/customer-portal-engine@0.2.0'
   - '@fleetbase/dev-engine@0.3.0'
+  - '@fleetbase/valhalla-engine@0.2.0'
   - '@fleetbase/iam-engine@0.2.0'

@@ -64,6 +64,32 @@ services:
       # For production, use: SOCKETCLUSTER_OPTIONS: '{"origins":"https://yourdomain.com:*"}'
       # For development, use: SOCKETCLUSTER_OPTIONS: '{"origins":"http://localhost:*"}'
 
+  # Routing server. On first start it downloads the maps in VALHALLA_TILE_URLS (space separated
+  # .osm.pbf files, see https://download.geofabrik.de) and builds its tiles into the volume; later
+  # starts reuse them. Behind a proxy that re-signs HTTPS the download fails; copy the file in instead
+  # (docker compose cp map.osm.pbf valhalla:/custom_files/). After changing the list, start once with VALHALLA_FORCE_REBUILD=True.
+  # Not published outside this machine: the API calls it, browsers go through the API.
+  valhalla:
+    image: ghcr.io/valhalla/valhalla-scripted@sha256:a570b2f9affe48824841211d90993be913864be77d387d11225fb0c7b5bab8de
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8002:8002"
+    volumes:
+      - valhalla_tiles:/custom_files
+    environment:
+      tile_urls: ${VALHALLA_TILE_URLS:-https://download.geofabrik.de/asia/uzbekistan-latest.osm.pbf}
+      force_rebuild: ${VALHALLA_FORCE_REBUILD:-False}
+      # The time zone data comes from github.com. False where the container can't reach it: distances
+      # and times still work, only departure-time routing needs it.
+      build_time_zones: ${VALHALLA_BUILD_TIME_ZONES:-True}
+      server_threads: 2
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8002/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30m
+
   scheduler:
     <<: *api-image
     command: ["go-crond", "--verbose", "root:./crontab"]
@@ -81,6 +107,9 @@ services:
       # Keep queued jobs out of the cache database: deploy.sh runs cache:clear,
       # which is a FLUSHDB on the cache connection.
       REDIS_QUEUE_DB: 1
+      # Road distances and times come from the valhalla service below, for trucks.
+      VALHALLA_HOST: ${VALHALLA_HOST:-http://valhalla:8002}
+      VALHALLA_COSTING: ${VALHALLA_COSTING:-truck}
       SOCKETCLUSTER_AUTH_ENABLED: ${SOCKETCLUSTER_AUTH_ENABLED:-false}
       SOCKETCLUSTER_AUTH_KEY: ${SOCKETCLUSTER_AUTH_KEY:-}
       SOCKETCLUSTER_PUBLISH_URL: http://socket:8001
@@ -116,6 +145,9 @@ services:
       CACHE_URL: tcp://cache
       REDIS_URL: tcp://cache
       REDIS_QUEUE_DB: 1
+      # Road distances and times come from the valhalla service below, for trucks.
+      VALHALLA_HOST: ${VALHALLA_HOST:-http://valhalla:8002}
+      VALHALLA_COSTING: ${VALHALLA_COSTING:-truck}
       SOCKETCLUSTER_AUTH_ENABLED: ${SOCKETCLUSTER_AUTH_ENABLED:-false}
       SOCKETCLUSTER_AUTH_KEY: ${SOCKETCLUSTER_AUTH_KEY:-}
       SOCKETCLUSTER_PUBLISH_URL: http://socket:8001
@@ -156,6 +188,9 @@ services:
       CACHE_URL: tcp://cache
       REDIS_URL: tcp://cache
       REDIS_QUEUE_DB: 1
+      # Road distances and times come from the valhalla service below, for trucks.
+      VALHALLA_HOST: ${VALHALLA_HOST:-http://valhalla:8002}
+      VALHALLA_COSTING: ${VALHALLA_COSTING:-truck}
       SESSION_DOMAIN: localhost
       BROADCAST_DRIVER: socketcluster
       MAIL_FROM_NAME: Fleetbase
@@ -187,3 +222,4 @@ services:
 
 volumes:
   api_extensions:
+  valhalla_tiles:

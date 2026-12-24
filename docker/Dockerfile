@@ -192,8 +192,10 @@ RUN cp -a /fleetbase/api/extensions /fleetbase/api/extensions.dist
 # Set permissions for deploy script
 RUN chmod +x /fleetbase/api/deploy.sh
 
-# Install go-crond
-RUN curl -L https://github.com/webdevops/go-crond/releases/download/23.12.0/go-crond.linux.amd64 > /usr/local/bin/go-crond && chmod +x /usr/local/bin/go-crond
+# Install go-crond. Docker downloads it (ADD), so it also works where only the host trusts the
+# network's HTTPS proxy, and the checksum fails the build if the file is not the expected release.
+ADD https://github.com/webdevops/go-crond/releases/download/23.12.0/go-crond.linux.amd64 /usr/local/bin/go-crond
+RUN echo "15f3f4cd76d6fbe397eec0ddd3f3f8589d7a98da57e6f5ff54852dec6a49badd  /usr/local/bin/go-crond" | sha256sum -c - && chmod 0755 /usr/local/bin/go-crond
 COPY docker/crontab ./crontab
 RUN chmod 0600 ./crontab
 

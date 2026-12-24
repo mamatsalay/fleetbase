@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "031ea22b812521e2346f2e9cfaa6a4de",
+    "content-hash": "ef4c4fc3c638e345b4d9686317c2ddfd",
     "packages": [
         {
             "name": "aaronfrancis/fast-paginate",
@@ -2842,6 +2842,72 @@
                 }
             ],
             "time": "2026-11-06T02:58:36+00:00"
+        },
+        {
+            "name": "fleetbase/valhalla-api",
+            "version": "0.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/fleetbase/valhalla.git",
+                "reference": "02258900e9e419e44b747939163f322672a30e0c"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/fleetbase/valhalla/zipball/02258900e9e419e44b747939163f322672a30e0c",
+                "reference": "02258900e9e419e44b747939163f322672a30e0c",
+                "shasum": ""
+            },
+            "require": {
+                "fleetbase/core-api": "^2.0",
+                "php": "^8.2",
+                "php-http/guzzle7-adapter": "^1.0",
+                "psr/http-factory-implementation": "*"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.34.1",
+                "laravel/framework": "^12.69",
+                "nunomaduro/collision": "^8.0",
+                "pestphp/pest": "^3.0",
+                "phpstan/phpstan": "^2.0",
+                "symfony/var-dumper": "^7.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Fleetbase\\Valhalla\\Providers\\ValhallaServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Fleetbase\\Valhalla\\": "server/src/",
+                    "Fleetbase\\Valhalla\\Seeds\\": "server/seeds/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "AGPL-3.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Fleetbase Pte Ltd",
+                    "email": "hello@fleetbase.io"
+                }
+            ],
+            "description": "Valhalla routing engine extension for Fleetbase",
+            "keywords": [
+                "fleetbase",
+                "fleetbase-extension",
+                "routing",
+                "routing engine",
+                "valhalla"
+            ],
+            "support": {
+                "issues": "https://github.com/fleetbase/valhalla/issues",
+                "source": "https://github.com/fleetbase/valhalla/tree/v0.2.0"
+            },
+            "time": "2026-12-23T04:12:29+00:00"
         },
         {
             "name": "fruitcake/php-cors",
