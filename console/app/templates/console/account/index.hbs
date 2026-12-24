@@ -5,7 +5,7 @@
     </:actions>
     <:default>
         <Settings::Section @title={{t "common.your-profile"}}>
-            <Settings::Row @label="Photo">
+            <Settings::Row @label={{t "console-ui.photo"}}>
                 <Image src={{this.user.avatar_url}} @fallbackSrc={{config "defaultValues.userImage"}} alt={{this.user.name}} class="console-settings-avatar" />
                 <FileUpload @name={{t "console.account.index.photos"}} @accept="image/*" @onFileAdded={{this.uploadNewPhoto}} as |queue|>
                     <a tabindex={{0}} class="btn btn-sm btn-default console-settings-upload" disabled={{queue.files.length}}>

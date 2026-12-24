@@ -1,4 +1,4 @@
-<Admin::Page @title="Users" @description="Everyone on this instance, across organizations" @slot="console:admin:people:users" @flush={{this.adminCapabilities.has "user_directory"}}>
+<Admin::Page @title={{t "console-ui.users"}} @description={{t "console-ui.everyone-on-this-instance-across-organizations"}} @slot="console:admin:people:users" @flush={{this.adminCapabilities.has "user_directory"}}>
     <:actions>
         {{#if (this.adminCapabilities.has "user_directory")}}
             <Button
@@ -19,8 +19,8 @@
             <Admin::Pending
                 @feature="user_directory"
                 @icon="users"
-                @title="Users across organizations"
-                @description="Find a person in any organization and open their sheet. Until then, members are listed in each organization's sheet."
+                @title={{t "console-ui.users-across-organizations"}}
+                @description={{t "console-ui.find-a-person-in-any-organization-and"}}
             />
         {{/if}}
     </:default>

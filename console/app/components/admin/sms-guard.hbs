@@ -1,19 +1,17 @@
 <div class="space-y-6" ...attributes>
-    <ContentPanel @title="SMS Guard" @open={{true}} @wrapperClass="bordered-classic">
+    <ContentPanel @title={{t "console-ui.sms-guard"}} @open={{true}} @wrapperClass="bordered-classic">
         <p class="mb-4 text-sm text-muted">
-            Every text message passes the guard before a provider is called.
-            It refuses numbers that cannot receive a text, enforces a budget per organization and for the platform as a whole,
-            and pauses an organization automatically when its traffic looks like SMS pumping. Changes here apply within a minute, without a deployment.
+            {{t "console-ui.every-text-message-passes-the-guard-before"}}
         </p>
 
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <InputGroup @name="Guard" @helpText="When disabled no text message is ever refused or counted. Only disable this to diagnose a delivery problem.">
+            <InputGroup @name={{t "console-ui.guard"}} @helpText={{t "console-ui.when-disabled-no-text-message-is-ever"}}>
                 <Toggle @isToggled={{this.enabled}} @onToggle={{this.toggleEnabled}} @label={{if this.enabled "Enabled" "Disabled"}} @disabled={{this.isBusy}} />
             </InputGroup>
-            <InputGroup @name="Mode" @helpText="Monitor lets every message through and logs what would have been refused; use it right after a deployment, then switch to enforce.">
+            <InputGroup @name={{t "console-ui.mode"}} @helpText={{t "console-ui.monitor-lets-every-message-through-and-logs"}}>
                 <select class="form-select form-input w-full" disabled={{this.isBusy}} {{on "change" this.changeMode}} data-test-mode>
-                    <option value="enforce" selected={{eq this.mode "enforce"}}>Enforce</option>
-                    <option value="monitor" selected={{eq this.mode "monitor"}}>Monitor</option>
+                    <option value="enforce" selected={{eq this.mode "enforce"}}>{{t "console-ui.enforce"}}</option>
+                    <option value="monitor" selected={{eq this.mode "monitor"}}>{{t "console-ui.monitor"}}</option>
                 </select>
             </InputGroup>
         </div>
@@ -24,7 +22,7 @@
                 data-test-disabled-warning
             >
                 <FaIcon @icon="triangle-exclamation" class="mr-2" />
-                The guard is off: a leaked storefront key can send an unlimited number of text messages.
+                {{t "console-ui.the-guard-is-off-a-leaked-storefront-2"}}
             </div>
         {{/unless}}
 
@@ -34,34 +32,34 @@
                 data-test-monitor-warning
             >
                 <FaIcon @icon="eye" class="mr-2" />
-                Monitor mode: nothing is refused or paused. Watch the sms.would_block log entries, then switch to enforce.
+                {{t "console-ui.monitor-mode-nothing-is-refused-or-paused"}}
             </div>
         {{/if}}
     </ContentPanel>
 
-    <ContentPanel @title="Budgets" @open={{true}} @wrapperClass="bordered-classic">
+    <ContentPanel @title={{t "console-ui.budgets"}} @open={{true}} @wrapperClass="bordered-classic">
         <p class="mb-4 text-sm text-muted">
-            Messages, not money. A blank field means no limit for that window. The organization budget is the default for every organization; add an exception below for one that needs more.
+            {{t "console-ui.messages-not-money-a-blank-field-means"}}
         </p>
         <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <InputGroup @name="Organization / minute" @type="number" @value={{this.companyPerMinute}} disabled={{this.isBusy}} data-test-company-per-minute />
-            <InputGroup @name="Organization / hour" @type="number" @value={{this.companyPerHour}} disabled={{this.isBusy}} data-test-company-per-hour />
+            <InputGroup @name={{t "console-ui.organization-minute"}} @type="number" @value={{this.companyPerMinute}} disabled={{this.isBusy}} data-test-company-per-minute />
+            <InputGroup @name={{t "console-ui.organization-hour"}} @type="number" @value={{this.companyPerHour}} disabled={{this.isBusy}} data-test-company-per-hour />
             <InputGroup
-                @name="Organization / day"
+                @name={{t "console-ui.organization-day"}}
                 @type="number"
                 @value={{this.companyPerDay}}
                 @helpText={{concat "Environment default: " this.defaults.companyPerDay}}
                 disabled={{this.isBusy}}
                 data-test-company-per-day
             />
-            <InputGroup @name="Same number: cooldown (s)" @type="number" @value={{this.destinationCooldown}} disabled={{this.isBusy}} data-test-destination-cooldown />
-            <InputGroup @name="Same number / hour" @type="number" @value={{this.destinationPerHour}} disabled={{this.isBusy}} data-test-destination-per-hour />
-            <InputGroup @name="Same number / day" @type="number" @value={{this.destinationPerDay}} disabled={{this.isBusy}} data-test-destination-per-day />
-            <InputGroup @name="New organizations: probation days" @type="number" @value={{this.probationDays}} disabled={{this.isBusy}} data-test-probation-days />
-            <InputGroup @name="New organizations / day" @type="number" @value={{this.probationPerDay}} disabled={{this.isBusy}} data-test-probation-per-day />
-            <InputGroup @name="Whole platform / hour" @type="number" @value={{this.platformPerHour}} disabled={{this.isBusy}} data-test-platform-per-hour />
+            <InputGroup @name={{t "console-ui.same-number-cooldown-s"}} @type="number" @value={{this.destinationCooldown}} disabled={{this.isBusy}} data-test-destination-cooldown />
+            <InputGroup @name={{t "console-ui.same-number-hour"}} @type="number" @value={{this.destinationPerHour}} disabled={{this.isBusy}} data-test-destination-per-hour />
+            <InputGroup @name={{t "console-ui.same-number-day"}} @type="number" @value={{this.destinationPerDay}} disabled={{this.isBusy}} data-test-destination-per-day />
+            <InputGroup @name={{t "console-ui.new-organizations-probation-days"}} @type="number" @value={{this.probationDays}} disabled={{this.isBusy}} data-test-probation-days />
+            <InputGroup @name={{t "console-ui.new-organizations-day"}} @type="number" @value={{this.probationPerDay}} disabled={{this.isBusy}} data-test-probation-per-day />
+            <InputGroup @name={{t "console-ui.whole-platform-hour"}} @type="number" @value={{this.platformPerHour}} disabled={{this.isBusy}} data-test-platform-per-hour />
             <InputGroup
-                @name="Whole platform / day"
+                @name={{t "console-ui.whole-platform-day"}}
                 @type="number"
                 @value={{this.platformPerDay}}
                 @helpText={{concat "Environment default: " this.defaults.platformPerDay}}
@@ -71,51 +69,50 @@
         </div>
     </ContentPanel>
 
-    <ContentPanel @title="Circuit Breaker and Destinations" @open={{true}} @wrapperClass="bordered-classic">
+    <ContentPanel @title={{t "console-ui.circuit-breaker-and-destinations"}} @open={{true}} @wrapperClass="bordered-classic">
         <p class="mb-4 text-sm text-muted">
-            An organization is paused for the pause length when it uses up its daily budget, hits its hourly budget twice, texts a burst of distinct new numbers, texts a country it never has
-            before, or has codes going unverified. Administrators are alerted each time.
+            {{t "console-ui.an-organization-is-paused-for-the-pause"}}
         </p>
         <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <InputGroup @name="Pause length (minutes)" @type="number" @value={{this.pauseMinutes}} disabled={{this.isBusy}} data-test-pause-minutes />
+            <InputGroup @name={{t "console-ui.pause-length-minutes"}} @type="number" @value={{this.pauseMinutes}} disabled={{this.isBusy}} data-test-pause-minutes />
             <InputGroup
-                @name="Distinct new numbers in 10 min"
+                @name={{t "console-ui.distinct-new-numbers-in-10-min"}}
                 @type="number"
                 @value={{this.distinctDestinations}}
                 disabled={{this.isBusy}}
                 data-test-distinct-destinations
             />
-            <InputGroup @name="Sends to a new country in 10 min" @type="number" @value={{this.newCountryMinSends}} disabled={{this.isBusy}} data-test-new-country />
+            <InputGroup @name={{t "console-ui.sends-to-a-new-country-in-10"}} @type="number" @value={{this.newCountryMinSends}} disabled={{this.isBusy}} data-test-new-country />
             <InputGroup
-                @name="Codes / hour before conversion counts"
+                @name={{t "console-ui.codes-hour-before-conversion-counts"}}
                 @type="number"
                 @value={{this.conversionMinIssued}}
                 disabled={{this.isBusy}}
                 data-test-conversion-issued
             />
-            <InputGroup @name="Minimum verified (%)" @type="number" @value={{this.conversionMinPercent}} disabled={{this.isBusy}} data-test-conversion-percent />
+            <InputGroup @name={{t "console-ui.minimum-verified"}} @type="number" @value={{this.conversionMinPercent}} disabled={{this.isBusy}} data-test-conversion-percent />
         </div>
         <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
             <InputGroup
-                @name="Blocked countries"
+                @name={{t "console-ui.blocked-countries"}}
                 @value={{this.blockedCountries}}
-                @helpText="Two-letter codes, comma separated."
-                placeholder="e.g. KP, IR"
+                @helpText={{t "console-ui.two-letter-codes-comma-separated"}}
+                placeholder={{t "console-ui.e-g-kp-ir"}}
                 disabled={{this.isBusy}}
                 data-test-blocked-countries
             />
             <InputGroup
-                @name="Blocked prefixes"
+                @name={{t "console-ui.blocked-prefixes"}}
                 @value={{this.blockedPrefixes}}
-                @helpText="Premium, satellite and similar ranges."
+                @helpText={{t "console-ui.premium-satellite-and-similar-ranges"}}
                 placeholder="+881, +882"
                 disabled={{this.isBusy}}
                 data-test-blocked-prefixes
             />
             <InputGroup
-                @name="Alert emails"
+                @name={{t "console-ui.alert-emails"}}
                 @value={{this.alertEmails}}
-                @helpText="Comma separated. Every system administrator is alerted as well."
+                @helpText={{t "console-ui.comma-separated-every-system-administrator-is-al"}}
                 placeholder="ops@example.com"
                 disabled={{this.isBusy}}
                 data-test-alert-emails
@@ -123,16 +120,16 @@
         </div>
     </ContentPanel>
 
-    <ContentPanel @title="Organization Exceptions" @open={{true}} @wrapperClass="bordered-classic" @panelBodyClass="p-0i" @panelBodyWrapperClass="p-0i">
+    <ContentPanel @title={{t "console-ui.organization-exceptions-2"}} @open={{true}} @wrapperClass="bordered-classic" @panelBodyClass="p-0i" @panelBodyWrapperClass="p-0i">
         <p class="px-4 pt-4 text-sm text-muted">
-            Give an organization a larger (or smaller) daily budget, lift it entirely, or restrict the countries it may text.
+            {{t "console-ui.give-an-organization-a-larger-or-smaller"}}
         </p>
         <div class="px-4 py-4">
-            <InputGroup @name="Add organization" @wrapperClass="mb-0">
+            <InputGroup @name={{t "console-ui.add-organization"}} @wrapperClass="mb-0">
                 <ModelSelect
                     @modelName="company"
                     @selectedModel={{this.companyToAdd}}
-                    @placeholder="Search organizations"
+                    @placeholder={{t "console-ui.search-organizations"}}
                     @triggerClass="form-select form-input"
                     @infiniteScroll={{false}}
                     @renderInPlace={{true}}
@@ -151,16 +148,16 @@
         {{/if}}
     </ContentPanel>
 
-    <ContentPanel @title="Pauses" @open={{true}} @wrapperClass="bordered-classic" @panelBodyClass="p-0i" @panelBodyWrapperClass="p-0i">
+    <ContentPanel @title={{t "console-ui.pauses"}} @open={{true}} @wrapperClass="bordered-classic" @panelBodyClass="p-0i" @panelBodyWrapperClass="p-0i">
         <p class="px-4 pt-4 text-sm text-muted">
-            A paused organization sends no text messages; flows with an email fallback keep working by email. Pauses the breaker set expire on their own; lift one early here.
+            {{t "console-ui.a-paused-organization-sends-no-text-messages"}}
         </p>
         <div class="grid grid-cols-1 gap-4 px-4 py-4 md:grid-cols-4">
-            <InputGroup @name="Organization" @wrapperClass="mb-0">
+            <InputGroup @name={{t "console-ui.organization"}} @wrapperClass="mb-0">
                 <ModelSelect
                     @modelName="company"
                     @selectedModel={{this.pauseTarget}}
-                    @placeholder="Search organizations"
+                    @placeholder={{t "console-ui.search-organizations"}}
                     @triggerClass="form-select form-input"
                     @infiniteScroll={{false}}
                     @renderInPlace={{true}}
@@ -172,21 +169,21 @@
                 </ModelSelect>
             </InputGroup>
             <InputGroup
-                @name="Minutes"
+                @name={{t "console-ui.minutes"}}
                 @type="number"
                 @value={{this.pauseLength}}
-                @helpText="Blank pauses until lifted."
+                @helpText={{t "console-ui.blank-pauses-until-lifted"}}
                 @wrapperClass="mb-0"
                 disabled={{this.isBusy}}
                 data-test-pause-length
             />
-            <InputGroup @name="Reason" @value={{this.pauseReason}} @wrapperClass="mb-0" placeholder="incident 42" disabled={{this.isBusy}} data-test-pause-reason />
+            <InputGroup @name={{t "console-ui.reason"}} @value={{this.pauseReason}} @wrapperClass="mb-0" placeholder={{t "console-ui.incident-42"}} disabled={{this.isBusy}} data-test-pause-reason />
             <div class="flex items-end">
                 <Button
                     @type="danger"
                     @size="sm"
                     @icon="pause"
-                    @text="Pause SMS"
+                    @text={{t "console-ui.pause-sms"}}
                     @onClick={{perform this.pause}}
                     @disabled={{this.isBusy}}
                     @isLoading={{this.pause.isRunning}}
@@ -199,7 +196,7 @@
                 <Table @rows={{this.pauses}} @columns={{this.pauseColumns}} />
             </div>
         {{else}}
-            <p class="px-4 pb-4 text-xs text-muted" data-test-no-pauses>Nothing is paused.</p>
+            <p class="px-4 pb-4 text-xs text-muted" data-test-no-pauses>{{t "console-ui.nothing-is-paused"}}</p>
         {{/if}}
     </ContentPanel>
 
@@ -210,10 +207,10 @@
                     <Table @rows={{this.usage}} @columns={{this.usageColumns}} />
                 </div>
             {{else}}
-                <p class="px-4 py-4 text-xs text-muted" data-test-no-usage>No text messages were sent in this window.</p>
+                <p class="px-4 py-4 text-xs text-muted" data-test-no-usage>{{t "console-ui.no-text-messages-were-sent-in-this"}}</p>
             {{/if}}
         {{else}}
-            <p class="px-4 py-4 text-xs text-muted" data-test-no-ledger>The send ledger is not available: run the pending migrations.</p>
+            <p class="px-4 py-4 text-xs text-muted" data-test-no-ledger>{{t "console-ui.the-send-ledger-is-not-available-run"}}</p>
         {{/if}}
     </ContentPanel>
 </div>
@@ -221,8 +218,8 @@
 <EmberWormhole @to="next-view-section-subheader-actions">
     <div class="flex items-center space-x-2">
         {{#if this.differsFromDefaults}}
-            <Button @size="sm" @icon="rotate-left" @text="Reset to Defaults" @onClick={{perform this.reset}} @disabled={{this.isBusy}} @isLoading={{this.reset.isRunning}} data-test-reset />
+            <Button @size="sm" @icon="rotate-left" @text={{t "console-ui.reset-to-defaults"}} @onClick={{perform this.reset}} @disabled={{this.isBusy}} @isLoading={{this.reset.isRunning}} data-test-reset />
         {{/if}}
-        <Button @type="primary" @size="sm" @icon="save" @text="Save Changes" @onClick={{perform this.save}} @disabled={{this.isBusy}} @isLoading={{this.save.isRunning}} data-test-save />
+        <Button @type="primary" @size="sm" @icon="save" @text={{t "console-ui.save-changes"}} @onClick={{perform this.save}} @disabled={{this.isBusy}} @isLoading={{this.save.isRunning}} data-test-save />
     </div>
 </EmberWormhole>

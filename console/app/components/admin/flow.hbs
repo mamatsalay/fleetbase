@@ -4,13 +4,13 @@
         <header class="console-admin-flow-head">
             <span class="console-admin-flow-tile" aria-hidden="true"><FaIcon @icon={{or @icon "triangle-exclamation"}} @size="sm" /></span>
             <h2 class="console-admin-flow-title">{{@title}}</h2>
-            <button type="button" class="console-admin-flow-close" aria-label="Close" disabled={{this.submit.isRunning}} {{on "click" this.close}}><FaIcon
+            <button type="button" class="console-admin-flow-close" aria-label={{t "console-ui.close"}} disabled={{this.submit.isRunning}} {{on "click" this.close}}><FaIcon
                     @icon="xmark"
                     @size="sm"
                 /></button>
         </header>
         {{#unless this.result}}
-            <ol class="console-admin-flow-steps" aria-label="Steps">
+            <ol class="console-admin-flow-steps" aria-label={{t "console-ui.steps"}}>
                 {{#each this.steps as |step|}}
                     <li class="console-admin-flow-step {{if step.isDone 'is-done'}} {{if step.isCurrent 'is-current'}}" aria-current={{if step.isCurrent "step"}}>
                         <button type="button" disabled={{not step.isDone}} {{on "click" (fn this.goTo step)}}>
@@ -54,7 +54,7 @@
                         <div class="console-admin-flow-note is-warn"><FaIcon @icon="lock" @size="sm" /><span>{{this.adminConfirm.challenge.error}}</span></div>
                     {{else}}
                         <label class="console-admin-flow-field">
-                            <span>Your 2FA code (admins re-confirm destructive actions)</span>
+                            <span>{{t "console-ui.your-2fa-code-admins-re-confirm-destructive"}}</span>
                             <input
                                 type="text"
                                 class="form-input console-admin-mono"
@@ -79,13 +79,13 @@
         </div>
         <footer class="console-admin-flow-foot">
             {{#if this.result}}
-                <Button @type="primary" @text="Done" @onClick={{this.close}} data-test-flow-done />
+                <Button @type="primary" @text={{t "console-ui.done"}} @onClick={{this.close}} data-test-flow-done />
             {{else}}
                 {{#if (and this.index (not this.submit.isRunning))}}
-                    <Button @text="Back" @onClick={{this.back}} class="console-admin-flow-back" />
+                    <Button @text={{t "console-ui.back"}} @onClick={{this.back}} class="console-admin-flow-back" />
                 {{/if}}
                 <span class="console-admin-flow-spacer"></span>
-                <Button @text="Cancel" @onClick={{this.close}} @disabled={{this.submit.isRunning}} />
+                <Button @text={{t "console-ui.cancel"}} @onClick={{this.close}} @disabled={{this.submit.isRunning}} />
                 {{#if this.isLast}}
                     <Button
                         @type={{if (eq (or @tone "critical") "critical") "danger" "primary"}}

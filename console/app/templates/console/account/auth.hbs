@@ -1,5 +1,5 @@
 {{page-title "Sign-in & security"}}
-<Settings::Page @title="Sign-in & security">
+<Settings::Page @title={{t "console-ui.sign-in-security"}}>
     <:actions>
         {{#if this.isSystemTwoFaEnabled}}
             <Button @type="primary" @icon="save" @text={{t "common.save-changes"}} @onClick={{this.saveTwoFactorAuthSettings}} @isLoading={{this.saveUserTwoFaSettings.isRunning}} />
@@ -8,21 +8,21 @@
     <:default>
         <Settings::Section @title={{t "common.email"}} @tip="Your sign-in email changes only after you confirm the verification email sent to the new address.">
             <form id="change-email-form" aria-label="change-email" class="console-settings-form" data-settings-ignore {{on "submit" (perform this.changeEmail)}}>
-                <Settings::Row @label="Current email">
+                <Settings::Row @label={{t "console-ui.current-email"}}>
                     <span class="fb-settings-value">{{this.currentUser.user.email}}</span>
                 </Settings::Row>
-                <Settings::Row @label="New email">
-                    <Input @type="email" @value={{this.newEmail}} placeholder="you@company.com" class="form-input" autocomplete="email" aria-label="New email" />
+                <Settings::Row @label={{t "console-ui.new-email"}}>
+                    <Input @type="email" @value={{this.newEmail}} placeholder="you@company.com" class="form-input" autocomplete="email" aria-label={{t "console-ui.new-email"}} />
                 </Settings::Row>
-                <Settings::Row @label="Current password">
-                    <Input @type="password" @value={{this.currentPassword}} placeholder={{t "common.placeholders.current-password"}} class="form-input" autocomplete="current-password" aria-label="Current password" />
+                <Settings::Row @label={{t "console-ui.current-password-2"}}>
+                    <Input @type="password" @value={{this.currentPassword}} placeholder={{t "common.placeholders.current-password"}} class="form-input" autocomplete="current-password" aria-label={{t "console-ui.current-password-2"}} />
                 </Settings::Row>
                 <div class="console-settings-form-actions">
                     <Button
                         @type="primary"
                         @buttonType="submit"
                         @size="sm"
-                        @text="Send verification email"
+                        @text={{t "console-ui.send-verification-email"}}
                         @icon="envelope"
                         @disabled={{not (and this.newEmail this.currentPassword)}}
                         @isLoading={{this.changeEmail.isRunning}}
@@ -31,24 +31,24 @@
             </form>
         </Settings::Section>
 
-        <Settings::Section @title="Password">
+        <Settings::Section @title={{t "console-ui.password"}}>
             {{#if this.canChangePassword}}
                 <form id="change-password-form" aria-label="change-password" class="console-settings-form" data-settings-ignore {{on "submit" (perform this.changePassword)}}>
-                    <Settings::Row @label="Current password">
-                        <Input @type="password" @value={{this.changePasswordCurrentPassword}} placeholder={{t "common.placeholders.current-password"}} class="form-input" autocomplete="current-password" aria-label="Current password" />
+                    <Settings::Row @label={{t "console-ui.current-password-2"}}>
+                        <Input @type="password" @value={{this.changePasswordCurrentPassword}} placeholder={{t "common.placeholders.current-password"}} class="form-input" autocomplete="current-password" aria-label={{t "console-ui.current-password-2"}} />
                     </Settings::Row>
-                    <Settings::Row @label="New password">
-                        <Input @type="password" @value={{this.newPassword}} placeholder={{t "common.placeholders.new-password"}} class="form-input" autocomplete="new-password" aria-label="New password" />
+                    <Settings::Row @label={{t "console-ui.new-password"}}>
+                        <Input @type="password" @value={{this.newPassword}} placeholder={{t "common.placeholders.new-password"}} class="form-input" autocomplete="new-password" aria-label={{t "console-ui.new-password"}} />
                     </Settings::Row>
-                    <Settings::Row @label="Confirm password">
-                        <Input @type="password" @value={{this.newConfirmPassword}} placeholder={{t "common.placeholders.password-again"}} class="form-input" autocomplete="new-password" aria-label="Confirm password" />
+                    <Settings::Row @label={{t "console-ui.confirm-password-2"}}>
+                        <Input @type="password" @value={{this.newConfirmPassword}} placeholder={{t "common.placeholders.password-again"}} class="form-input" autocomplete="new-password" aria-label={{t "console-ui.confirm-password-2"}} />
                     </Settings::Row>
                     <div class="console-settings-form-actions">
                         <Button
                             @type="primary"
                             @buttonType="submit"
                             @size="sm"
-                            @text="Change password"
+                            @text={{t "console-ui.change-password"}}
                             @icon="save"
                             @disabled={{not (and this.changePasswordCurrentPassword this.newPassword this.newConfirmPassword)}}
                             @isLoading={{this.changePassword.isRunning}}
@@ -56,7 +56,7 @@
                     </div>
                 </form>
             {{else}}
-                <div class="fb-settings-empty">Your organization does not allow you to change your own password. Ask an administrator to change it for you.</div>
+                <div class="fb-settings-empty">{{t "console-ui.your-organization-does-not-allow-you-to"}}</div>
             {{/if}}
         </Settings::Section>
 
@@ -65,7 +65,7 @@
         <Account::ConnectedApps />
 
         {{#if this.isSystemTwoFaEnabled}}
-            <Settings::Section @title="Two-factor authentication">
+            <Settings::Section @title={{t "console-ui.two-factor-authentication"}}>
                 {{#if (and this.loadUserTwoFaSettings.isIdle this.loadAuthenticator.isIdle)}}
                     {{! Redrawn when the settings change outside this form }}
                     {{#each (array this.twoFaSettingsRevision) key="@identity"}}
@@ -78,21 +78,21 @@
                         />
                     {{/each}}
                 {{else}}
-                    <Settings::Row @label="Two-factor authentication">
+                    <Settings::Row @label={{t "console-ui.two-factor-authentication"}}>
                         <Spinner />
                     </Settings::Row>
                 {{/if}}
             </Settings::Section>
 
-            <Settings::Section @title="Authenticator app" @tip="Google Authenticator, Microsoft Authenticator, Authy or 1Password give sign-in codes, even without signal.">
+            <Settings::Section @title={{t "console-ui.authenticator-app"}} @tip="Google Authenticator, Microsoft Authenticator, Authy or 1Password give sign-in codes, even without signal.">
                 {{#if this.authenticator.enabled}}
-                    <Settings::Row @label="Set up" @sub="{{this.authenticator.recovery_codes_remaining}} recovery codes left">
-                        <Button @size="xs" @icon="key" @text="New recovery codes" @onClick={{fn this.manageAuthenticator "recovery-codes"}} />
-                        <Button @size="xs" @type="danger" @icon="trash" @text="Remove" @onClick={{fn this.manageAuthenticator "disable"}} />
+                    <Settings::Row @label={{t "console-ui.set-up"}} @sub="{{this.authenticator.recovery_codes_remaining}} recovery codes left">
+                        <Button @size="xs" @icon="key" @text={{t "console-ui.new-recovery-codes"}} @onClick={{fn this.manageAuthenticator "recovery-codes"}} />
+                        <Button @size="xs" @type="danger" @icon="trash" @text={{t "console-ui.remove"}} @onClick={{fn this.manageAuthenticator "disable"}} />
                     </Settings::Row>
                 {{else}}
-                    <Settings::Row @label="Not set up" @sub="Codes from an app on your phone">
-                        <Button @size="xs" @type="primary" @icon="mobile-screen" @text="Set up" @onClick={{fn this.manageAuthenticator "setup"}} />
+                    <Settings::Row @label={{t "console-ui.not-set-up"}} @sub="Codes from an app on your phone">
+                        <Button @size="xs" @type="primary" @icon="mobile-screen" @text={{t "console-ui.set-up"}} @onClick={{fn this.manageAuthenticator "setup"}} />
                     </Settings::Row>
                 {{/if}}
             </Settings::Section>

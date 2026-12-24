@@ -4,31 +4,31 @@
     <section class="rounded-md border bg-surface p-3 shadow-sm">
         <div class="flex items-start justify-between gap-4">
             <div>
-                <h2 class="text-xs font-bold uppercase text-text">Organization Settings</h2>
-                <p class="mt-1 text-sm text-muted">Core organization profile, phone, and currency fields.</p>
+                <h2 class="text-xs font-bold uppercase text-text">{{t "console-ui.organization-settings"}}</h2>
+                <p class="mt-1 text-sm text-muted">{{t "console-ui.core-organization-profile-phone-and-currency-fie"}}</p>
             </div>
-            <Button @icon="edit" @text="Edit" @size="xs" @type="primary" @onClick={{this.editOrganization}} />
+            <Button @icon="edit" @text={{t "console-ui.edit"}} @size="xs" @type="primary" @onClick={{this.editOrganization}} />
         </div>
 
         <div class="mt-3 space-y-2 text-sm">
             <div class="flex justify-between gap-4">
-                <span class="text-muted">Name</span>
+                <span class="text-muted">{{t "console-ui.name"}}</span>
                 <span class="text-right font-medium text-text">{{@model.name}}</span>
             </div>
             <div class="flex justify-between gap-4">
-                <span class="text-muted">Description</span>
+                <span class="text-muted">{{t "console-ui.description"}}</span>
                 <span class="text-right font-medium text-text">{{n-a @model.description}}</span>
             </div>
             <div class="flex justify-between gap-4">
-                <span class="text-muted">Phone</span>
+                <span class="text-muted">{{t "console-ui.phone"}}</span>
                 <span class="text-right font-medium text-text">{{n-a @model.phone}}</span>
             </div>
             <div class="flex justify-between gap-4">
-                <span class="text-muted">Currency</span>
+                <span class="text-muted">{{t "console-ui.currency"}}</span>
                 <span class="text-right font-medium text-text">{{n-a @model.currency}}</span>
             </div>
             <div class="flex justify-between gap-4">
-                <span class="text-muted">Timezone</span>
+                <span class="text-muted">{{t "console-ui.timezone"}}</span>
                 <span class="text-right font-medium text-text">{{n-a @model.timezone}}</span>
             </div>
         </div>
@@ -39,43 +39,43 @@
     </RegistryYield>
 
     <section class="rounded-md border bg-surface p-3 shadow-sm">
-        <h2 class="text-xs font-bold uppercase text-text">Lifecycle Controls</h2>
-        <p class="mt-1 text-sm text-muted">Status and onboarding changes are recorded in organization activity.</p>
+        <h2 class="text-xs font-bold uppercase text-text">{{t "console-ui.lifecycle-controls"}}</h2>
+        <p class="mt-1 text-sm text-muted">{{t "console-ui.status-and-onboarding-changes-are-recorded-in"}}</p>
 
         <div class="mt-4 space-y-3">
             <div class="flex items-center justify-between gap-4 rounded-md border border-border p-3">
                 <div>
-                    <div class="text-sm font-semibold text-text">Organization Status</div>
-                    <div class="text-xs text-muted">Suspend, reactivate, or flag inactive access.</div>
+                    <div class="text-sm font-semibold text-text">{{t "console-ui.organization-status"}}</div>
+                    <div class="text-xs text-muted">{{t "console-ui.suspend-reactivate-or-flag-inactive-access"}}</div>
                 </div>
                 <div class="flex flex-wrap justify-end gap-2">
-                    <Button @size="xs" @text="Activate" @icon="circle-check" @onClick={{fn this.setStatus "active"}} />
-                    <Button @size="xs" @text="Inactive" @icon="circle-pause" @onClick={{fn this.setStatus "inactive"}} />
-                    <Button @size="xs" @type="danger" @text="Suspend" @icon="ban" @onClick={{fn this.setStatus "suspended"}} />
+                    <Button @size="xs" @text={{t "console-ui.activate"}} @icon="circle-check" @onClick={{fn this.setStatus "active"}} />
+                    <Button @size="xs" @text={{t "console-ui.inactive"}} @icon="circle-pause" @onClick={{fn this.setStatus "inactive"}} />
+                    <Button @size="xs" @type="danger" @text={{t "console-ui.suspend-2"}} @icon="ban" @onClick={{fn this.setStatus "suspended"}} />
                 </div>
             </div>
 
             <div class="flex items-center justify-between gap-4 rounded-md border border-border p-3">
                 <div>
-                    <div class="text-sm font-semibold text-text">Onboarding State</div>
-                    <div class="text-xs text-muted">Manually correct onboarding state for support workflows.</div>
+                    <div class="text-sm font-semibold text-text">{{t "console-ui.onboarding-state"}}</div>
+                    <div class="text-xs text-muted">{{t "console-ui.manually-correct-onboarding-state-for-support-wo"}}</div>
                 </div>
                 <div class="flex flex-wrap justify-end gap-2">
-                    <Button @size="xs" @text="Mark Complete" @icon="circle-check" @onClick={{fn this.setOnboarding true}} />
-                    <Button @size="xs" @text="Mark Incomplete" @icon="triangle-exclamation" @onClick={{fn this.setOnboarding false}} />
+                    <Button @size="xs" @text={{t "console-ui.mark-complete"}} @icon="circle-check" @onClick={{fn this.setOnboarding true}} />
+                    <Button @size="xs" @text={{t "console-ui.mark-incomplete"}} @icon="triangle-exclamation" @onClick={{fn this.setOnboarding false}} />
                 </div>
             </div>
         </div>
     </section>
 
     <section class="rounded-md border bg-surface p-3 shadow-sm">
-        <h2 class="text-xs font-bold uppercase text-text">Danger Zone</h2>
+        <h2 class="text-xs font-bold uppercase text-text">{{t "console-ui.danger-zone-2"}}</h2>
         <div class="mt-4 rounded-md border border-dashed border-border p-4 text-sm text-muted">
-            Destructive organization deletion and data purge actions remain intentionally unavailable until separate purge contracts and confirmation workflows are added.
+            {{t "console-ui.destructive-organization-deletion-and-data-purge"}}
         </div>
     </section>
 </div>
 
 {{#if this.isEditing}}
-    <OrganizationSheet @organization={{@model}} @title="Edit organization" @onSave={{this.saveOrganization}} @onClose={{this.closeEdit}} />
+    <OrganizationSheet @organization={{@model}} @title={{t "console-ui.edit-organization"}} @onSave={{this.saveOrganization}} @onClose={{this.closeEdit}} />
 {{/if}}

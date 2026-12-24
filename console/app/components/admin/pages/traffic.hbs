@@ -1,7 +1,7 @@
 {{! TA1: rate limits, consumers and SMS Guard as tabs of one Security page. }}
 <Admin::Page
-    @title="Traffic and abuse"
-    @description="Rate limits, API consumers and SMS Guard"
+    @title={{t "console-ui.traffic-and-abuse"}}
+    @description={{t "console-ui.rate-limits-api-consumers-and-sms-guard"}}
     @slot="console:admin:security:traffic"
     @tabs={{array (hash id="rate-limits" label="Rate limits") (hash id="consumers" label="Consumers") (hash id="sms-guard" label="SMS Guard")}}
     @tab={{@controller.tab}}

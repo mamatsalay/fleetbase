@@ -1,7 +1,7 @@
 {{! OV1: health checks lead, what needs attention beside them, the figures in a strip above. }}
-<Admin::Page @title="Overview" @description="Health, attention and the platform's figures" @slot="console:admin:dashboard:widgets" data-test-admin-overview>
+<Admin::Page @title={{t "console-ui.overview"}} @description={{t "console-ui.health-attention-and-the-platform-s-figures"}} @slot="console:admin:dashboard:widgets" data-test-admin-overview>
     <:actions>
-        <Button @size="sm" @icon="rotate" @text="Re-run checks" @onClick={{this.rerun}} @isLoading={{this.load.isRunning}} data-test-overview-rerun />
+        <Button @size="sm" @icon="rotate" @text={{t "console-ui.re-run-checks"}} @onClick={{this.rerun}} @isLoading={{this.load.isRunning}} data-test-overview-rerun />
     </:actions>
     <:default>
         <div class="console-admin-ops">
@@ -17,10 +17,10 @@
             <div class="console-admin-ops-columns">
                 <section class="console-admin-ops-card is-wide" aria-labelledby="console-admin-overview-health" data-test-overview-health>
                     <div class="console-admin-ops-card-head">
-                        <h2 id="console-admin-overview-health">Health</h2>
+                        <h2 id="console-admin-overview-health">{{t "console-ui.health"}}</h2>
                         {{#if this.checkedLabel}}<span class="console-admin-muted">{{this.checkedLabel}}</span>{{/if}}
                         {{#unless this.isLive}}
-                            <span class="console-admin-ops-card-end" title={{this.adminCapabilities.note "health"}}><Admin::Pill @tone="violet">Live checks pending</Admin::Pill></span>
+                            <span class="console-admin-ops-card-end" title={{this.adminCapabilities.note "health"}}><Admin::Pill @tone="violet">{{t "console-ui.live-checks-pending"}}</Admin::Pill></span>
                         {{/unless}}
                     </div>
                     {{#if this.isLoading}}
@@ -29,10 +29,10 @@
                         <table class="console-admin-table console-admin-ops-table">
                             <thead>
                                 <tr>
-                                    <th class="console-admin-ops-col-14">Check</th>
-                                    <th>Detail</th>
-                                    <th class="console-admin-ops-col-38">Status</th>
-                                    <th class="console-admin-ops-col-16"><span class="console-admin-ops-sr">Action</span></th>
+                                    <th class="console-admin-ops-col-14">{{t "console-ui.check"}}</th>
+                                    <th>{{t "console-ui.detail"}}</th>
+                                    <th class="console-admin-ops-col-38">{{t "console-ui.status"}}</th>
+                                    <th class="console-admin-ops-col-16"><span class="console-admin-ops-sr">{{t "console-ui.action"}}</span></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -64,7 +64,7 @@
                         {{#unless this.isLive}}
                             <p class="console-admin-ops-card-foot" data-test-overview-pending>
                                 <FaIcon @icon="hourglass-half" @size="xs" />
-                                <span>The queue worker, a mail test, a storage write and the realtime socket are checked live once the server reports health.
+                                <span>{{t "console-ui.the-queue-worker-a-mail-test-a"}}
                                     {{this.adminCapabilities.note "health"}}</span>
                             </p>
                         {{/unless}}
@@ -72,7 +72,7 @@
                 </section>
                 <section class="console-admin-ops-card" aria-labelledby="console-admin-overview-attention" data-test-overview-attention>
                     <div class="console-admin-ops-card-head">
-                        <h2 id="console-admin-overview-attention">Needs attention</h2>
+                        <h2 id="console-admin-overview-attention">{{t "console-ui.needs-attention"}}</h2>
                         {{#if this.attention.length}}<Admin::Pill @tone="warn">{{this.attention.length}}</Admin::Pill>{{/if}}
                     </div>
                     {{#if this.isLoading}}
@@ -81,8 +81,8 @@
                         <table class="console-admin-table console-admin-ops-table">
                             <thead>
                                 <tr>
-                                    <th>Needs attention</th>
-                                    <th class="console-admin-ops-col-20"><span class="console-admin-ops-sr">Action</span></th>
+                                    <th>{{t "console-ui.needs-attention"}}</th>
+                                    <th class="console-admin-ops-col-20"><span class="console-admin-ops-sr">{{t "console-ui.action"}}</span></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -101,7 +101,7 @@
                     {{else}}
                         <div class="console-admin-ops-empty">
                             <FaIcon @icon="circle-check" />
-                            <span>Nothing needs attention.</span>
+                            <span>{{t "console-ui.nothing-needs-attention"}}</span>
                         </div>
                     {{/if}}
                 </section>

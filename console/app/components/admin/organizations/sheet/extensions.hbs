@@ -4,10 +4,10 @@
     <table class="console-admin-table" data-test-org-extensions>
         <thead>
             <tr>
-                <th>Extension</th>
-                <th>Version</th>
-                <th>For this org</th>
-                <th class="is-menu"><span class="sr-only">Actions</span></th>
+                <th>{{t "console-ui.extension"}}</th>
+                <th>{{t "console-ui.version"}}</th>
+                <th>{{t "console-ui.for-this-org"}}</th>
+                <th class="is-menu"><span class="sr-only">{{t "console-ui.actions"}}</span></th>
             </tr>
         </thead>
         <tbody>
@@ -22,7 +22,7 @@
                                 @size="xs"
                                 @text={{if row.isInstalled "Remove for org" "Install for org"}}
                                 @disabled={{true}}
-                                title="Needs an admin install-for-org endpoint, not on the server yet"
+                                title={{t "console-ui.needs-an-admin-install-for-org-endpoint"}}
                             />
                         {{/if}}
                     </td>
@@ -31,4 +31,4 @@
         </tbody>
     </table>
 </div>
-<p class="console-admin-note">Installing or removing for an organization, with a logged reason, needs an admin endpoint that is not on the server yet.</p>
+<p class="console-admin-note">{{t "console-ui.installing-or-removing-for-an-organization-with"}}</p>

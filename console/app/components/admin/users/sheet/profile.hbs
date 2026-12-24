@@ -4,17 +4,17 @@
         <div><dt>{{fact.label}}</dt><dd>{{fact.value}}</dd></div>
     {{/each}}
 </dl>
-<h3 class="console-admin-subhead">Moderation</h3>
+<h3 class="console-admin-subhead">{{t "console-ui.moderation"}}</h3>
 <div class="console-admin-rows">
     <div class="console-admin-row">
         <div class="console-admin-row-text">
-            <strong>Status</strong>
+            <strong>{{t "console-ui.status"}}</strong>
             <span>{{@status.label}} · {{if (eq @status.key "suspended") "unsuspend restores sign-in everywhere" "suspend blocks sign-in in every organization"}}</span>
         </div>
         {{#if (eq @status.key "suspended")}}
             <Button
                 @size="sm"
-                @text="Unsuspend…"
+                @text={{t "console-ui.unsuspend"}}
                 @disabled={{not this.canModerate}}
                 title={{this.adminCapabilities.note "user_moderation"}}
                 @onClick={{fn @onRun (hash id="unsuspend" disabled=false)}}
@@ -23,7 +23,7 @@
             <Button
                 @size="sm"
                 @type="danger"
-                @text="Suspend…"
+                @text={{t "console-ui.suspend"}}
                 @disabled={{not this.canModerate}}
                 title={{this.adminCapabilities.note "user_moderation"}}
                 @onClick={{fn @onRun (hash id="suspend" disabled=false)}}
@@ -32,10 +32,10 @@
     </div>
     <div class="console-admin-row">
         <div class="console-admin-row-text">
-            <strong>Sign in as this user</strong>
-            <span>Reason, banner, time limit, logged</span>
+            <strong>{{t "console-ui.sign-in-as-this-user"}}</strong>
+            <span>{{t "console-ui.reason-banner-time-limit-logged"}}</span>
         </div>
-        <Button @size="sm" @text="Impersonate…" @onClick={{fn @onRun (hash id="impersonate" disabled=false isLegacy=this.impersonateIsLegacy)}} />
+        <Button @size="sm" @text={{t "console-ui.impersonate"}} @onClick={{fn @onRun (hash id="impersonate" disabled=false isLegacy=this.impersonateIsLegacy)}} />
     </div>
 </div>
 <Admin::Sections @registry="console:admin:user:panels" @context={{@context}} />

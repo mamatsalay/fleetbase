@@ -14,14 +14,14 @@
                 <span class="console-admin-tile is-person" aria-hidden="true">{{first-char this.user.name}}</span>
                 <div class="console-admin-sheet-titles">
                     {{#if @organization}}
-                        <span class="console-admin-sheet-crumb">{{@organization.name}} / Members</span>
+                        <span class="console-admin-sheet-crumb">{{@organization.name}} {{t "console-ui.members"}}</span>
                     {{/if}}
                     <h2 class="console-admin-sheet-title">{{this.user.name}}</h2>
                     <div class="console-admin-sheet-badges">
                         <Admin::Pill @tone={{this.status.tone}} @dot={{true}}>{{this.status.label}}</Admin::Pill>
                         <Admin::Pill @tone={{if this.user.email_verified_at "ok" "neutral"}}>{{if this.user.email_verified_at "Email verified" "Email unverified"}}</Admin::Pill>
                         <Admin::Pill @tone={{if this.twoFa "ok" "neutral"}}>{{if this.twoFa "2FA on" "2FA off"}}</Admin::Pill>
-                        {{#if this.isAdmin}}<Admin::Pill @tone="info">System admin</Admin::Pill>{{/if}}
+                        {{#if this.isAdmin}}<Admin::Pill @tone="info">{{t "console-ui.system-admin"}}</Admin::Pill>{{/if}}
                     </div>
                     <span class="console-admin-sheet-meta">{{this.meta}}</span>
                 </div>
@@ -30,16 +30,16 @@
                         <Button
                             @size="sm"
                             @icon="right-to-bracket"
-                            @text="Impersonate"
+                            @text={{t "console-ui.impersonate-2"}}
                             @disabled={{this.impersonateAction.disabled}}
                             title={{this.impersonateAction.note}}
                             @onClick={{fn this.run this.impersonateAction}}
                         />
                     {{/if}}
-                    <Admin::Organizations::Menu @trigger="button" @text="Moderate" @actions={{this.moderationActions}} @onRun={{this.run}} />
+                    <Admin::Organizations::Menu @trigger="button" @text={{t "console-ui.moderate"}} @actions={{this.moderationActions}} @onRun={{this.run}} />
                 </div>
             </div>
-            <nav class="console-admin-tabs is-sheet" aria-label="User sections">
+            <nav class="console-admin-tabs is-sheet" aria-label={{t "console-ui.user-sections"}}>
                 {{#each this.tabs as |tab|}}
                     <button
                         type="button"
@@ -60,7 +60,7 @@
                 <EmptyState
                     @icon="user-slash"
                     @tone="neutral"
-                    @title="This person could not be loaded"
+                    @title={{t "console-ui.this-person-could-not-be-loaded"}}
                     @description="Opening any user across organizations needs the users directory on the server. {{this.adminCapabilities.note 'user_directory'}}"
                 />
             {{else}}

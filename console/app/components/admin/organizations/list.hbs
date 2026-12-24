@@ -1,7 +1,7 @@
 {{! OR1: the organizations list, its moderation views and row menu; a row opens the sheet over it. }}
-<Admin::Page @title="Organizations" @description="Every organization on this instance, its members and moderation" @slot="console:admin:organizations" @flush={{true}}>
+<Admin::Page @title={{t "console-ui.organizations"}} @description={{t "console-ui.every-organization-on-this-instance-its-members"}} @slot="console:admin:organizations" @flush={{true}}>
     <div class="console-admin-toolbar" data-test-admin-organizations>
-        <div class="console-admin-segments" role="tablist" aria-label="Organization views">
+        <div class="console-admin-segments" role="tablist" aria-label={{t "console-ui.organization-views"}}>
             {{#each this.viewTabs as |item|}}
                 <button
                     type="button"
@@ -16,28 +16,28 @@
         <div class="console-admin-toolbar-end">
             <label class="console-admin-filter">
                 <FaIcon @icon="magnifying-glass" @size="xs" />
-                <input type="search" placeholder="Name, owner, email" aria-label="Search organizations" value={{@controller.query}} {{on "input" (perform this.search)}} />
+                <input type="search" placeholder={{t "console-ui.name-owner-email"}} aria-label={{t "console-ui.search-organizations"}} value={{@controller.query}} {{on "input" (perform this.search)}} />
             </label>
         </div>
     </div>
     {{#if (and (eq this.rows.length 0) (not @isLoading))}}
         <div class="console-admin-pending">
-            <EmptyState @icon="building" @tone="neutral" @title="No organizations here" @description="Nothing matches this view and search." />
+            <EmptyState @icon="building" @tone="neutral" @title={{t "console-ui.no-organizations-here"}} @description={{t "console-ui.nothing-matches-this-view-and-search"}} />
         </div>
     {{else}}
         <div class="console-admin-table-wrap is-bleed">
             <table class="console-admin-table" data-test-org-table>
                 <thead>
                     <tr>
-                        <th>Organization</th>
-                        <th>Status</th>
-                        <th>Owner</th>
-                        <th class="is-number">Users</th>
-                        <th>Country</th>
+                        <th>{{t "console-ui.organization"}}</th>
+                        <th>{{t "console-ui.status"}}</th>
+                        <th>{{t "console-ui.owner"}}</th>
+                        <th class="is-number">{{t "console-ui.users"}}</th>
+                        <th>{{t "console-ui.country"}}</th>
                         <RegistryYield @registry="console:admin:organizations:columns" as |Column|>
                             <th><Column @header={{true}} /></th>
                         </RegistryYield>
-                        <th class="is-menu"><span class="sr-only">Actions</span></th>
+                        <th class="is-menu"><span class="sr-only">{{t "console-ui.actions"}}</span></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -69,8 +69,8 @@
             <span>{{this.summary}}</span>
             {{#if (or this.hasPrevious this.hasNext)}}
                 <span class="console-admin-pager">
-                    <Button @size="xs" @icon="chevron-left" @disabled={{not this.hasPrevious}} @onClick={{this.previousPage}} aria-label="Previous page" />
-                    <Button @size="xs" @icon="chevron-right" @disabled={{not this.hasNext}} @onClick={{this.nextPage}} aria-label="Next page" />
+                    <Button @size="xs" @icon="chevron-left" @disabled={{not this.hasPrevious}} @onClick={{this.previousPage}} aria-label={{t "console-ui.previous-page"}} />
+                    <Button @size="xs" @icon="chevron-right" @disabled={{not this.hasNext}} @onClick={{this.nextPage}} aria-label={{t "console-ui.next-page"}} />
                 </span>
             {{/if}}
         </div>

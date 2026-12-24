@@ -1,30 +1,30 @@
 {{! Platform › Services: each connected service a row with its state and Edit (a sheet); Sentry's Test beside it. Extensions add theirs from the page's slot. }}
 <Settings::Page @isLoading={{this.loadConfigValues.isRunning}} @loadingLabel="Loading services" class="console-admin-settings console-services" data-test-admin-services ...attributes>
-    <Settings::Section @title="Connected services" @tip="Platform-wide keys; extensions add their own services below." data-test-services-list>
+    <Settings::Section @title={{t "console-ui.connected-services"}} @tip="Platform-wide keys; extensions add their own services below." data-test-services-list>
         {{#each this.rows key="key" as |row|}}
             <Settings::Row @label={{row.name}} @sub={{row.sub}} class="console-sp-anchor" data-test-service={{row.key}}>
                 {{#if row.configured}}
-                    <Admin::Pill @tone="ok" @dot={{true}}>Configured</Admin::Pill>
+                    <Admin::Pill @tone="ok" @dot={{true}}>{{t "console-ui.configured"}}</Admin::Pill>
                 {{else}}
-                    <Admin::Pill @dot={{true}}>Not set</Admin::Pill>
+                    <Admin::Pill @dot={{true}}>{{t "console-ui.not-set"}}</Admin::Pill>
                 {{/if}}
                 {{#if row.testable}}
-                    <Button @size="xs" @text="Test" @disabled={{not row.configured}} @onClick={{fn this.toggleTest row.key}} data-test-service-test={{row.key}} />
+                    <Button @size="xs" @text={{t "console-ui.test"}} @disabled={{not row.configured}} @onClick={{fn this.toggleTest row.key}} data-test-service-test={{row.key}} />
                 {{/if}}
                 <Button @size="xs" @text={{if row.configured "Edit" "Set up"}} @onClick={{fn this.edit row.key}} data-test-service-edit={{row.key}} />
                 {{#if (eq this.testing row.key)}}
                     <div class="console-sp-popover" role="dialog" aria-label="Send a test event to {{row.name}}" data-test-service-test-popover>
-                        <strong>Send a test event to {{row.name}}</strong>
-                        <span class="console-sp-hint">Sent with the DSN as it stands, saved or not.</span>
+                        <strong>{{t "console-ui.send-a-test-event-to"}} {{row.name}}</strong>
+                        <span class="console-sp-hint">{{t "console-ui.sent-with-the-dsn-as-it-stands"}}</span>
                         <div class="console-sp-popover-actions">
-                            <Button @size="xs" @text="Cancel" @onClick={{fn this.toggleTest row.key}} />
+                            <Button @size="xs" @text={{t "console-ui.cancel"}} @onClick={{fn this.toggleTest row.key}} />
                             <span class="console-sp-spacer"></span>
-                            <Button @size="xs" @type="primary" @icon="paper-plane" @text="Send" @isLoading={{this.sendTest.isRunning}} @onClick={{perform this.sendTest}} />
+                            <Button @size="xs" @type="primary" @icon="paper-plane" @text={{t "console-ui.send"}} @isLoading={{this.sendTest.isRunning}} @onClick={{perform this.sendTest}} />
                         </div>
                         {{#if this.sentryTestResponse}}
                             <div class="console-sp-callout {{if this.testSucceeded 'is-ok' 'is-critical'}}" role="status">
                                 <FaIcon @icon={{if this.testSucceeded "circle-check" "triangle-exclamation"}} @size="sm" />
-                                <span>{{#if this.testSucceeded}}Sent in {{this.testTook}} s. {{/if}}{{this.sentryTestResponse.message}}</span>
+                                <span>{{#if this.testSucceeded}}{{t "console-ui.sent-in"}} {{this.testTook}} s. {{/if}}{{this.sentryTestResponse.message}}</span>
                             </div>
                         {{/if}}
                     </div>
@@ -33,12 +33,12 @@
         {{/each}}
     </Settings::Section>
 
-    <Settings::Section @title="Moved from Services" data-test-services-moved>
+    <Settings::Section @title={{t "console-ui.moved-from-services"}} data-test-services-moved>
         <Settings::Row @label="Google Maps" @sub="API key and map locale · now in Maps and routing">
-            <LinkTo @route="console.admin.virtual" @model="platform" @query={{hash view="maps-and-routing" tab=null}} class="btn btn-default btn-xs console-admin-button">Open</LinkTo>
+            <LinkTo @route="console.admin.virtual" @model="platform" @query={{hash view="maps-and-routing" tab=null}} class="btn btn-default btn-xs console-admin-button">{{t "console-ui.open"}}</LinkTo>
         </Settings::Row>
-        <Settings::Row @label="SMS providers" @sub="Twilio and the other providers, routing rules · now in Messaging › SMS">
-            <LinkTo @route="console.admin.virtual" @model="platform" @query={{hash view="messaging" tab="sms"}} class="btn btn-default btn-xs console-admin-button">Open</LinkTo>
+        <Settings::Row @label={{t "console-ui.sms-providers"}} @sub="Twilio and the other providers, routing rules · now in Messaging › SMS">
+            <LinkTo @route="console.admin.virtual" @model="platform" @query={{hash view="messaging" tab="sms"}} class="btn btn-default btn-xs console-admin-button">{{t "console-ui.open"}}</LinkTo>
         </Settings::Row>
     </Settings::Section>
 </Settings::Page>
@@ -53,12 +53,12 @@
                         <h2 class="console-admin-sheet-title">{{row.name}}</h2>
                         <div class="console-admin-sheet-badges">
                             {{#if row.configured}}
-                                <Admin::Pill @tone="ok" @dot={{true}}>Configured</Admin::Pill>
+                                <Admin::Pill @tone="ok" @dot={{true}}>{{t "console-ui.configured"}}</Admin::Pill>
                             {{else}}
-                                <Admin::Pill @dot={{true}}>Not set</Admin::Pill>
+                                <Admin::Pill @dot={{true}}>{{t "console-ui.not-set"}}</Admin::Pill>
                             {{/if}}
                         </div>
-                        <span class="console-admin-sheet-meta">Changes are saved with the page</span>
+                        <span class="console-admin-sheet-meta">{{t "console-ui.changes-are-saved-with-the-page"}}</span>
                     </div>
                 </div>
             </:header>
@@ -90,7 +90,7 @@
             <:footer>
                 <div class="console-sp-sheet-foot">
                     <span class="console-sp-spacer"></span>
-                    <Button @size="sm" @type="primary" @text="Done" @onClick={{this.closeEditor}} />
+                    <Button @size="sm" @type="primary" @text={{t "console-ui.done"}} @onClick={{this.closeEditor}} />
                 </div>
             </:footer>
         </Sheet>

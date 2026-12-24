@@ -1,6 +1,6 @@
 {{! US1/US2: everyone on the instance, and the System admins view; a row opens the user sheet. }}
 <div class="console-admin-toolbar is-one-row" data-test-admin-users {{did-update this.pickingChanged @picking}}>
-    <div class="console-admin-segments" role="tablist" aria-label="User views">
+    <div class="console-admin-segments" role="tablist" aria-label={{t "console-ui.user-views"}}>
         {{#each this.viewTabs as |item|}}
             <button
                 type="button"
@@ -15,7 +15,7 @@
     <div class="console-admin-toolbar-end">
         <label class="console-admin-filter">
             <FaIcon @icon="magnifying-glass" @size="xs" />
-            <input type="search" placeholder="Name, email, phone" aria-label="Search users" {{on "input" (perform this.search)}} />
+            <input type="search" placeholder={{t "console-ui.name-email-phone"}} aria-label={{t "console-ui.search-users"}} {{on "input" (perform this.search)}} />
         </label>
         <Admin::Users::Filter
             @company={{this.company}}
@@ -28,33 +28,33 @@
     </div>
 </div>
 {{#if this.picking}}
-    <div class="console-admin-callout is-info console-admin-users-callout"><FaIcon @icon="hand-pointer" @size="sm" /><span>Choose the person to make a system admin.</span></div>
+    <div class="console-admin-callout is-info console-admin-users-callout"><FaIcon @icon="hand-pointer" @size="sm" /><span>{{t "console-ui.choose-the-person-to-make-a-system"}}</span></div>
 {{else if (and this.isAdmins this.adminsWithoutTwoFa.length)}}
     <div class="console-admin-callout is-warn console-admin-users-callout">
         <FaIcon @icon="shield-halved" @size="sm" />
-        <span>Two-factor is required for system admins. Admins without it are asked to set it up at their next sign-in and lose admin pages after the grace period. Without it now:
+        <span>{{t "console-ui.two-factor-is-required-for-system-admins"}}
             {{join ", " this.adminsWithoutTwoFa}}.</span>
     </div>
 {{/if}}
 {{#if (and (eq this.rows.length 0) (not this.load.isRunning))}}
     <div class="console-admin-pending">
-        <EmptyState @icon="users" @tone="neutral" @title="Nobody here" @description="Nothing matches this view, search and filter." />
+        <EmptyState @icon="users" @tone="neutral" @title={{t "console-ui.nobody-here"}} @description={{t "console-ui.nothing-matches-this-view-search-and-filter"}} />
     </div>
 {{else}}
     <div class="console-admin-table-wrap is-bleed">
         <table class="console-admin-table" data-test-user-table>
             <thead>
                 <tr>
-                    <th>Name</th>
-                    <th>Email</th>
+                    <th>{{t "console-ui.name"}}</th>
+                    <th>{{t "console-ui.email"}}</th>
                     <th>{{if this.isAdmins "Organization" "Organizations"}}</th>
                     {{#unless this.isAdmins}}
-                        <th>Role</th>
-                        <th>Status</th>
+                        <th>{{t "console-ui.role"}}</th>
+                        <th>{{t "console-ui.status"}}</th>
                     {{/unless}}
                     <th>2FA</th>
-                    {{#if this.isAdmins}}<th>Last sign-in</th>{{/if}}
-                    <th class="is-menu"><span class="sr-only">Actions</span></th>
+                    {{#if this.isAdmins}}<th>{{t "console-ui.last-sign-in"}}</th>{{/if}}
+                    <th class="is-menu"><span class="sr-only">{{t "console-ui.actions"}}</span></th>
                 </tr>
             </thead>
             <tbody>
@@ -74,9 +74,9 @@
                         {{/unless}}
                         <td>
                             {{#if row.twoFa}}
-                                <Admin::Pill @tone="ok">On</Admin::Pill>
+                                <Admin::Pill @tone="ok">{{t "console-ui.on"}}</Admin::Pill>
                             {{else}}
-                                <Admin::Pill @tone={{if this.isAdmins "warn" "neutral"}}>Off</Admin::Pill>
+                                <Admin::Pill @tone={{if this.isAdmins "warn" "neutral"}}>{{t "console-ui.off"}}</Admin::Pill>
                             {{/if}}
                         </td>
                         {{#if this.isAdmins}}<td class="console-admin-muted">{{row.lastLogin}}</td>{{/if}}
@@ -93,8 +93,8 @@
         <span>{{this.summary}}</span>
         {{#if (or this.hasPrevious this.hasNext)}}
             <span class="console-admin-pager">
-                <Button @size="xs" @icon="chevron-left" @disabled={{not this.hasPrevious}} @onClick={{this.previousPage}} aria-label="Previous page" />
-                <Button @size="xs" @icon="chevron-right" @disabled={{not this.hasNext}} @onClick={{this.nextPage}} aria-label="Next page" />
+                <Button @size="xs" @icon="chevron-left" @disabled={{not this.hasPrevious}} @onClick={{this.previousPage}} aria-label={{t "console-ui.previous-page"}} />
+                <Button @size="xs" @icon="chevron-right" @disabled={{not this.hasNext}} @onClick={{this.nextPage}} aria-label={{t "console-ui.next-page"}} />
             </span>
         {{/if}}
     </div>

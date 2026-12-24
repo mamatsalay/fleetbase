@@ -1,24 +1,23 @@
 <div class="space-y-6" ...attributes>
-    <ContentPanel @title="API Rate Limiting" @open={{true}} @wrapperClass="bordered-classic">
+    <ContentPanel @title={{t "console-ui.api-rate-limiting"}} @open={{true}} @wrapperClass="bordered-classic">
         <p class="mb-4 text-sm text-muted">
-            Limits apply to each API consumer separately (every API key, access token, or anonymous client address), so a single busy integration is throttled on its own without affecting
-            anyone else.
+            {{t "console-ui.limits-apply-to-each-api-consumer-separately"}}
         </p>
 
-        <InputGroup @name="Rate limiting" @helpText="When disabled, no API request is ever rejected with 429. Only disable this for load testing.">
+        <InputGroup @name={{t "console-ui.rate-limiting"}} @helpText={{t "console-ui.when-disabled-no-api-request-is-ever"}}>
             <Toggle @isToggled={{this.enabled}} @onToggle={{this.toggleEnabled}} @label={{if this.enabled "Enabled" "Disabled"}} @disabled={{this.isBusy}} />
         </InputGroup>
 
         {{#unless this.enabled}}
             <div class="mb-4 flex items-center rounded-md border border-warn bg-warn-subtle px-3 py-2 text-xs text-warn" data-test-disabled-warning>
                 <FaIcon @icon="triangle-exclamation" class="mr-2" />
-                Rate limiting is off: any consumer can send unlimited requests.
+                {{t "console-ui.rate-limiting-is-off-any-consumer-can"}}
             </div>
         {{/unless}}
 
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <InputGroup
-                @name="Requests per window"
+                @name={{t "console-ui.requests-per-window"}}
                 @type="number"
                 @value={{this.maxAttempts}}
                 @helpText={{concat "Maximum requests each consumer may send per window. Environment default: " this.defaults.max_attempts}}
@@ -26,7 +25,7 @@
                 data-test-max-attempts
             />
             <InputGroup
-                @name="Window (minutes)"
+                @name={{t "console-ui.window-minutes"}}
                 @type="number"
                 @value={{this.decayMinutes}}
                 @helpText={{concat "Length of the rate-limit window. Environment default: " this.defaults.decay_minutes}}
@@ -35,32 +34,32 @@
             />
         </div>
 
-        <InputGroup @name="Track API consumers" @helpText="Count requests per consumer for the API Consumers view. Requires Redis.">
+        <InputGroup @name={{t "console-ui.track-api-consumers"}} @helpText={{t "console-ui.count-requests-per-consumer-for-the-api"}}>
             <Toggle @isToggled={{this.trackConsumers}} @onToggle={{this.toggleTrackConsumers}} @label={{if this.trackConsumers "Tracking" "Not tracking"}} @disabled={{this.isBusy}} />
         </InputGroup>
 
         {{#if this.unlimitedKeys}}
             <p class="text-xs text-muted" data-test-unlimited-keys>
                 {{this.unlimitedKeys}}
-                API key(s) bypass rate limiting via THROTTLE_UNLIMITED_API_KEYS.
+                {{t "console-ui.api-key-s-bypass-rate-limiting-via"}}
             </p>
         {{/if}}
     </ContentPanel>
 
     {{! Flush body: the overrides table spans the panel edge to edge; text and the picker pad themselves. }}
-    <ContentPanel @title="Organization Overrides" @open={{true}} @wrapperClass="bordered-classic" @panelBodyClass="p-0i" @panelBodyWrapperClass="p-0i">
+    <ContentPanel @title={{t "console-ui.organization-overrides-2"}} @open={{true}} @wrapperClass="bordered-classic" @panelBodyClass="p-0i" @panelBodyWrapperClass="p-0i">
         <p class="px-4 pt-4 text-sm text-muted">
-            Give an organization's consumers a different limit, or lift the limit entirely, for high-volume integrations.
+            {{t "console-ui.give-an-organization-s-consumers-a-different"}}
         </p>
 
         {{! No @disabled: ModelSelect reads it once, in its constructor, so binding it to the
             initial load left the picker disabled for good. }}
         <div class="px-4 py-4">
-            <InputGroup @name="Add organization" @wrapperClass="mb-0">
+            <InputGroup @name={{t "console-ui.add-organization"}} @wrapperClass="mb-0">
                 <ModelSelect
                     @modelName="company"
                     @selectedModel={{this.companyToAdd}}
-                    @placeholder="Search organizations"
+                    @placeholder={{t "console-ui.search-organizations"}}
                     @triggerClass="form-select form-input"
                     @infiniteScroll={{false}}
                     @renderInPlace={{true}}
@@ -84,8 +83,8 @@
 <EmberWormhole @to="next-view-section-subheader-actions">
     <div class="flex items-center space-x-2">
         {{#if this.differsFromDefaults}}
-            <Button @size="sm" @icon="rotate-left" @text="Reset to Defaults" @onClick={{perform this.reset}} @disabled={{this.isBusy}} @isLoading={{this.reset.isRunning}} data-test-reset />
+            <Button @size="sm" @icon="rotate-left" @text={{t "console-ui.reset-to-defaults"}} @onClick={{perform this.reset}} @disabled={{this.isBusy}} @isLoading={{this.reset.isRunning}} data-test-reset />
         {{/if}}
-        <Button @type="primary" @size="sm" @icon="save" @text="Save Changes" @onClick={{perform this.save}} @disabled={{this.isBusy}} @isLoading={{this.save.isRunning}} data-test-save />
+        <Button @type="primary" @size="sm" @icon="save" @text={{t "console-ui.save-changes"}} @onClick={{perform this.save}} @disabled={{this.isBusy}} @isLoading={{this.save.isRunning}} data-test-save />
     </div>
 </EmberWormhole>

@@ -17,7 +17,7 @@
                     <h2 class="console-admin-sheet-title">{{this.organization.name}}</h2>
                     <div class="console-admin-sheet-badges">
                         {{#if (eq this.status.key "deletion_due")}}
-                            <Admin::Pill @tone="ok" @dot={{true}}>Active</Admin::Pill>
+                            <Admin::Pill @tone="ok" @dot={{true}}>{{t "console-ui.active"}}</Admin::Pill>
                             <Admin::Pill @tone="warn" @dot={{true}}>{{this.status.dateLabel}}</Admin::Pill>
                         {{else}}
                             <Admin::Pill @tone={{this.status.tone}} @dot={{true}}>{{this.status.label}}</Admin::Pill>
@@ -30,21 +30,21 @@
                         <Button
                             @size="sm"
                             @icon="right-to-bracket"
-                            @text="Impersonate owner"
+                            @text={{t "console-ui.impersonate-owner"}}
                             @disabled={{this.impersonateAction.disabled}}
                             @onClick={{fn this.run this.impersonateAction}}
                             title={{this.impersonateAction.note}}
                             data-test-org-impersonate
                         />
                     {{/if}}
-                    <Admin::Organizations::Menu @trigger="button" @text="Moderate" @actions={{this.moderationActions}} @onRun={{this.run}}>
+                    <Admin::Organizations::Menu @trigger="button" @text={{t "console-ui.moderate"}} @actions={{this.moderationActions}} @onRun={{this.run}}>
                         <RegistryYield @registry="console:admin:organization:actions" @context={{this.context}} as |Action context|>
                             <Action @context={{context}} @organization={{this.organization}} />
                         </RegistryYield>
                     </Admin::Organizations::Menu>
                 </div>
             </div>
-            <nav class="console-admin-tabs is-sheet" aria-label="Organization sections">
+            <nav class="console-admin-tabs is-sheet" aria-label={{t "console-ui.organization-sections"}}>
                 {{#each this.tabs as |tab|}}
                     <button
                         type="button"
@@ -60,7 +60,7 @@
     <:body>
         <div class="console-admin-sheet-body is-org">
             {{#if this.failed}}
-                <EmptyState @icon="triangle-exclamation" @tone="warning" @title="This organization could not be loaded" @description="It may have been removed." />
+                <EmptyState @icon="triangle-exclamation" @tone="warning" @title={{t "console-ui.this-organization-could-not-be-loaded"}} @description={{t "console-ui.it-may-have-been-removed"}} />
             {{else if this.load.isRunning}}
                 <div class="console-admin-sheet-loading"><Spinner /></div>
             {{else if (eq this.tab "overview")}}

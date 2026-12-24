@@ -4,8 +4,8 @@
         <table class="console-admin-table console-admin-ops-table">
             <thead>
                 <tr>
-                    <th>Step</th>
-                    <th class="console-admin-ops-col-28 is-end"><span class="console-admin-ops-sr">Status</span></th>
+                    <th>{{t "console-ui.step"}}</th>
+                    <th class="console-admin-ops-col-28 is-end"><span class="console-admin-ops-sr">{{t "console-ui.status"}}</span></th>
                 </tr>
             </thead>
             <tbody>
@@ -16,7 +16,7 @@
                     </tr>
                 {{else}}
                     <tr>
-                        <td colspan="2" class="console-admin-muted">Queued: the steps start in a moment.</td>
+                        <td colspan="2" class="console-admin-muted">{{t "console-ui.queued-the-steps-start-in-a-moment"}}</td>
                     </tr>
                 {{/each}}
             </tbody>
@@ -26,17 +26,17 @@
         <div class="console-admin-ops-callout is-ok" role="status" data-test-restore-done>
             <FaIcon @icon="circle-check" @size="sm" />
             <span>
-                Restore finished{{if this.took (concat " in " this.took)}}
-                · maintenance mode off.
-                <button type="button" {{on "click" this.openAuditLog}}>View audit entry</button>
+                {{t "console-ui.restore-finished"}}{{if this.took (concat " in " this.took)}}
+                {{t "console-ui.maintenance-mode-off"}}
+                <button type="button" {{on "click" this.openAuditLog}}>{{t "console-ui.view-audit-entry"}}</button>
             </span>
         </div>
     {{else if this.isFailed}}
         <div class="console-admin-ops-callout is-crit" role="alert" data-test-restore-failed>
             <FaIcon @icon="triangle-exclamation" @size="sm" />
             <span>
-                The restore failed{{if this.failedStep (concat " at “" this.failedStep.title "”")}}{{if this.restore.error (concat ": " this.restore.error)}}.
-                {{#if this.maintenanceEnded}}Maintenance mode is off.{{else}}The instance stays in maintenance mode until you restore the fresh backup or end it.{{/if}}
+                {{t "console-ui.the-restore-failed"}}{{if this.failedStep (concat " at “" this.failedStep.title "”")}}{{if this.restore.error (concat ": " this.restore.error)}}.
+                {{#if this.maintenanceEnded}}{{t "console-ui.maintenance-mode-is-off"}}{{else}}{{t "console-ui.the-instance-stays-in-maintenance-mode-until"}}{{/if}}
             </span>
         </div>
         <div class="console-admin-ops-buttons">
@@ -44,20 +44,20 @@
                 <Button @type="primary" @size="sm" @icon="clock-rotate-left" @text={{this.safetyLabel}} @onClick={{this.restoreSafety}} data-test-restore-safety />
             {{/if}}
             {{#unless this.maintenanceEnded}}
-                <Button @size="sm" @text="End maintenance mode" @onClick={{this.endMaintenance}} data-test-restore-maintenance-off />
+                <Button @size="sm" @text={{t "console-ui.end-maintenance-mode"}} @onClick={{this.endMaintenance}} data-test-restore-maintenance-off />
             {{/unless}}
         </div>
     {{else}}
         <div class="console-admin-ops-callout is-info" role="status">
             <FaIcon @icon="circle-info" @size="sm" />
-            <span>If any step fails, the instance stays in maintenance mode and offers the fresh backup taken first.{{#if this.pollError}} {{this.pollError}}{{/if}}</span>
+            <span>{{t "console-ui.if-any-step-fails-the-instance-stays"}}{{#if this.pollError}} {{this.pollError}}{{/if}}</span>
         </div>
     {{/if}}
 </div>
 {{#if this.endingMaintenance}}
     <Admin::Flow
         @id="backup-maintenance-off"
-        @title="End maintenance mode"
+        @title={{t "console-ui.end-maintenance-mode"}}
         @icon="power-off"
         @tone="critical"
         @hasDetails={{false}}
@@ -73,7 +73,7 @@
         <:result>
             <div class="console-admin-ops-callout is-ok" role="status">
                 <FaIcon @icon="circle-check" @size="sm" />
-                <span>Maintenance mode is off; the scheduler and queues resumed.</span>
+                <span>{{t "console-ui.maintenance-mode-is-off-the-scheduler-and"}}</span>
             </div>
         </:result>
     </Admin::Flow>

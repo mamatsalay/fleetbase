@@ -1,7 +1,7 @@
 {{! DR1: a row per kind of record, its days beside it; edits wait in a bar until saved. }}
 {{#if this.failed}}
     <div class="console-admin-pending">
-        <EmptyState @icon="triangle-exclamation" @tone="warning" @title="Retention could not be loaded" @description="Try again in a moment." />
+        <EmptyState @icon="triangle-exclamation" @tone="warning" @title={{t "console-ui.retention-could-not-be-loaded"}} @description={{t "console-ui.try-again-in-a-moment"}} />
     </div>
 {{else}}
     <Settings::Page @isLoading={{this.load.isRunning}} class="console-admin-settings" data-test-admin-retention>
