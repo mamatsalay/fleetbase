@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import errorText from '../../utils/error-text';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class InviteForUserController extends Controller {
     @service fetch;
@@ -42,7 +43,7 @@ export default class InviteForUserController extends Controller {
             .post('users/accept-company-invite', { code })
             .then((response) => {
                 this.session.manuallyAuthenticate(response.token);
-                this.notifications.success('Invitation accepted, welcome to Fleetbase!');
+                this.notifications.success(translate('console-js.invitation-accepted-welcome-to-fleetbase', 'Invitation accepted, welcome to Fleetbase!'));
 
                 this.isLoading = false;
 
@@ -60,7 +61,7 @@ export default class InviteForUserController extends Controller {
 
     @action setPassword() {
         this.modalsManager.show('modals/set-password', {
-            title: 'Set a new password',
+            title: translate('console-js.set-a-new-password', 'Set a new password'),
             closeButton: false,
             backdropClose: false,
             keepOpen: true,

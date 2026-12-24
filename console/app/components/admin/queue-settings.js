@@ -4,6 +4,7 @@ import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
 import { loadHealthChecks } from '../../utils/admin/health-check';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const DRIVERS = {
     sync: 'Sync (no worker)',
@@ -86,9 +87,9 @@ export default class AdminQueueSettingsComponent extends ConfigureQueueComponent
 
     get driverSub() {
         if (this.driver === 'sync') {
-            return 'Jobs run inside the request that starts them';
+            return translate('console-js.jobs-run-inside-the-request-that-starts', 'Jobs run inside the request that starts them');
         }
-        return 'Where jobs wait for a worker';
+        return translate('console-js.where-jobs-wait-for-a-worker', 'Where jobs wait for a worker');
     }
 
     get fields() {
@@ -113,7 +114,12 @@ export default class AdminQueueSettingsComponent extends ConfigureQueueComponent
             return null;
         }
         const passed = this.testResponse.status !== 'error';
-        return { passed, label: passed ? 'Passed' : 'Failed', tone: passed ? 'ok' : 'crit', message: this.testResponse.message };
+        return {
+            passed,
+            label: passed ? translate('console-js.passed', 'Passed') : translate('console-js.failed', 'Failed'),
+            tone: passed ? 'ok' : 'crit',
+            message: this.testResponse.message,
+        };
     }
 
     get changes() {
@@ -147,7 +153,7 @@ export default class AdminQueueSettingsComponent extends ConfigureQueueComponent
         try {
             this.testResponse = yield this.fetch.post('settings/test-queue-config', { queue: driver });
         } catch (error) {
-            this.testResponse = { status: 'error', message: error?.message ?? 'The test could not run.' };
+            this.testResponse = { status: 'error', message: error?.message ?? translate('console-js.the-test-could-not-run', 'The test could not run.') };
         }
         this.testedDriver = driver;
     }
@@ -168,7 +174,7 @@ export default class AdminQueueSettingsComponent extends ConfigureQueueComponent
                 },
             });
             this.snapshot();
-            this.notifications.success('Queue configuration saved.');
+            this.notifications.success(translate('console-js.queue-configuration-saved', 'Queue configuration saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

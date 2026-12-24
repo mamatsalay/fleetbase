@@ -2,6 +2,7 @@ import Service, { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { later } from '@ember/runloop';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Drives the verify-email step of the onboarding flow: tracks whether the entered code
@@ -46,20 +47,20 @@ export default class OnboardingVerificationService extends Service {
 
     @action resendBySms() {
         this.modalsManager.show('modals/verify-by-sms', {
-            title: 'Verify Account by Phone',
-            acceptButtonText: 'Send',
+            title: translate('console-js.verify-account-by-phone', 'Verify Account by Phone'),
+            acceptButtonText: translate('console-js.send', 'Send'),
             phone: this.currentUser.phone,
             confirm: async (modal) => {
                 modal.startLoading();
                 const phone = modal.getOption('phone');
                 if (!phone) {
-                    this.notifications.error('No phone number provided.');
+                    this.notifications.error(translate('console-js.no-phone-number-provided', 'No phone number provided.'));
                     return modal.stopLoading();
                 }
 
                 try {
                     await this.fetch.post('onboard/send-verification-sms', { phone, session: this.session });
-                    this.notifications.success('Verification code SMS sent!');
+                    this.notifications.success(translate('console-js.verification-code-sms-sent', 'Verification code SMS sent!'));
                     modal.done();
                 } catch (error) {
                     this.notifications.serverError(error);
@@ -71,20 +72,20 @@ export default class OnboardingVerificationService extends Service {
 
     @action resendEmail() {
         this.modalsManager.show('modals/resend-verification-email', {
-            title: 'Resend Verification Code',
-            acceptButtonText: 'Send',
+            title: translate('console-js.resend-verification-code', 'Resend Verification Code'),
+            acceptButtonText: translate('console-js.send', 'Send'),
             email: this.currentUser.email,
             confirm: async (modal) => {
                 modal.startLoading();
                 const email = modal.getOption('email');
                 if (!email) {
-                    this.notifications.error('No email address provided.');
+                    this.notifications.error(translate('console-js.no-email-address-provided', 'No email address provided.'));
                     return modal.stopLoading();
                 }
 
                 try {
                     await this.fetch.post('onboard/send-verification-email', { email, session: this.session });
-                    this.notifications.success('Verification code email sent!');
+                    this.notifications.success(translate('console-js.verification-code-email-sent', 'Verification code email sent!'));
                     modal.done();
                 } catch (error) {
                     this.notifications.serverError(error);

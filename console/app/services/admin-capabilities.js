@@ -1,5 +1,6 @@
 import Service, { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * What the server's System admin API can do (`GET admin/capabilities`), so a
@@ -72,7 +73,7 @@ export default class AdminCapabilitiesService extends Service {
         }
         const pending = PENDING[key];
         if (!pending) {
-            return 'Not available on this server yet.';
+            return translate('console-js.not-available-on-this-server-yet', 'Not available on this server yet.');
         }
         const pr = PULL_REQUESTS[pending.pr];
         return `Needs ${pending.title} on the server (core-api ${pr ? `PR #${pr}` : `PR ${pending.pr}, not merged yet`}).`;

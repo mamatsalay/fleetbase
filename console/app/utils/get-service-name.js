@@ -1,3 +1,4 @@
+import translate from '@fleetbase/ember-ui/utils/translate';
 export default function getServiceName(serviceName) {
     if (serviceName.toLowerCase().startsWith('fleet')) {
         return 'Fleet Ops';
@@ -12,7 +13,7 @@ export default function getServiceName(serviceName) {
     }
 
     if (serviceName === 'developers' || serviceName.toLowerCase().startsWith('developers')) {
-        return 'Developers Console';
+        return translate('console-js.developers-console', 'Developers Console');
     }
 
     return 'N/A';

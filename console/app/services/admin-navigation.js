@@ -1,6 +1,7 @@
 import Service, { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * The System admin rail (SH1): six core groups, extension groups beside them,
@@ -19,11 +20,41 @@ import { action } from '@ember/object';
  */
 export const CORE_GROUPS = [
     { slug: 'overview', title: null, priority: 0 },
-    { slug: 'people', title: 'People', priority: 20 },
-    { slug: 'security', title: 'Security', priority: 30 },
-    { slug: 'platform', title: 'Platform', priority: 40 },
-    { slug: 'extensions', title: 'Extensions', priority: 60 },
-    { slug: 'maintenance', title: 'Maintenance', priority: 70 },
+    {
+        slug: 'people',
+        get title() {
+            return translate('console-js.people', 'People');
+        },
+        priority: 20,
+    },
+    {
+        slug: 'security',
+        get title() {
+            return translate('console-js.security', 'Security');
+        },
+        priority: 30,
+    },
+    {
+        slug: 'platform',
+        get title() {
+            return translate('console-js.platform', 'Platform');
+        },
+        priority: 40,
+    },
+    {
+        slug: 'extensions',
+        get title() {
+            return translate('console-js.extensions', 'Extensions');
+        },
+        priority: 60,
+    },
+    {
+        slug: 'maintenance',
+        get title() {
+            return translate('console-js.maintenance', 'Maintenance');
+        },
+        priority: 70,
+    },
 ];
 
 /** Core pages that are console routes rather than registered panel items. */
@@ -31,8 +62,12 @@ export const CORE_ROUTE_PAGES = [
     {
         group: 'overview',
         id: 'overview',
-        title: 'Overview',
-        description: 'Health checks, what needs attention and the figures',
+        get title() {
+            return translate('console-js.overview', 'Overview');
+        },
+        get description() {
+            return translate('console-js.health-checks-what-needs-attention-and-the', 'Health checks, what needs attention and the figures');
+        },
         icon: 'wave-square',
         route: 'console.admin.index',
         priority: 10,
@@ -41,8 +76,12 @@ export const CORE_ROUTE_PAGES = [
     {
         group: 'people',
         id: 'organizations',
-        title: 'Organizations',
-        description: 'Every organization on this instance, its members and moderation',
+        get title() {
+            return translate('console-js.organizations', 'Organizations');
+        },
+        get description() {
+            return translate('console-js.every-organization-on-this-instance-its-members', 'Every organization on this instance, its members and moderation');
+        },
         icon: 'building',
         route: 'console.admin.organizations',
         priority: 10,
@@ -51,8 +90,12 @@ export const CORE_ROUTE_PAGES = [
     {
         group: 'platform',
         id: 'branding',
-        title: 'Branding',
-        description: 'Console icon and logo, and the default theme',
+        get title() {
+            return translate('console-js.branding', 'Branding');
+        },
+        get description() {
+            return translate('console-js.console-icon-and-logo-and-the-default', 'Console icon and logo, and the default theme');
+        },
         icon: 'palette',
         route: 'console.admin.branding',
         priority: 10,
@@ -61,8 +104,12 @@ export const CORE_ROUTE_PAGES = [
     {
         group: 'maintenance',
         id: 'jobs-and-schedule',
-        title: 'Jobs and schedule',
-        description: 'Scheduled tasks, their runs, failed jobs and queues',
+        get title() {
+            return translate('console-js.jobs-and-schedule', 'Jobs and schedule');
+        },
+        get description() {
+            return translate('console-js.scheduled-tasks-their-runs-failed-jobs-and', 'Scheduled tasks, their runs, failed jobs and queues');
+        },
         icon: 'clock',
         route: 'console.admin.schedule-monitor',
         priority: 20,
@@ -79,129 +126,366 @@ export const CORE_ROUTE_PAGES = [
 export const CORE_PANEL_PAGES = {
     people: [
         {
-            title: 'Users',
+            get title() {
+                return translate('console-js.users', 'Users');
+            },
             slug: 'users',
             icon: 'users',
             priority: 20,
-            description: 'Every person across organizations, and the system admins',
+            get description() {
+                return translate('console-js.every-person-across-organizations-and-the-system', 'Every person across organizations, and the system admins');
+            },
             keywords: ['people', 'accounts', 'admins', 'system admins', 'members', 'suspend', 'impersonate', '2fa reset', 'sessions'],
-            settings: [{ label: 'System admins', section: 'Views', keywords: ['grant admin', 'revoke admin'] }],
+            settings: [
+                {
+                    get label() {
+                        return translate('console-js.system-admins', 'System admins');
+                    },
+                    section: 'Views',
+                    keywords: ['grant admin', 'revoke admin'],
+                },
+            ],
         },
     ],
     security: [
         {
-            title: 'Sign-in and 2FA',
+            get title() {
+                return translate('console-js.sign-in-and-2fa', 'Sign-in and 2FA');
+            },
             slug: 'sign-in',
             icon: 'lock',
             priority: 10,
-            description: 'Social sign-in, the two-factor policy, sessions and impersonation',
+            get description() {
+                return translate('console-js.social-sign-in-the-two-factor-policy', 'Social sign-in, the two-factor policy, sessions and impersonation');
+            },
             keywords: ['oauth', 'sso', 'google', 'microsoft', 'github', 'apple', 'two factor', '2fa', 'mfa', 'impersonation', 'session'],
             settings: [
-                { label: 'Sign in with Google', section: 'Sign-in providers', keywords: ['oauth', 'client id'] },
-                { label: 'Sign in with Microsoft', section: 'Sign-in providers' },
-                { label: 'Sign in with GitHub', section: 'Sign-in providers' },
-                { label: 'Sign in with Apple', section: 'Sign-in providers' },
-                { label: 'Two-factor for everyone', section: 'Two-factor policy', keywords: ['2fa', 'enforce'] },
-                { label: 'Two-factor required for admins', section: 'Two-factor policy', keywords: ['2fa', 'grace period'] },
-                { label: 'Two-factor methods', section: 'Two-factor policy', keywords: ['sms', 'email', 'authenticator'] },
-                { label: 'Session lifetime', section: 'Sessions', keywords: ['sign out', 'inactivity', 'timeout'] },
-                { label: 'Impersonation policy', section: 'Sessions', keywords: ['time limit', 'reason', 'impersonate'] },
-                { label: 'Link accounts by verified email', section: 'Sign-in options', keywords: ['auto link', 'sign-ups'] },
+                {
+                    get label() {
+                        return translate('console-js.sign-in-with-google', 'Sign in with Google');
+                    },
+                    section: 'Sign-in providers',
+                    keywords: ['oauth', 'client id'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.sign-in-with-microsoft', 'Sign in with Microsoft');
+                    },
+                    section: 'Sign-in providers',
+                },
+                {
+                    get label() {
+                        return translate('console-js.sign-in-with-github', 'Sign in with GitHub');
+                    },
+                    section: 'Sign-in providers',
+                },
+                {
+                    get label() {
+                        return translate('console-js.sign-in-with-apple', 'Sign in with Apple');
+                    },
+                    section: 'Sign-in providers',
+                },
+                {
+                    get label() {
+                        return translate('console-js.two-factor-for-everyone', 'Two-factor for everyone');
+                    },
+                    section: 'Two-factor policy',
+                    keywords: ['2fa', 'enforce'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.two-factor-required-for-admins', 'Two-factor required for admins');
+                    },
+                    section: 'Two-factor policy',
+                    keywords: ['2fa', 'grace period'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.two-factor-methods', 'Two-factor methods');
+                    },
+                    section: 'Two-factor policy',
+                    keywords: ['sms', 'email', 'authenticator'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.session-lifetime', 'Session lifetime');
+                    },
+                    section: 'Sessions',
+                    keywords: ['sign out', 'inactivity', 'timeout'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.impersonation-policy', 'Impersonation policy');
+                    },
+                    section: 'Sessions',
+                    keywords: ['time limit', 'reason', 'impersonate'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.link-accounts-by-verified-email', 'Link accounts by verified email');
+                    },
+                    section: 'Sign-in options',
+                    keywords: ['auto link', 'sign-ups'],
+                },
             ],
         },
         {
-            title: 'API access',
+            get title() {
+                return translate('console-js.api-access', 'API access');
+            },
             slug: 'api-access',
             icon: 'key',
             priority: 20,
-            description: 'The platform token and apps that sign in with Fleetbase',
+            get description() {
+                return translate('console-js.the-platform-token-and-apps-that-sign', 'The platform token and apps that sign in with Fleetbase');
+            },
             keywords: ['platform token', 'api token', 'oauth apps', 'openid', 'continue with fleetbase', 'client secret'],
             settings: [
-                { label: 'Rotate the platform token', section: 'Platform token', keywords: ['revoke'] },
-                { label: 'Apps that sign in with Fleetbase', section: 'Apps', keywords: ['oauth apps', 'redirect uri', 'scopes'] },
-                { label: 'Rotate an app secret', section: 'Apps', keywords: ['client secret', 'grants', 'revoke access'] },
+                {
+                    get label() {
+                        return translate('console-js.rotate-the-platform-token', 'Rotate the platform token');
+                    },
+                    section: 'Platform token',
+                    keywords: ['revoke'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.apps-that-sign-in-with-fleetbase', 'Apps that sign in with Fleetbase');
+                    },
+                    section: 'Apps',
+                    keywords: ['oauth apps', 'redirect uri', 'scopes'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.rotate-an-app-secret', 'Rotate an app secret');
+                    },
+                    section: 'Apps',
+                    keywords: ['client secret', 'grants', 'revoke access'],
+                },
             ],
         },
         {
-            title: 'Traffic and abuse',
+            get title() {
+                return translate('console-js.traffic-and-abuse', 'Traffic and abuse');
+            },
             slug: 'traffic',
             icon: 'gauge-high',
             priority: 30,
-            description: 'Rate limits, API consumers and SMS Guard',
+            get description() {
+                return translate('console-js.rate-limits-api-consumers-and-sms-guard', 'Rate limits, API consumers and SMS Guard');
+            },
             keywords: ['rate limit', 'throttle', '429', 'api consumers', 'requests', 'sms guard', 'pumping', 'budget'],
             settings: [
-                { label: 'Requests per minute', section: 'Rate limits', keywords: ['throttle'] },
-                { label: 'Organization overrides', section: 'Rate limits', keywords: ['orphaned', 'unlimited'] },
-                { label: 'API consumers', section: 'Consumers', keywords: ['usage', 'throttled'] },
-                { label: 'SMS Guard budgets', section: 'SMS Guard', keywords: ['sms', 'pumping', 'pause'] },
+                {
+                    get label() {
+                        return translate('console-js.requests-per-minute', 'Requests per minute');
+                    },
+                    section: 'Rate limits',
+                    keywords: ['throttle'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.organization-overrides', 'Organization overrides');
+                    },
+                    section: 'Rate limits',
+                    keywords: ['orphaned', 'unlimited'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.api-consumers', 'API consumers');
+                    },
+                    section: 'Consumers',
+                    keywords: ['usage', 'throttled'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.sms-guard-budgets', 'SMS Guard budgets');
+                    },
+                    section: 'SMS Guard',
+                    keywords: ['sms', 'pumping', 'pause'],
+                },
             ],
         },
     ],
     platform: [
         {
-            title: 'Messaging',
+            get title() {
+                return translate('console-js.messaging', 'Messaging');
+            },
             slug: 'messaging',
             icon: 'envelope',
             priority: 20,
-            description: 'Email, SMS and push notifications, each with a test',
+            get description() {
+                return translate('console-js.email-sms-and-push-notifications-each-with', 'Email, SMS and push notifications, each with a test');
+            },
             keywords: ['mail', 'email', 'smtp', 'ses', 'mailgun', 'postmark', 'sendgrid', 'sms', 'twilio', 'push', 'apns', 'fcm', 'notifications'],
             settings: [
-                { label: 'Mail driver', section: 'Email', keywords: ['smtp', 'ses', 'mailgun'] },
-                { label: 'From address', section: 'Email', keywords: ['sender', 'from name'] },
-                { label: 'Send test email', section: 'Email', keywords: ['test'] },
-                { label: 'SMS providers', section: 'SMS', keywords: ['twilio'] },
-                { label: 'SMS routing rules', section: 'SMS', keywords: ['prefix', 'country'] },
-                { label: 'Email branding', section: 'Email', keywords: ['logo', 'footer'] },
-                { label: 'Apple push (APNs)', section: 'Push', keywords: ['ios'] },
-                { label: 'Firebase push (FCM)', section: 'Push', keywords: ['android'] },
+                {
+                    get label() {
+                        return translate('console-js.mail-driver', 'Mail driver');
+                    },
+                    section: 'Email',
+                    keywords: ['smtp', 'ses', 'mailgun'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.from-address', 'From address');
+                    },
+                    section: 'Email',
+                    keywords: ['sender', 'from name'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.send-test-email', 'Send test email');
+                    },
+                    section: 'Email',
+                    keywords: ['test'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.sms-providers', 'SMS providers');
+                    },
+                    section: 'SMS',
+                    keywords: ['twilio'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.sms-routing-rules', 'SMS routing rules');
+                    },
+                    section: 'SMS',
+                    keywords: ['prefix', 'country'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.email-branding', 'Email branding');
+                    },
+                    section: 'Email',
+                    keywords: ['logo', 'footer'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.apple-push-apns', 'Apple push (APNs)');
+                    },
+                    section: 'Push',
+                    keywords: ['ios'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.firebase-push-fcm', 'Firebase push (FCM)');
+                    },
+                    section: 'Push',
+                    keywords: ['android'],
+                },
             ],
         },
         {
-            title: 'Storage',
+            get title() {
+                return translate('console-js.storage', 'Storage');
+            },
             slug: 'storage',
             icon: 'hard-drive',
             priority: 30,
-            description: 'Where files are kept, with a test',
+            get description() {
+                return translate('console-js.where-files-are-kept-with-a-test', 'Where files are kept, with a test');
+            },
             keywords: ['filesystem', 'files', 's3', 'gcs', 'disk', 'bucket'],
             settings: [
-                { label: 'Default disk', section: 'Filesystem', keywords: ['s3', 'local', 'gcs'] },
-                { label: 'S3 bucket', section: 'Filesystem' },
+                {
+                    get label() {
+                        return translate('console-js.default-disk', 'Default disk');
+                    },
+                    section: 'Filesystem',
+                    keywords: ['s3', 'local', 'gcs'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.s3-bucket', 'S3 bucket');
+                    },
+                    section: 'Filesystem',
+                },
             ],
         },
         {
-            title: 'Infrastructure',
+            get title() {
+                return translate('console-js.infrastructure', 'Infrastructure');
+            },
             slug: 'infrastructure',
             icon: 'layer-group',
             priority: 40,
-            description: 'Queue, realtime, database and cache',
+            get description() {
+                return translate('console-js.queue-realtime-database-and-cache', 'Queue, realtime, database and cache');
+            },
             keywords: ['queue', 'sqs', 'redis', 'workers', 'socket', 'realtime', 'websocket', 'database', 'cache'],
             settings: [
-                { label: 'Queue connection', section: 'Queue', keywords: ['sqs', 'redis', 'sync'] },
-                { label: 'Realtime socket server', section: 'Realtime', keywords: ['socketcluster', 'websocket'] },
-                { label: 'Database connection', section: 'Database' },
+                {
+                    get label() {
+                        return translate('console-js.queue-connection', 'Queue connection');
+                    },
+                    section: 'Queue',
+                    keywords: ['sqs', 'redis', 'sync'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.realtime-socket-server', 'Realtime socket server');
+                    },
+                    section: 'Realtime',
+                    keywords: ['socketcluster', 'websocket'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.database-connection', 'Database connection');
+                    },
+                    section: 'Database',
+                },
             ],
         },
         {
-            title: 'Maps and routing',
+            get title() {
+                return translate('console-js.maps-and-routing', 'Maps and routing');
+            },
             slug: 'maps-and-routing',
             icon: 'map',
             priority: 50,
-            description: 'Map provider, routing engines, live tracking defaults',
+            get description() {
+                return translate('console-js.map-provider-routing-engines-live-tracking-defau', 'Map provider, routing engines, live tracking defaults');
+            },
             keywords: ['google maps', 'api key', 'map provider', 'osrm', 'vroom', 'valhalla', 'routing', 'tracking'],
             settings: [
-                { label: 'Google Maps API key', section: 'Map', keywords: ['google'] },
-                { label: 'Map locale', section: 'Map', keywords: ['language'] },
+                {
+                    get label() {
+                        return translate('console-js.google-maps-api-key', 'Google Maps API key');
+                    },
+                    section: 'Map',
+                    keywords: ['google'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.map-locale', 'Map locale');
+                    },
+                    section: 'Map',
+                    keywords: ['language'],
+                },
             ],
         },
         {
-            title: 'Services',
+            get title() {
+                return translate('console-js.services', 'Services');
+            },
             slug: 'services',
             icon: 'plug',
             priority: 60,
-            description: 'AWS, IPInfo, Sentry and other connected services',
+            get description() {
+                return translate('console-js.aws-ipinfo-sentry-and-other-connected-services', 'AWS, IPInfo, Sentry and other connected services');
+            },
             keywords: ['aws', 'ipinfo', 'sentry', 'services', 'providers', 'credentials'],
             settings: [
-                { label: 'AWS credentials', section: 'AWS', keywords: ['access key', 'region'] },
+                {
+                    get label() {
+                        return translate('console-js.aws-credentials', 'AWS credentials');
+                    },
+                    section: 'AWS',
+                    keywords: ['access key', 'region'],
+                },
                 { label: 'IPInfo', section: 'IPInfo', keywords: ['geolocation'] },
                 { label: 'Sentry', section: 'Sentry', keywords: ['errors', 'dsn'] },
             ],
@@ -209,57 +493,127 @@ export const CORE_PANEL_PAGES = {
     ],
     extensions: [
         {
-            title: 'Extensions',
+            get title() {
+                return translate('console-js.extensions', 'Extensions');
+            },
             slug: 'extensions',
             icon: 'puzzle-piece',
             priority: 10,
-            description: 'What is installed, its version, its health and where it adds pages',
+            get description() {
+                return translate('console-js.what-is-installed-its-version-its-health', 'What is installed, its version, its health and where it adds pages');
+            },
             keywords: ['installed', 'extensions', 'modules', 'engines'],
-            settings: [{ label: 'Registry connection', section: 'Registry', keywords: ['registry config', 'service url'] }],
+            settings: [
+                {
+                    get label() {
+                        return translate('console-js.registry-connection', 'Registry connection');
+                    },
+                    section: 'Registry',
+                    keywords: ['registry config', 'service url'],
+                },
+            ],
         },
     ],
     maintenance: [
         {
-            title: 'Backups',
+            get title() {
+                return translate('console-js.backups', 'Backups');
+            },
             slug: 'backups',
             icon: 'database',
             priority: 10,
-            description: 'Database backups, their schedule and storage, and restore',
+            get description() {
+                return translate('console-js.database-backups-their-schedule-and-storage-and', 'Database backups, their schedule and storage, and restore');
+            },
             keywords: ['backup', 'restore', 'dump', 'mysql', 's3', 'retention', 'download', 'verify', 'maintenance mode'],
             settings: [
-                { label: 'Backup schedule', section: 'Schedule and storage', keywords: ['daily', 'frequency'] },
-                { label: 'Backup storage disk', section: 'Schedule and storage', keywords: ['s3', 'bucket'] },
-                { label: 'Backup retention', section: 'Schedule and storage', keywords: ['keep', 'prune'] },
-                { label: 'Download a backup', section: 'Runs', keywords: ['signed url'] },
-                { label: 'Restore a backup', section: 'Runs', keywords: ['rollback'] },
+                {
+                    get label() {
+                        return translate('console-js.backup-schedule', 'Backup schedule');
+                    },
+                    section: 'Schedule and storage',
+                    keywords: ['daily', 'frequency'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.backup-storage-disk', 'Backup storage disk');
+                    },
+                    section: 'Schedule and storage',
+                    keywords: ['s3', 'bucket'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.backup-retention', 'Backup retention');
+                    },
+                    section: 'Schedule and storage',
+                    keywords: ['keep', 'prune'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.download-a-backup', 'Download a backup');
+                    },
+                    section: 'Runs',
+                    keywords: ['signed url'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.restore-a-backup', 'Restore a backup');
+                    },
+                    section: 'Runs',
+                    keywords: ['rollback'],
+                },
             ],
         },
         {
-            title: 'Audit log',
+            get title() {
+                return translate('console-js.audit-log', 'Audit log');
+            },
             slug: 'audit-log',
             icon: 'file-lines',
             priority: 30,
-            description: 'Every admin action, with who, where and the change',
+            get description() {
+                return translate('console-js.every-admin-action-with-who-where-and', 'Every admin action, with who, where and the change');
+            },
             keywords: ['audit', 'history', 'who changed', 'activity', 'log'],
         },
         {
-            title: 'Data retention',
+            get title() {
+                return translate('console-js.data-retention', 'Data retention');
+            },
             slug: 'data-retention',
             icon: 'clock-rotate-left',
             priority: 40,
-            description: 'How long each log is kept before it is purged',
+            get description() {
+                return translate('console-js.how-long-each-log-is-kept-before', 'How long each log is kept before it is purged');
+            },
             keywords: ['retention', 'purge', 'logs', 'archive', 'days'],
             settings: [
-                { label: 'Audit log retention', section: 'Core', keywords: ['365 days'] },
-                { label: 'Archived organizations purge', section: 'Core', keywords: ['30 days'] },
+                {
+                    get label() {
+                        return translate('console-js.audit-log-retention', 'Audit log retention');
+                    },
+                    section: 'Core',
+                    keywords: ['365 days'],
+                },
+                {
+                    get label() {
+                        return translate('console-js.archived-organizations-purge', 'Archived organizations purge');
+                    },
+                    section: 'Core',
+                    keywords: ['30 days'],
+                },
             ],
         },
         {
-            title: 'Updates',
+            get title() {
+                return translate('console-js.updates', 'Updates');
+            },
             slug: 'updates',
             icon: 'rotate',
             priority: 50,
-            description: 'The version this instance runs and what is new',
+            get description() {
+                return translate('console-js.the-version-this-instance-runs-and-what', 'The version this instance runs and what is new');
+            },
             keywords: ['version', 'upgrade', 'release notes', 'changelog'],
         },
     ],

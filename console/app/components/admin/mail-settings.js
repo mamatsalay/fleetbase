@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const MAILERS = {
     smtp: 'SMTP',
@@ -25,7 +26,16 @@ const MAILER_FIELDS = {
         ['smtpPort', 'Port', { type: 'number' }],
         ['smtpUsername', 'Username'],
         ['smtpPassword', 'Password', { secret: true }],
-        ['smtpTimeout', 'Timeout', { type: 'number', sub: 'Seconds' }],
+        [
+            'smtpTimeout',
+            'Timeout',
+            {
+                type: 'number',
+                get sub() {
+                    return translate('console-js.seconds', 'Seconds');
+                },
+            },
+        ],
         ['smtpAuth_mode', 'Auth mode'],
     ],
     mailgun: [
@@ -154,7 +164,7 @@ export default class AdminMailSettingsComponent extends ConfigureMailComponent {
                 microsoftGraph: this.serializeMicrosoftGraphConfig(),
             });
             this.snapshot();
-            this.notifications.success('Mail configuration saved.');
+            this.notifications.success(translate('console-js.mail-configuration-saved', 'Mail configuration saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

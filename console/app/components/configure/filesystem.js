@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConfigureFilesystemComponent extends Component {
     @service fetch;
@@ -71,7 +72,7 @@ export default class ConfigureFilesystemComponent extends Component {
                 gcsBucket: this.gcsBucket,
             })
             .then(() => {
-                this.notifications.success('Filesystem configuration saved.');
+                this.notifications.success(translate('console-js.filesystem-configuration-saved', 'Filesystem configuration saved.'));
             })
             .finally(() => {
                 this.isLoading = false;

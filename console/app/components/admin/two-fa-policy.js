@@ -4,6 +4,7 @@ import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
 import getTwoFaMethods from '@fleetbase/console/utils/get-two-fa-methods';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * `Admin::TwoFaPolicy` — the system two-factor policy (`two-fa/config`): on or
@@ -46,7 +47,7 @@ export default class AdminTwoFaPolicyComponent extends Component {
     @task *save() {
         try {
             yield this.fetch.post('two-fa/config', { twoFaSettings: this.twoFaSettings });
-            this.notifications.success('Two-factor policy saved.');
+            this.notifications.success(translate('console-js.two-factor-policy-saved', 'Two-factor policy saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

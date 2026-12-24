@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { debug } from '@ember/debug';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConsoleSettingsIndexController extends Controller {
     /**
@@ -58,7 +59,7 @@ export default class ConsoleSettingsIndexController extends Controller {
 
         try {
             yield this.model.save();
-            this.notifications.success('Organization changes successfully saved.');
+            this.notifications.success(translate('console-js.organization-changes-successfully-saved', 'Organization changes successfully saved.'));
         } catch (error) {
             debug(`Unable to save organization settings : ${error.message}`);
         }

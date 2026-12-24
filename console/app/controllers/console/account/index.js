@@ -5,6 +5,7 @@ import { alias } from '@ember/object/computed';
 import { debug } from '@ember/debug';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConsoleAccountIndexController extends Controller {
     /**
@@ -83,7 +84,7 @@ export default class ConsoleAccountIndexController extends Controller {
 
         try {
             const user = yield this.user.save();
-            this.notifications.success('Profile changes saved.');
+            this.notifications.success(translate('console-js.profile-changes-saved', 'Profile changes saved.'));
             this.currentUser.set('user', user);
         } catch (error) {
             this.notifications.serverError(error);

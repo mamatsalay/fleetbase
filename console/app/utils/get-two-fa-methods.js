@@ -1,3 +1,4 @@
+import translate from '@fleetbase/ember-ui/utils/translate';
 /**
  * The 2FA methods a user can pick.
  *
@@ -10,15 +11,15 @@
  */
 export default function getTwoFaMethods({ includeAuthenticatorApp = false } = {}) {
     const methods = [
-        { key: 'sms', name: 'SMS', description: 'Receive a unique code via SMS' },
-        { key: 'email', name: 'Email', description: 'Receive a unique code via Email' },
+        { key: 'sms', name: 'SMS', description: translate('console-js.receive-a-unique-code-via-sms', 'Receive a unique code via SMS') },
+        { key: 'email', name: 'Email', description: translate('console-js.receive-a-unique-code-via-email', 'Receive a unique code via Email') },
     ];
 
     if (includeAuthenticatorApp) {
         methods.unshift({
             key: 'authenticator_app',
             name: 'Authenticator App',
-            description: 'Get codes from an app like Authy, 1Password, Microsoft Authenticator, or Google Authenticator',
+            description: translate('console-js.get-codes-from-an-app-like-authy', 'Get codes from an app like Authy, 1Password, Microsoft Authenticator, or Google Authenticator'),
             recommended: true,
         });
     }

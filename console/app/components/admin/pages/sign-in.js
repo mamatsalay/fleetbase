@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const DEFAULT_POLICY = {
     admin_two_fa_required: true,
@@ -77,9 +78,11 @@ export default class AdminPagesSignInComponent extends ConfigureOauthComponent {
                 parts.push(`secret ${secret[1].hint ?? '••••'}`);
             }
 
-            let status = enabled ? { tone: 'ok', label: 'On' } : { tone: 'neutral', label: values.client_id ? 'Off' : 'Not set up' };
+            let status = enabled
+                ? { tone: 'ok', label: translate('console-js.on', 'On') }
+                : { tone: 'neutral', label: values.client_id ? translate('console-js.off', 'Off') : translate('console-js.not-set-up', 'Not set up') };
             if (result) {
-                status = result.verified ? { tone: 'ok', label: 'Tested' } : { tone: 'critical', label: 'Failed' };
+                status = result.verified ? { tone: 'ok', label: translate('console-js.tested', 'Tested') } : { tone: 'critical', label: translate('console-js.failed', 'Failed') };
             }
 
             return {
@@ -87,7 +90,7 @@ export default class AdminPagesSignInComponent extends ConfigureOauthComponent {
                 enabled,
                 status,
                 result,
-                summary: parts.join(' · ') || 'No credentials yet',
+                summary: parts.join(' · ') || translate('console-js.no-credentials-yet', 'No credentials yet'),
                 canToggle: this.canToggleProvider(provider.id),
                 toggleNote: this.toggleHelp(provider),
             };
@@ -100,7 +103,7 @@ export default class AdminPagesSignInComponent extends ConfigureOauthComponent {
 
     get methodOptions() {
         return [
-            { value: 'email', label: 'Email', icon: 'envelope' },
+            { value: 'email', label: translate('console-js.email', 'Email'), icon: 'envelope' },
             { value: 'sms', label: 'SMS', icon: 'comment-sms' },
         ];
     }
@@ -108,7 +111,7 @@ export default class AdminPagesSignInComponent extends ConfigureOauthComponent {
     get impersonationSummary() {
         const imp = this.policy?.impersonation ?? DEFAULT_POLICY.impersonation;
         if (!imp.enabled) {
-            return 'Off · nobody can sign in as another user';
+            return translate('console-js.off-nobody-can-sign-in-as-another', 'Off · nobody can sign in as another user');
         }
         return [imp.reason_required ? 'Reason required' : 'No reason asked', `15 to ${imp.max_minutes ?? 60} min`, 'banner', imp.notify_user ? 'user told' : 'user not told', 'logged'].join(
             ' · '
@@ -117,7 +120,9 @@ export default class AdminPagesSignInComponent extends ConfigureOauthComponent {
 
     get adminTwoFaSub() {
         const required = (this.policy ?? DEFAULT_POLICY).admin_two_fa_required;
-        return required ? 'On · admins without 2FA lose admin pages after the grace period' : 'Off · admins choose for themselves';
+        return required
+            ? translate('console-js.on-admins-without-2fa-lose-admin-pages', 'On · admins without 2FA lose admin pages after the grace period')
+            : translate('console-js.off-admins-choose-for-themselves', 'Off · admins choose for themselves');
     }
 
     get sessionDays() {
@@ -143,7 +148,7 @@ export default class AdminPagesSignInComponent extends ConfigureOauthComponent {
                 }
             }
             if (current.enabled !== saved.enabled || current.allow_registration !== saved.allow_registration || current.auto_link !== saved.auto_link) {
-                changes.push({ area: 'oauth', label: 'Sign-in options' });
+                changes.push({ area: 'oauth', label: translate('console-js.sign-in-options', 'Sign-in options') });
             }
         }
 
@@ -219,7 +224,7 @@ export default class AdminPagesSignInComponent extends ConfigureOauthComponent {
                 this.policySaved = JSON.parse(JSON.stringify(policy));
                 saved.push('security policy');
             }
-            this.notifications.success(`Saved the ${saved.join(', ')}.`);
+            this.notifications.success(translate('console-js.saved-the-saved', 'Saved the {saved}.', { saved: saved.join(', ') }));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -296,6 +301,6 @@ export default class AdminPagesSignInComponent extends ConfigureOauthComponent {
 
     @action copy(value) {
         navigator.clipboard?.writeText(value ?? '');
-        this.notifications.success('Copied.');
+        this.notifications.success(translate('console-js.copied', 'Copied.'));
     }
 }

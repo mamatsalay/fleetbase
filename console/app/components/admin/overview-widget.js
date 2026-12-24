@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class AdminOverviewWidgetComponent extends Component {
     @service fetch;
@@ -15,15 +16,15 @@ export default class AdminOverviewWidgetComponent extends Component {
     }
 
     get title() {
-        return 'Admin Overview';
+        return translate('console-js.admin-overview', 'Admin Overview');
     }
 
     get items() {
         return [
-            { label: 'Users', value: this.metrics.usersTotal?.value ?? 0 },
-            { label: 'Organizations', value: this.metrics.organizationsTotal?.value ?? 0 },
-            { label: 'Active admins', value: this.metrics.activeAdmins?.value ?? 0 },
-            { label: 'Needs attention', value: this.metrics.organizationsAttention?.value ?? 0 },
+            { label: translate('console-js.users', 'Users'), value: this.metrics.usersTotal?.value ?? 0 },
+            { label: translate('console-js.organizations', 'Organizations'), value: this.metrics.organizationsTotal?.value ?? 0 },
+            { label: translate('console-js.active-admins', 'Active admins'), value: this.metrics.activeAdmins?.value ?? 0 },
+            { label: translate('console-js.needs-attention', 'Needs attention'), value: this.metrics.organizationsAttention?.value ?? 0 },
         ];
     }
 
@@ -43,7 +44,7 @@ export default class AdminOverviewWidgetComponent extends Component {
             };
             this.error = null;
         } catch (error) {
-            this.error = error?.message ?? 'Unable to load admin overview.';
+            this.error = error?.message ?? translate('console-js.unable-to-load-admin-overview', 'Unable to load admin overview.');
         }
     }
 }

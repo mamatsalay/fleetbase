@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const EMPTY_FORM = () => ({
     name: '',
@@ -139,11 +140,11 @@ export default class ConfigureOauthAppsComponent extends Component {
         try {
             if (this.editing) {
                 yield this.fetch.put(`oauth-server/apps/${this.editing.id}`, this.serialize());
-                this.notifications.success('App updated.');
+                this.notifications.success(translate('console-js.app-updated', 'App updated.'));
             } else {
                 const payload = yield this.fetch.post('oauth-server/apps', this.serialize());
                 this.revealedSecret = { app: payload.app, secret: payload.client_secret };
-                this.notifications.success('App registered.');
+                this.notifications.success(translate('console-js.app-registered', 'App registered.'));
             }
             this.form = null;
             this.editing = null;
@@ -155,9 +156,12 @@ export default class ConfigureOauthAppsComponent extends Component {
 
     @action confirmRotate(app) {
         this.modalsManager.confirm({
-            title: `Rotate the secret for ${app.name}?`,
-            body: 'The current secret stops working immediately. The app cannot get new tokens until it is updated with the new secret.',
-            acceptButtonText: 'Rotate secret',
+            title: translate('console-js.rotate-the-secret-for-app', 'Rotate the secret for {app}?', { app: app.name }),
+            body: translate(
+                'console-js.the-current-secret-stops-working-immediately-the',
+                'The current secret stops working immediately. The app cannot get new tokens until it is updated with the new secret.'
+            ),
+            acceptButtonText: translate('console-js.rotate-secret', 'Rotate secret'),
             acceptButtonScheme: 'danger',
             confirm: async (modal) => {
                 modal.startLoading();
@@ -175,11 +179,16 @@ export default class ConfigureOauthAppsComponent extends Component {
     @action confirmToggle(app) {
         const disabling = !app.disabled_at;
         this.modalsManager.confirm({
-            title: disabling ? `Turn off ${app.name}?` : `Turn ${app.name} back on?`,
+            title: disabling
+                ? translate('console-js.turn-off-app', 'Turn off {app}?', { app: app.name })
+                : translate('console-js.turn-app-back-on', 'Turn {app} back on?', { app: app.name }),
             body: disabling
-                ? 'Everyone signed in through this app is signed out, and every access it holds is revoked. Turning it back on does not restore them; users authorize it again.'
-                : 'People can authorize the app again.',
-            acceptButtonText: disabling ? 'Turn off' : 'Turn on',
+                ? translate(
+                      'console-js.everyone-signed-in-through-this-app-is',
+                      'Everyone signed in through this app is signed out, and every access it holds is revoked. Turning it back on does not restore them; users authorize it again.'
+                  )
+                : translate('console-js.people-can-authorize-the-app-again', 'People can authorize the app again.'),
+            acceptButtonText: disabling ? translate('console-js.turn-off', 'Turn off') : translate('console-js.turn-on', 'Turn on'),
             acceptButtonScheme: disabling ? 'danger' : 'primary',
             confirm: async (modal) => {
                 modal.startLoading();
@@ -214,7 +223,7 @@ export default class ConfigureOauthAppsComponent extends Component {
         try {
             yield this.fetch.delete(`oauth-server/grants/${grant.id}`);
             this.grants = this.grants.filter((item) => item.id !== grant.id);
-            this.notifications.success('Access revoked.');
+            this.notifications.success(translate('console-js.access-revoked', 'Access revoked.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

@@ -1,6 +1,7 @@
 import AdminRateLimitsComponent from './rate-limits';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Security › Traffic and abuse › Rate limits (TA1): the default limit and the
@@ -40,7 +41,7 @@ export default class AdminRateLimitSettingsComponent extends AdminRateLimitsComp
     }
 
     get windowLabel() {
-        return Number(this.decayMinutes) === 1 ? 'min' : `${this.decayMinutes} min`;
+        return Number(this.decayMinutes) === 1 ? 'min' : translate('console-js.decayminutes-min', '{decayMinutes} min', { decayMinutes: this.decayMinutes });
     }
 
     get changes() {

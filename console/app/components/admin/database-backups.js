@@ -3,14 +3,40 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** How often a backup can be scheduled. */
 export const FREQUENCIES = [
-    { value: 'hourly', label: 'Every hour' },
-    { value: 'every_six_hours', label: 'Every 6 hours' },
-    { value: 'every_twelve_hours', label: 'Every 12 hours' },
-    { value: 'daily', label: 'Daily' },
-    { value: 'weekly', label: 'Weekly' },
+    {
+        value: 'hourly',
+        get label() {
+            return translate('console-js.every-hour', 'Every hour');
+        },
+    },
+    {
+        value: 'every_six_hours',
+        get label() {
+            return translate('console-js.every-6-hours', 'Every 6 hours');
+        },
+    },
+    {
+        value: 'every_twelve_hours',
+        get label() {
+            return translate('console-js.every-12-hours', 'Every 12 hours');
+        },
+    },
+    {
+        value: 'daily',
+        get label() {
+            return translate('console-js.daily', 'Daily');
+        },
+    },
+    {
+        value: 'weekly',
+        get label() {
+            return translate('console-js.weekly', 'Weekly');
+        },
+    },
 ];
 
 /** Days of the week, 0 = Sunday. Values are strings because that is what a <select> reports. */
@@ -57,7 +83,7 @@ export function formatDuration(ms) {
         return '—';
     }
     if (ms < 1000) {
-        return `${ms} ms`;
+        return translate('console-js.ms-ms', '{ms} ms', { ms });
     }
     if (ms < 60000) {
         return `${Math.round(ms / 100) / 10} s`;
@@ -124,14 +150,14 @@ export default class AdminDatabaseBackupsComponent extends Component {
     dayOptions = DAYS_OF_WEEK;
 
     runColumns = [
-        { label: 'Started', valuePath: 'startedLabel', cellComponent: 'admin/table/cell/date-time', width: '190px', resizable: true },
-        { label: 'Database', valuePath: 'databaseLabel', width: '160px', resizable: true },
-        { label: 'Trigger', valuePath: 'triggerLabel', width: '100px' },
-        { label: 'Status', valuePath: 'status', cellComponent: 'table/cell/status', width: '120px' },
-        { label: 'Size', valuePath: 'sizeLabel', width: '100px' },
-        { label: 'Duration', valuePath: 'durationLabel', width: '100px' },
-        { label: 'Error', valuePath: 'errorPreview', cellComponent: 'admin/table/cell/backup-error', width: '260px', resizable: true },
-        { label: 'Pruned', valuePath: 'isPruned', cellComponent: 'admin/table/cell/backup-pruned', width: '90px' },
+        { label: translate('console-js.started', 'Started'), valuePath: 'startedLabel', cellComponent: 'admin/table/cell/date-time', width: '190px', resizable: true },
+        { label: translate('console-js.database', 'Database'), valuePath: 'databaseLabel', width: '160px', resizable: true },
+        { label: translate('console-js.trigger', 'Trigger'), valuePath: 'triggerLabel', width: '100px' },
+        { label: translate('console-js.status', 'Status'), valuePath: 'status', cellComponent: 'table/cell/status', width: '120px' },
+        { label: translate('console-js.size', 'Size'), valuePath: 'sizeLabel', width: '100px' },
+        { label: translate('console-js.duration', 'Duration'), valuePath: 'durationLabel', width: '100px' },
+        { label: translate('console-js.error', 'Error'), valuePath: 'errorPreview', cellComponent: 'admin/table/cell/backup-error', width: '260px', resizable: true },
+        { label: translate('console-js.pruned', 'Pruned'), valuePath: 'isPruned', cellComponent: 'admin/table/cell/backup-pruned', width: '90px' },
     ];
 
     constructor() {
@@ -229,7 +255,7 @@ export default class AdminDatabaseBackupsComponent extends Component {
         try {
             const response = yield this.fetch.post('database-backups/settings', this.payload());
             this.apply(response);
-            this.notifications.success('Database backup settings saved.');
+            this.notifications.success(translate('console-js.database-backup-settings-saved', 'Database backup settings saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -239,7 +265,7 @@ export default class AdminDatabaseBackupsComponent extends Component {
         try {
             const response = yield this.fetch.delete('database-backups/settings');
             this.apply(response);
-            this.notifications.success('Database backups reset to the environment defaults.');
+            this.notifications.success(translate('console-js.database-backups-reset-to-the-environment-defaul', 'Database backups reset to the environment defaults.'));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -264,7 +290,7 @@ export default class AdminDatabaseBackupsComponent extends Component {
     @task *runNow() {
         try {
             yield this.fetch.post('database-backups/run', {});
-            this.notifications.success('Backup queued. It runs in the background; use Refresh to follow its progress.');
+            this.notifications.success(translate('console-js.backup-queued-it-runs-in-the-background', 'Backup queued. It runs in the background; use Refresh to follow its progress.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

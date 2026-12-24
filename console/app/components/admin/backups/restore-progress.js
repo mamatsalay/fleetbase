@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task, timeout } from 'ember-concurrency';
 import { formatWhen, formatDuration, toDate } from '../../../utils/admin/operations';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** How often a running restore is asked for its steps. */
 export const POLL_MS = 2000;
@@ -63,19 +64,19 @@ export default class AdminBackupsRestoreProgressComponent extends Component {
             let pill;
             switch (step.status) {
                 case 'done':
-                    pill = { tone: 'ok', label: took && finished - started >= 1000 ? `Done · ${took}` : 'Done' };
+                    pill = { tone: 'ok', label: took && finished - started >= 1000 ? translate('console-js.done-took', 'Done · {took}', { took }) : translate('console-js.done', 'Done') };
                     break;
                 case 'running':
-                    pill = { tone: 'info', label: step.message && /^\d+%$/.test(step.message) ? step.message : 'Running' };
+                    pill = { tone: 'info', label: step.message && /^\d+%$/.test(step.message) ? step.message : translate('console-js.running', 'Running') };
                     break;
                 case 'failed':
-                    pill = { tone: 'crit', label: 'Failed' };
+                    pill = { tone: 'crit', label: translate('console-js.failed', 'Failed') };
                     break;
                 case 'skipped':
-                    pill = { tone: 'neutral', label: 'Skipped' };
+                    pill = { tone: 'neutral', label: translate('console-js.skipped', 'Skipped') };
                     break;
                 default:
-                    pill = { tone: 'neutral', label: 'Waiting', dot: false };
+                    pill = { tone: 'neutral', label: translate('console-js.waiting', 'Waiting'), dot: false };
             }
             return { key: step.key, title: step.title ?? STEP_TITLES[step.key] ?? step.key, message: step.message, pill: { dot: true, ...pill } };
         });
@@ -97,7 +98,9 @@ export default class AdminBackupsRestoreProgressComponent extends Component {
 
     get safetyLabel() {
         const run = this.safetyRun;
-        return run?.started_at ? `Restore the fresh backup (${formatWhen(run.started_at, { utc: true })})` : 'Restore the fresh backup';
+        return run?.started_at
+            ? translate('console-js.restore-the-fresh-backup-formatwhen', 'Restore the fresh backup ({formatWhen})', { formatWhen: formatWhen(run.started_at, { utc: true }) })
+            : translate('console-js.restore-the-fresh-backup', 'Restore the fresh backup');
     }
 
     @task *poll() {
@@ -109,7 +112,7 @@ export default class AdminBackupsRestoreProgressComponent extends Component {
                 this.pollError = null;
             } catch (error) {
                 // Maintenance mode can answer 503 for a moment; keep asking.
-                this.pollError = error?.message ?? 'The restore did not answer; still trying.';
+                this.pollError = error?.message ?? translate('console-js.the-restore-did-not-answer-still-trying', 'The restore did not answer; still trying.');
             }
         }
     }

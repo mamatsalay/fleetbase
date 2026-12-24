@@ -1,4 +1,5 @@
 import { format, isValid, parseISO } from 'date-fns';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 function toDate(value) {
     if (!value) return null;
@@ -28,19 +29,23 @@ export default function organizationStatus(organization) {
 
     if (status === 'archived') {
         const purgeAt = toDate(read(organization, 'purge_at') ?? options.purge_at);
-        return { key: 'archived', label: purgeAt ? `Archived · purge ${day(purgeAt)}` : 'Archived', tone: 'neutral' };
+        return {
+            key: 'archived',
+            label: purgeAt ? translate('console-js.archived-purge-day', 'Archived · purge {day}', { day: day(purgeAt) }) : translate('console-js.archived', 'Archived'),
+            tone: 'neutral',
+        };
     }
     if (status === 'suspended') {
-        return { key: 'suspended', label: 'Suspended', tone: 'critical' };
+        return { key: 'suspended', label: translate('console-js.suspended', 'Suspended'), tone: 'critical' };
     }
     if (status === 'disabled' || status === 'inactive') {
-        return { key: status, label: status === 'disabled' ? 'Disabled' : 'Inactive', tone: 'neutral' };
+        return { key: status, label: status === 'disabled' ? translate('console-js.disabled', 'Disabled') : translate('console-js.inactive', 'Inactive'), tone: 'neutral' };
     }
     if (deletionAt) {
-        return { key: 'deletion_due', label: 'Deletion due', tone: 'warn', date: deletionAt, dateLabel: `Deletion due ${day(deletionAt)}` };
+        return { key: 'deletion_due', label: translate('console-js.deletion-due', 'Deletion due'), tone: 'warn', date: deletionAt, dateLabel: `Deletion due ${day(deletionAt)}` };
     }
     if (read(organization, 'onboarding_completed') === false) {
-        return { key: 'onboarding', label: 'Onboarding', tone: 'warn' };
+        return { key: 'onboarding', label: translate('console-js.onboarding', 'Onboarding'), tone: 'warn' };
     }
-    return { key: 'active', label: 'Active', tone: 'ok' };
+    return { key: 'active', label: translate('console-js.active', 'Active'), tone: 'ok' };
 }

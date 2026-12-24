@@ -1,6 +1,7 @@
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConsoleAdminOrganizationsDetailsIndexController extends Controller {
     @service router;
@@ -37,12 +38,12 @@ export default class ConsoleAdminOrganizationsDetailsIndexController extends Con
         const usage = this.model?.usage;
 
         return [
-            { key: 'users_count', label: 'Organization users' },
-            { key: 'drivers_count', label: 'Drivers' },
-            { key: 'customers_count', label: 'Customers' },
-            { key: 'orders_count', label: 'Orders' },
-            { key: 'api_requests_count', label: 'API calls' },
-            { key: 'webhook_callbacks_count', label: 'Webhook callbacks' },
+            { key: 'users_count', label: translate('console-js.organization-users', 'Organization users') },
+            { key: 'drivers_count', label: translate('console-js.drivers', 'Drivers') },
+            { key: 'customers_count', label: translate('console-js.customers', 'Customers') },
+            { key: 'orders_count', label: translate('console-js.orders', 'Orders') },
+            { key: 'api_requests_count', label: translate('console-js.api-calls', 'API calls') },
+            { key: 'webhook_callbacks_count', label: translate('console-js.webhook-callbacks', 'Webhook callbacks') },
         ].map((row) => ({ ...row, value: usage?.[row.key] ?? null }));
     }
 

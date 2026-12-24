@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { formatWhen, describeCron, taskState, newestStart, heartbeatStatus } from '../../../utils/admin/operations';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const ORDER = { failed: 0, stale: 1, running: 2, never: 3, ok: 4 };
 
@@ -23,7 +24,7 @@ export default class AdminJobsScheduleComponent extends Component {
     }
 
     get runNote() {
-        return this.canRun ? 'Run this task now, outside its schedule' : this.adminCapabilities.note('schedule_run');
+        return this.canRun ? translate('console-js.run-this-task-now-outside-its-schedule', 'Run this task now, outside its schedule') : this.adminCapabilities.note('schedule_run');
     }
 
     get rows() {
@@ -61,7 +62,7 @@ export default class AdminJobsScheduleComponent extends Component {
         try {
             yield this.fetch.post(`schedule-monitor/${row.id}/run`, {});
             this.started = { ...this.started, [row.id]: true };
-            this.notifications.success(`Started ${row.name}. Its run shows in the logs when it finishes.`);
+            this.notifications.success(translate('console-js.started-row-its-run-shows-in-the', 'Started {row}. Its run shows in the logs when it finishes.', { row: row.name }));
         } catch (error) {
             this.notifications.serverError(error);
         }

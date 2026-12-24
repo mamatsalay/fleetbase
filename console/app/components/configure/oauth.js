@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Administrator configuration for OAuth sign-in providers.
@@ -127,7 +128,9 @@ export default class ConfigureOauthComponent extends Component {
             return null;
         }
 
-        return `Run "Check configuration" to confirm ${provider.label} accepts these credentials before offering it.`;
+        return translate('console-js.run-check-configuration-to-confirm-provider-acce', 'Run "Check configuration" to confirm {provider} accepts these credentials before offering it.', {
+            provider: provider.label,
+        });
     }
 
     @action updateField(providerId, field, event) {
@@ -243,7 +246,7 @@ export default class ConfigureOauthComponent extends Component {
             const payload = yield this.fetch.post('settings/oauth-config', this.serialize());
             this.applyConfig(payload);
             this.testResults = {};
-            this.notifications.success('OAuth configuration saved.');
+            this.notifications.success(translate('console-js.oauth-configuration-saved', 'OAuth configuration saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

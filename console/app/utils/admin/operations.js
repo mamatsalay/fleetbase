@@ -1,4 +1,5 @@
 import { format, isValid, parseISO, formatDistanceStrict } from 'date-fns';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Shared by the System admin's operations pages: Overview (OV1), Backups (MA1,
@@ -83,7 +84,7 @@ export function formatDuration(ms) {
         return '—';
     }
     if (ms < 1000) {
-        return `${ms} ms`;
+        return translate('console-js.ms-ms', '{ms} ms', { ms });
     }
     if (ms < 60000) {
         return `${Math.round(ms / 100) / 10} s`;
@@ -131,7 +132,7 @@ export function describeCron(expression) {
             return { label: 'hourly', intervalMs: HOUR };
         }
         if (minutes) {
-            return { label: `${minutes.length} times an hour`, intervalMs: HOUR };
+            return { label: translate('console-js.count-times-an-hour', '{count} times an hour', { count: minutes.length }), intervalMs: HOUR };
         }
     }
 
@@ -178,10 +179,10 @@ export function taskState(task, now = Date.now()) {
     const failed = toDate(task?.last_failed_at);
 
     if (failed && (!finished || failed > finished)) {
-        return { id: 'failed', label: 'Failed', tone: 'crit' };
+        return { id: 'failed', label: translate('console-js.failed', 'Failed'), tone: 'crit' };
     }
     if (!started) {
-        return { id: 'never', label: 'Never run', tone: 'neutral' };
+        return { id: 'never', label: translate('console-js.never-run', 'Never run'), tone: 'neutral' };
     }
 
     let stale = task?.is_stale;
@@ -191,10 +192,10 @@ export function taskState(task, now = Date.now()) {
         stale = intervalMs ? now - started.getTime() > intervalMs + grace : false;
     }
     if (stale) {
-        return { id: 'stale', label: 'Stale', tone: 'crit' };
+        return { id: 'stale', label: translate('console-js.stale', 'Stale'), tone: 'crit' };
     }
     if (!finished || started > finished) {
-        return { id: 'running', label: 'Running', tone: 'info' };
+        return { id: 'running', label: translate('console-js.running', 'Running'), tone: 'info' };
     }
     return { id: 'ok', label: 'OK', tone: 'ok' };
 }

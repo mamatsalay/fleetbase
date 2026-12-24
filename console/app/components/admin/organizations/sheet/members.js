@@ -3,13 +3,39 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task, timeout } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export const MEMBER_VIEWS = [
-    { id: 'all', label: 'All' },
-    { id: 'staff', label: 'Staff' },
-    { id: 'customers', label: 'Customers' },
-    { id: 'unverified', label: 'Unverified' },
-    { id: 'suspended', label: 'Suspended' },
+    {
+        id: 'all',
+        get label() {
+            return translate('console-js.all', 'All');
+        },
+    },
+    {
+        id: 'staff',
+        get label() {
+            return translate('console-js.staff', 'Staff');
+        },
+    },
+    {
+        id: 'customers',
+        get label() {
+            return translate('console-js.customers', 'Customers');
+        },
+    },
+    {
+        id: 'unverified',
+        get label() {
+            return translate('console-js.unverified', 'Unverified');
+        },
+    },
+    {
+        id: 'suspended',
+        get label() {
+            return translate('console-js.suspended', 'Suspended');
+        },
+    },
 ];
 
 function isCustomer(user) {
@@ -19,9 +45,9 @@ function isCustomer(user) {
 /** What a member's status reads as: null is "Not activated", not "Pending". */
 export function memberStatus(user) {
     const status = user?.status ?? null;
-    if (status === 'active') return { label: 'Active', tone: 'ok' };
-    if (status === 'suspended' || status === 'inactive') return { label: 'Suspended', tone: 'critical' };
-    return { label: 'Not activated', tone: 'neutral' };
+    if (status === 'active') return { label: translate('console-js.active', 'Active'), tone: 'ok' };
+    if (status === 'suspended' || status === 'inactive') return { label: translate('console-js.suspended', 'Suspended'), tone: 'critical' };
+    return { label: translate('console-js.not-activated', 'Not activated'), tone: 'neutral' };
 }
 
 /**
@@ -76,7 +102,7 @@ export default class AdminOrganizationsSheetMembersComponent extends Component {
             staff: rows.filter((row) => !row.isCustomer).length,
             customers: rows.filter((row) => row.isCustomer).length,
             unverified: rows.filter((row) => !row.emailVerified).length,
-            suspended: rows.filter((row) => row.status.label === 'Suspended').length,
+            suspended: rows.filter((row) => row.status.tone === 'critical').length,
         };
     }
 
@@ -90,7 +116,7 @@ export default class AdminOrganizationsSheetMembersComponent extends Component {
             if (this.view === 'staff' && row.isCustomer) return false;
             if (this.view === 'customers' && !row.isCustomer) return false;
             if (this.view === 'unverified' && row.emailVerified) return false;
-            if (this.view === 'suspended' && row.status.label !== 'Suspended') return false;
+            if (this.view === 'suspended' && row.status.tone !== 'critical') return false;
             return !query || `${row.name} ${row.user.email ?? ''} ${row.user.phone ?? ''}`.toLowerCase().includes(query);
         });
     }

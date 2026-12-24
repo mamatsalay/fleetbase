@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Sets up, removes, or issues new recovery codes for the current user's authenticator app.
@@ -49,7 +50,7 @@ export default class ModalsAuthenticatorAppComponent extends Component {
         };
 
         this.options.title = titles[this.mode];
-        this.options.acceptButtonText = this.mode === 'disable' ? 'Remove authenticator app' : 'Continue';
+        this.options.acceptButtonText = this.mode === 'disable' ? translate('console-js.remove-authenticator-app', 'Remove authenticator app') : 'Continue';
         this.options.acceptButtonScheme = this.mode === 'disable' ? 'danger' : 'primary';
         this.options.keepOpen = true;
         this.options.confirm = (modal, done) => this.next.perform(modal, done);
@@ -94,7 +95,7 @@ export default class ModalsAuthenticatorAppComponent extends Component {
         if (this.mode === 'disable') {
             const response = await this.fetch.post('users/two-fa/authenticator/disable', { password });
             this.markChanged(response);
-            this.notifications.success('Authenticator app removed.');
+            this.notifications.success(translate('console-js.authenticator-app-removed', 'Authenticator app removed.'));
             return this.close(done);
         }
 
@@ -128,9 +129,9 @@ export default class ModalsAuthenticatorAppComponent extends Component {
     @action async copyRecoveryCodes() {
         try {
             await navigator.clipboard.writeText(this.recoveryCodes.join('\n'));
-            this.notifications.success('Recovery codes copied.');
+            this.notifications.success(translate('console-js.recovery-codes-copied', 'Recovery codes copied.'));
         } catch {
-            this.notifications.error('Could not copy. Select the codes and copy them instead.');
+            this.notifications.error(translate('console-js.could-not-copy-select-the-codes-and', 'Could not copy. Select the codes and copy them instead.'));
         }
     }
 

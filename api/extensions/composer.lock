@@ -12,7 +12,7 @@
             "dist": {
                 "type": "path",
                 "url": "core-platform",
-                "reference": "8795efb1405299ab30322ed026ebae5a968c1f06"
+                "reference": "886a6cc13daf9c842c41ac3d8fc7355c2b3b6f8e"
             },
             "require": {
                 "php": ">=8.2 <8.5"
@@ -339,7 +339,7 @@
                 "fleetbase/core-api": "2.1.1.0",
                 "fleetbase/countries": "0.9.1.0",
                 "fleetbase/customer-portal-api": "0.2.0.0",
-                "fleetbase/fleetops-api": "0.8.1.4",
+                "fleetbase/fleetops-api": "0.8.1.5",
                 "fleetbase/laravel-mysql-spatial": "2.0.0.0",
                 "fleetbase/ledger-api": "0.2.0.0",
                 "fleetbase/twilio": "6.0.0.0",

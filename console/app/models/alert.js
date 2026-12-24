@@ -1,6 +1,7 @@
 import Model, { attr, belongsTo } from '@ember-data/model';
 import { computed } from '@ember/object';
 import { format, formatDistanceToNow, differenceInMinutes } from 'date-fns';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class AlertModel extends Model {
     /** @attributes */
@@ -46,7 +47,7 @@ export default class AlertModel extends Model {
     }
 
     @computed('acknowledged_at') get acknowledgedAt() {
-        if (!this.acknowledged_at) return 'Not acknowledged';
+        if (!this.acknowledged_at) return translate('console-js.not-acknowledged', 'Not acknowledged');
         return format(this.acknowledged_at, 'yyyy-MM-dd HH:mm');
     }
 
@@ -56,7 +57,7 @@ export default class AlertModel extends Model {
     }
 
     @computed('resolved_at') get resolvedAt() {
-        if (!this.resolved_at) return 'Not resolved';
+        if (!this.resolved_at) return translate('console-js.not-resolved', 'Not resolved');
         return format(this.resolved_at, 'yyyy-MM-dd HH:mm');
     }
 

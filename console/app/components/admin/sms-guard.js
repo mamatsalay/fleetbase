@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * A comma separated field as a list of trimmed, non-empty entries.
@@ -99,7 +100,7 @@ export default class AdminSmsGuardComponent extends Component {
 
     overrideColumns = [
         {
-            label: 'Organization',
+            label: translate('console-js.organization', 'Organization'),
             valuePath: 'organization',
             cellComponent: 'table/cell/identity',
             resourceType: 'company',
@@ -111,9 +112,15 @@ export default class AdminSmsGuardComponent extends Component {
             width: '220px',
             resizable: true,
         },
-        { label: 'Unlimited', valuePath: 'unlimited', cellComponent: 'admin/table/cell/override-unlimited', onToggle: this.updateOverride, width: '100px' },
         {
-            label: 'Messages / day',
+            label: translate('console-js.unlimited', 'Unlimited'),
+            valuePath: 'unlimited',
+            cellComponent: 'admin/table/cell/override-unlimited',
+            onToggle: this.updateOverride,
+            width: '100px',
+        },
+        {
+            label: translate('console-js.messages-day', 'Messages / day'),
             valuePath: 'per_day',
             cellComponent: 'admin/table/cell/override-input',
             inputType: 'number',
@@ -122,22 +129,22 @@ export default class AdminSmsGuardComponent extends Component {
             width: '130px',
         },
         {
-            label: 'Allowed countries',
+            label: translate('console-js.allowed-countries', 'Allowed countries'),
             valuePath: 'allowed_countries',
             cellComponent: 'admin/table/cell/override-input',
             inputType: 'text',
             inputKey: 'allowed_countries',
-            placeholder: 'Any; or e.g. GB, FR',
+            placeholder: translate('console-js.any-or-e-g-gb-fr', 'Any; or e.g. GB, FR'),
             onInput: this.updateOverrideInput,
             width: '160px',
         },
         {
-            label: 'Note',
+            label: translate('console-js.note', 'Note'),
             valuePath: 'note',
             cellComponent: 'admin/table/cell/override-input',
             inputType: 'text',
             inputKey: 'note',
-            placeholder: 'Why this exception exists',
+            placeholder: translate('console-js.why-this-exception-exists', 'Why this exception exists'),
             onInput: this.updateOverrideInput,
             width: '220px',
             resizable: true,
@@ -154,17 +161,17 @@ export default class AdminSmsGuardComponent extends Component {
             sticky: 'right',
             width: 60,
             actions: [
-                { label: 'View organization', icon: 'building', fn: (override) => this.openOrganization(override.organization) },
-                { label: 'Remove exception', icon: 'trash', fn: (override) => this.removeOverride(override) },
+                { label: translate('console-js.view-organization', 'View organization'), icon: 'building', fn: (override) => this.openOrganization(override.organization) },
+                { label: translate('console-js.remove-exception', 'Remove exception'), icon: 'trash', fn: (override) => this.removeOverride(override) },
             ],
         },
     ];
 
     pauseColumns = [
-        { label: 'Scope', valuePath: 'label', width: '220px', resizable: true },
-        { label: 'Reason', valuePath: 'reason', width: '240px', resizable: true },
-        { label: 'Until', valuePath: 'untilLabel', width: '180px' },
-        { label: 'Automatic', valuePath: 'autoLabel', width: '100px' },
+        { label: translate('console-js.scope', 'Scope'), valuePath: 'label', width: '220px', resizable: true },
+        { label: translate('console-js.reason', 'Reason'), valuePath: 'reason', width: '240px', resizable: true },
+        { label: translate('console-js.until', 'Until'), valuePath: 'untilLabel', width: '180px' },
+        { label: translate('console-js.automatic', 'Automatic'), valuePath: 'autoLabel', width: '100px' },
         {
             label: '',
             cellComponent: 'table/cell/dropdown',
@@ -176,13 +183,13 @@ export default class AdminSmsGuardComponent extends Component {
             wrapperClass: 'flex items-center justify-end mx-2',
             sticky: 'right',
             width: 60,
-            actions: [{ label: 'Lift pause', icon: 'play', fn: (pause) => this.unpause.perform(pause.scope) }],
+            actions: [{ label: translate('console-js.lift-pause', 'Lift pause'), icon: 'play', fn: (pause) => this.unpause.perform(pause.scope) }],
         },
     ];
 
     usageColumns = [
         {
-            label: 'Organization',
+            label: translate('console-js.organization', 'Organization'),
             valuePath: 'organization',
             cellComponent: 'table/cell/identity',
             resourceType: 'company',
@@ -194,13 +201,13 @@ export default class AdminSmsGuardComponent extends Component {
             width: '220px',
             resizable: true,
         },
-        { label: 'Sent', valuePath: 'sent', width: '80px' },
-        { label: 'Failed', valuePath: 'failed', width: '80px' },
-        { label: 'Blocked', valuePath: 'blocked', width: '90px' },
-        { label: 'Numbers', valuePath: 'destinations', width: '90px' },
-        { label: 'Daily budget', valuePath: 'budgetLabel', width: '110px' },
-        { label: 'Paused', valuePath: 'pausedLabel', width: '80px' },
-        { label: 'Last send', valuePath: 'last_send_at', cellComponent: 'admin/table/cell/date-time', width: '170px' },
+        { label: translate('console-js.sent', 'Sent'), valuePath: 'sent', width: '80px' },
+        { label: translate('console-js.failed', 'Failed'), valuePath: 'failed', width: '80px' },
+        { label: translate('console-js.blocked', 'Blocked'), valuePath: 'blocked', width: '90px' },
+        { label: translate('console-js.numbers', 'Numbers'), valuePath: 'destinations', width: '90px' },
+        { label: translate('console-js.daily-budget', 'Daily budget'), valuePath: 'budgetLabel', width: '110px' },
+        { label: translate('console-js.paused', 'Paused'), valuePath: 'pausedLabel', width: '80px' },
+        { label: translate('console-js.last-send', 'Last send'), valuePath: 'last_send_at', cellComponent: 'admin/table/cell/date-time', width: '170px' },
     ];
 
     constructor() {
@@ -255,7 +262,7 @@ export default class AdminSmsGuardComponent extends Component {
         try {
             const response = yield this.fetch.post('sms-guard/settings', this.payload());
             this.apply(response);
-            this.notifications.success('SMS guard settings saved.');
+            this.notifications.success(translate('console-js.sms-guard-settings-saved', 'SMS guard settings saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -265,7 +272,7 @@ export default class AdminSmsGuardComponent extends Component {
         try {
             const response = yield this.fetch.delete('sms-guard/settings');
             this.apply(response);
-            this.notifications.success('SMS guard reset to the environment defaults.');
+            this.notifications.success(translate('console-js.sms-guard-reset-to-the-environment-defaults', 'SMS guard reset to the environment defaults.'));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -286,7 +293,7 @@ export default class AdminSmsGuardComponent extends Component {
             this.pauses = this.pauseRows(response?.pauses);
             this.pauseTarget = null;
             this.pauseReason = '';
-            this.notifications.success('SMS paused.');
+            this.notifications.success(translate('console-js.sms-paused', 'SMS paused.'));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -296,7 +303,7 @@ export default class AdminSmsGuardComponent extends Component {
         try {
             const response = yield this.fetch.delete(`sms-guard/pauses/${encodeURIComponent(scope)}`);
             this.pauses = this.pauseRows(response?.pauses);
-            this.notifications.success('SMS resumed.');
+            this.notifications.success(translate('console-js.sms-resumed', 'SMS resumed.'));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -377,7 +384,7 @@ export default class AdminSmsGuardComponent extends Component {
     pauseRows(pauses = []) {
         return (pauses ?? []).map((pause) => ({
             ...pause,
-            label: pause.platform ? 'Whole platform' : (pause.company_name ?? pause.scope),
+            label: pause.platform ? translate('console-js.whole-platform', 'Whole platform') : (pause.company_name ?? pause.scope),
             untilLabel: pause.until_iso ?? 'until lifted by an administrator',
             autoLabel: pause.auto ? 'yes' : 'no',
         }));

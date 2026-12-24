@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * One organization override. Edited in place — its fields are tracked — so typing in the
@@ -51,7 +52,7 @@ export default class AdminRateLimitsComponent extends Component {
 
     overrideColumns = [
         {
-            label: 'Organization',
+            label: translate('console-js.organization', 'Organization'),
             valuePath: 'organization',
             cellComponent: 'table/cell/identity',
             resourceType: 'company',
@@ -63,9 +64,15 @@ export default class AdminRateLimitsComponent extends Component {
             width: '240px',
             resizable: true,
         },
-        { label: 'Unlimited', valuePath: 'unlimited', cellComponent: 'admin/table/cell/override-unlimited', onToggle: this.updateOverride, width: '100px' },
         {
-            label: 'Requests / window',
+            label: translate('console-js.unlimited', 'Unlimited'),
+            valuePath: 'unlimited',
+            cellComponent: 'admin/table/cell/override-unlimited',
+            onToggle: this.updateOverride,
+            width: '100px',
+        },
+        {
+            label: translate('console-js.requests-window', 'Requests / window'),
             valuePath: 'max_attempts',
             cellComponent: 'admin/table/cell/override-input',
             inputType: 'number',
@@ -74,12 +81,12 @@ export default class AdminRateLimitsComponent extends Component {
             width: '150px',
         },
         {
-            label: 'Note',
+            label: translate('console-js.note', 'Note'),
             valuePath: 'note',
             cellComponent: 'admin/table/cell/override-input',
             inputType: 'text',
             inputKey: 'note',
-            placeholder: 'Why this override exists',
+            placeholder: translate('console-js.why-this-override-exists', 'Why this override exists'),
             onInput: this.updateOverrideInput,
             width: '260px',
             resizable: true,
@@ -96,8 +103,8 @@ export default class AdminRateLimitsComponent extends Component {
             sticky: 'right',
             width: 60,
             actions: [
-                { label: 'View organization', icon: 'building', fn: (override) => this.openOrganization(override.organization) },
-                { label: 'Remove override', icon: 'trash', fn: (override) => this.removeOverride(override) },
+                { label: translate('console-js.view-organization', 'View organization'), icon: 'building', fn: (override) => this.openOrganization(override.organization) },
+                { label: translate('console-js.remove-override', 'Remove override'), icon: 'trash', fn: (override) => this.removeOverride(override) },
             ],
         },
     ];
@@ -136,7 +143,7 @@ export default class AdminRateLimitsComponent extends Component {
         try {
             const response = yield this.fetch.post('rate-limits/settings', this.payload());
             this.apply(response);
-            this.notifications.success('Rate limit settings saved.');
+            this.notifications.success(translate('console-js.rate-limit-settings-saved', 'Rate limit settings saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -146,7 +153,7 @@ export default class AdminRateLimitsComponent extends Component {
         try {
             const response = yield this.fetch.delete('rate-limits/settings');
             this.apply(response);
-            this.notifications.success('Rate limits reset to the environment defaults.');
+            this.notifications.success(translate('console-js.rate-limits-reset-to-the-environment-defaults', 'Rate limits reset to the environment defaults.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

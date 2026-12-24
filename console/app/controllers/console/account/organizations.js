@@ -2,6 +2,7 @@ import Controller, { inject as controller } from '@ember/controller';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** The server changes only the organization that is open. */
 const OPEN_IT_FIRST = 'Open it first';
@@ -70,7 +71,9 @@ export default class ConsoleAccountOrganizationsController extends Controller {
     @action async declineInvitation(invitation) {
         try {
             await this.organizations.decline(invitation);
-            this.notifications.success(`Invitation from ${invitation.organization.name} declined`);
+            this.notifications.success(
+                translate('console-js.invitation-from-organization-declined', 'Invitation from {organization} declined', { organization: invitation.organization.name })
+            );
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -83,11 +86,11 @@ export default class ConsoleAccountOrganizationsController extends Controller {
         }
 
         this.modalsManager.show('modals/leave-organization', {
-            title: `Leave ${organization.name}?`,
+            title: translate('console-js.leave-organization', 'Leave {organization}?', { organization: organization.name }),
             modalClass: 'modal-sm',
             organization,
-            declineButtonText: 'Stay',
-            acceptButtonText: 'Leave',
+            declineButtonText: translate('console-js.stay', 'Stay'),
+            acceptButtonText: translate('console-js.leave', 'Leave'),
             acceptButtonScheme: 'danger',
             // Open until it worked: a failure leaves it to try again.
             keepOpen: true,
@@ -113,13 +116,15 @@ export default class ConsoleAccountOrganizationsController extends Controller {
         organization.loadUsers({ exclude: [this.currentUser.id] });
 
         this.modalsManager.show('modals/leave-organization', {
-            title: leave ? 'Choose a new owner first' : `Give ${organization.name} to someone else`,
+            title: leave
+                ? translate('console-js.choose-a-new-owner-first', 'Choose a new owner first')
+                : translate('console-js.give-organization-to-someone-else', 'Give {organization} to someone else', { organization: organization.name }),
             modalClass: 'modal-sm',
             organization,
             needsOwner: true,
             leave,
             newOwnerId: null,
-            acceptButtonText: leave ? 'Give it and leave' : 'Give it',
+            acceptButtonText: leave ? translate('console-js.give-it-and-leave', 'Give it and leave') : translate('console-js.give-it', 'Give it'),
             acceptButtonScheme: leave ? 'danger' : 'primary',
             acceptButtonDisabled: true,
             selectNewOwner: (newOwnerId) => {
@@ -146,7 +151,7 @@ export default class ConsoleAccountOrganizationsController extends Controller {
                     return this.organizations.open(this.#nextName(organization));
                 }
                 done?.();
-                this.notifications.success(`${organization.name} has a new owner`);
+                this.notifications.success(translate('console-js.organization-has-a-new-owner', '{organization} has a new owner', { organization: organization.name }));
                 this.router.refresh();
             },
         });

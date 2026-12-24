@@ -7,14 +7,45 @@ import { format, isToday, isValid, parseISO } from 'date-fns';
 import { userStatus, userActions, isAdminUser, hasTwoFa } from '../../../utils/admin/user-actions';
 import { mask } from './sheet';
 import { USER_ROLES, USER_SORTS } from './filter';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export const USER_VIEWS = [
-    { id: 'all', label: 'All' },
-    { id: 'admins', label: 'System admins' },
-    { id: 'unverified', label: 'Unverified' },
-    { id: 'not_activated', label: 'Not activated' },
-    { id: 'suspended', label: 'Suspended' },
-    { id: 'customers', label: 'Customers' },
+    {
+        id: 'all',
+        get label() {
+            return translate('console-js.all', 'All');
+        },
+    },
+    {
+        id: 'admins',
+        get label() {
+            return translate('console-js.system-admins', 'System admins');
+        },
+    },
+    {
+        id: 'unverified',
+        get label() {
+            return translate('console-js.unverified', 'Unverified');
+        },
+    },
+    {
+        id: 'not_activated',
+        get label() {
+            return translate('console-js.not-activated', 'Not activated');
+        },
+    },
+    {
+        id: 'suspended',
+        get label() {
+            return translate('console-js.suspended', 'Suspended');
+        },
+    },
+    {
+        id: 'customers',
+        get label() {
+            return translate('console-js.customers', 'Customers');
+        },
+    },
 ];
 
 /** The Role column: the server's `role` (core-api), else what the user's type says. */

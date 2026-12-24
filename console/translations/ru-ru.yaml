@@ -3083,3 +3083,887 @@ ember-ui:
   translations: Переводы
   upload-new: Загрузить новый
   ok: ОК
+
+console-js:
+  api-key: Ключ API
+  access-token: Токен доступа
+  user: Пользователь
+  anonymous: Без входа
+  unrecognized: Не распознан
+  unknown: Неизвестно
+  requests: Запросы
+  throttled-429: Ограничено (429)
+  peak-unit: 'Максимум / {unit}'
+  consumers: Потребители
+  default-limit: Лимит по умолчанию
+  requests-unit: 'Запросов / {unit}'
+  all: Все
+  settings: Настройки
+  people: Участники
+  security: Безопасность
+  extensions: Расширения
+  done-took: 'Готово · {took}'
+  done: Готово
+  running: Выполняется
+  failed: Ошибка
+  skipped: Пропущено
+  waiting: Ожидают оплаты
+  restore-the-fresh-backup-formatwhen: 'Восстановить свежую копию ({formatWhen})'
+  restore-the-fresh-backup: Восстановить свежую копию
+  the-restore-did-not-answer-still-trying: Восстановление не ответило; пробуем ещё.
+  restore-from-formatwhen: 'Восстановить копию от {formatWhen}'
+  checking-the-file: Проверяем файл…
+  the-file-could-not-be-checked-verifyerror: 'Не удалось проверить файл: {verifyError}'
+  file-checked-it-opens-and-its-checksum: 'Файл проверен: открывается, контрольная сумма совпадает ({parts}).'
+  the-restore-checks-the-file-before-anything: 'Перед изменениями файл будет проверен. {note}'
+  database-is-restored-into-a-new-database: 'База {database} восстановится в новую базу {trim}. Система продолжит работать на своих данных, а пока файл читается — в режиме обслуживания.'
+  everything-written-since-lostsince-is-replaced-e: 'Всё, что записано после {lostSince}, будет заменено. Все выйдут из системы, а API будет отвечать 503 до конца восстановления.'
+  completed: Завершён
+  queued: В очереди
+  download-through-a-link-that-expires: Скачать по временной ссылке
+  check-the-file-it-opens-its-checksum: 'Проверить файл: открывается ли он, совпадает ли сумма и на месте ли таблицы'
+  restore-this-backup-with-safeguards: Восстановить эту копию с мерами защиты
+  pruned: Очищено
+  verified: Подтверждено
+  check-failed: Проверка не прошла
+  scheduled-backups-are-off-only-run-backup: 'Копии по расписанию выключены: они создаются только вручную.'
+  core-logs: Основные журналы
+  retention-saved: Срок хранения сохранён.
+  every-hour: Каждый час
+  every-6-hours: Каждые 6 часов
+  every-12-hours: Каждые 12 часов
+  daily: Каждый день
+  weekly: Каждую неделю
+  ms-ms: '{ms} мс'
+  started: Начат
+  database: База данных
+  trigger: Запуск
+  status: Статус
+  size: Размер
+  duration: Длительность
+  error: Ошибка
+  database-backup-settings-saved: Настройки копирования базы сохранены.
+  database-backups-reset-to-the-environment-defaul: Настройки копирования сброшены к значениям сервера.
+  backup-queued-it-runs-in-the-background: 'Копия поставлена в очередь и создаётся в фоне. Нажмите «Обновить», чтобы увидеть ход.'
+  details: Детали
+  preview: Предпросмотр
+  confirm: Подтвердить
+  this-could-not-be-done: Не удалось это сделать.
+  row-is-back-on-the-queue-queue: '{row}: снова в очереди {queue}.'
+  every-failed-job-is-back-on-its: Все задания с ошибкой снова в своих очередях.
+  deleted-the-failed-row: 'Задание с ошибкой удалено: {row}.'
+  backlog: Накопилось
+  working: Работает
+  empty: Пусто
+  no-queue-worker-has-reported-since-formatwhen: 'Обработчики очереди молчат с {formatWhen}. Задания ждут, пока не заработает хотя бы один (queue:work или Horizon).'
+  no-queue-worker-has-reported-jobs-wait: 'Обработчики очереди не выходили на связь. Задания ждут, пока не заработает хотя бы один (queue:work или Horizon).'
+  run-this-task-now-outside-its-schedule: 'Запустить задачу сейчас, вне расписания'
+  started-row-its-run-shows-in-the: 'Запущено: {row}. Результат появится в журнале по завершении.'
+  scheduled-tasks: Задачи по расписанию
+  failed-jobs: Задания с ошибкой
+  queues: Очереди
+  the-scheduler-is-not-running: Планировщик не работает
+  seconds: Секунды
+  mail-configuration-saved: Настройки почты сохранены.
+  not-set: Не задано
+  map-settings-saved: Настройки карты сохранены.
+  members-lose-access-now: Участники сразу потеряют доступ
+  navigator-drivers-signed-out: Водители выйдут из Navigator
+  api-keys-answer-403: Ключи API отвечают 403
+  purged-with-a-backup-first: Перед удалением создаётся копия
+  members-signed-out-cannot-sign-in: Участники вышли и не могут войти
+  webhooks-paused: Вебхуки приостановлены
+  scheduled-tasks-for-the-org-skipped: Задачи организации по расписанию пропускаются
+  this-suspended: '{this}: работа приостановлена'
+  suspended: Отстранён
+  members-signed-out: Участники вышли
+  owner-emailed: Владельцу отправлено письмо
+  api-keys: Ключи API
+  this-restored: '{this}: восстановлено'
+  active-again: Снова работает
+  this-archived: '{this}: в архиве'
+  purge: Удаление навсегда
+  this-restored-from-archive: '{this}: восстановлено из архива'
+  cancelled-by-an-admin: Отменено администратором
+  deletion-of-this-cancelled: '{this}: удаление отменено'
+  schedule-cleared: Расписание очищено
+  limits-of-this-changed: '{this}: лимиты изменены'
+  newowner-now-owns-this: '{newOwner} теперь владеет: {this}'
+  previous-owner: Прежний владелец
+  impersonating-owner: 'Вы вошли как {owner}'
+  needs-attention: Требует внимания
+  onboarding-open: Настройка не завершена
+  archived: Архивировано
+  this-server-cannot-list-organization-s-own: 'Этот сервер пока не показывает расширения, установленные только для {organization}; общие расширения доступны всем организациям.'
+  organization-has-no-extensions-installed: '{organization}: расширений нет.'
+  users: Пользователи
+  drivers: Водители
+  api-requests-per-minute: Запросов к API в минуту
+  sms-per-day-sms-guard: SMS в день (защита SMS)
+  staff: Сотрудники
+  customers: Клиенты
+  unverified: Не подтверждено
+  active: Активен
+  not-activated: Не активирован
+  staff-staff-customers-customers: 'Сотрудников: {staff} · клиентов: {customers}'
+  orders: Заказы
+  api-requests: Запросы к API
+  webhooks: Вебхуки
+  suspended-members-cannot-sign-in-and-api: 'Приостановлена · участники не могут войти, ключи API отвечают 403'
+  organization-saved: Организация сохранена.
+  overview: Обзор
+  members: Участники
+  limits: Пределы
+  activity-and-audit: Активность и аудит
+  admin-overview: Обзор администратора
+  organizations: Организации
+  active-admins: Активных администраторов
+  unable-to-load-admin-overview: Не удалось загрузить обзор администратора.
+  scheduler: Планировщик
+  stale: Устарело
+  open-jobs: Открыть задания
+  none: Нет
+  review: Проверить
+  queue: Очередь
+  missing: Отсутствует
+  set-up: Настроить
+  backups: Резервные копии
+  'off': Выкл.
+  never: Никогда
+  run-now: Запустить сейчас
+  send-test: Отправить проверку
+  updates: Обновления
+  not-checked: Не проверено
+  check: Проверьте
+  security-fix: Исправление безопасности
+  update: Обновить
+  current: Текущий
+  open: Открыть
+  configured: Настроен
+  scheduler-has-not-run-for-formatage: 'Планировщик не запускался {formatAge}'
+  the-scheduler-has-never-run: Планировщик ещё ни разу не запускался
+  scheduled-backups-are-off: Копии по расписанию выключены
+  no-successful-backup-for-backups: 'Нет удачной копии: {backups}'
+  title-is-not-configured: '{title}: не настроено'
+  fix: Исправить
+  purge-jobs-last-ran-formatday-logs-are: 'Последняя очистка {formatDay}: журналы не сокращаются'
+  count-checks-need-attention: 'Проверок требуют внимания: {count}'
+  backup-queued-it-runs-in-the-background-2: Копия поставлена в очередь и создаётся в фоне. Ход виден в разделе «Резервные копии».
+  round-min-ago: '{round} мин назад'
+  round-days-ago: '{round} дн. назад'
+  apps-that-sign-in-with-fleetbase: 'Приложения, которые входят через Fleetbase'
+  api-access: Доступ к API
+  the-platform-token-and-apps-that-sign: Токен платформы и приложения со входом через Fleetbase
+  disabled: Отключено
+  new-app: Новое приложение
+  copied: Скопировано.
+  app-registered: Приложение зарегистрировано.
+  app-updated: Приложение обновлено.
+  runs: Запуски
+  schedule-and-storage: Расписание и хранение
+  database-backups-their-schedule-and-storage-and: 'Копии базы, их расписание, хранение и восстановление'
+  backup-queued-it-runs-in-the-background-3: 'Копия поставлена в очередь и создаётся в фоне. Нажмите «Обновить», чтобы увидеть ход.'
+  organization-sheet-page: 'Карточка организации › {page}'
+  nothing-in-admin: Нет страниц в админке
+  'on': Вкл.
+  not-set-up: Не настроено
+  tested: Проверено
+  no-credentials-yet: Данных для входа пока нет
+  email: Почта
+  off-nobody-can-sign-in-as-another: Выключено · никто не может войти как другой пользователь
+  on-admins-without-2fa-lose-admin-pages: Включено · администраторы без 2FA потеряют доступ к админке после отсрочки
+  off-admins-choose-for-themselves: Выключено · администраторы решают сами
+  sign-in-options: Параметры входа
+  saved-the-saved: 'Сохранено: {saved}.'
+  up-to-date: Обновлений нет
+  update-available: Есть обновление
+  no-longer-supported: Больше не поддерживается
+  security-fix-available: Есть исправление безопасности
+  android-and-web-not-set-up: Android и веб · не настроено
+  project-firebaseproject-service-account-key: 'Проект {firebaseProject} · ключ сервисного аккаунта'
+  service-account-key: Ключ сервисного аккаунта
+  incomplete: Не заполнено
+  the-test-could-not-be-sent: Не удалось отправить тест.
+  push-settings-saved: Настройки push-уведомлений сохранены.
+  jobs-run-inside-the-request-that-starts: 'Задания выполняются внутри запроса, который их создал'
+  where-jobs-wait-for-a-worker: Где задания ждут обработчика
+  passed: Пройдено
+  the-test-could-not-run: Не удалось запустить проверку.
+  queue-configuration-saved: Настройки очереди сохранены.
+  decayminutes-min: '{decayMinutes} мин'
+  organization: Организация
+  unlimited: Без ограничений
+  requests-window: Запросов / окно
+  note: Примечание
+  why-this-override-exists: Зачем это исключение
+  view-organization: Просмотреть организацию
+  remove-override: Удалить исключение
+  rate-limit-settings-saved: Настройки лимитов сохранены.
+  rate-limits-reset-to-the-environment-defaults: Лимиты сброшены к значениям сервера.
+  reachable-from-the-api: Доступен из API
+  no-status-was-returned: Статус не получен
+  not-reported-by-this-socket-server-version: Эта версия сокет-сервера не сообщает
+  what-the-socket-server-runs: Что запущено на сервере сокетов
+  what-happens-to-subscriptions-the-api-does: 'Что происходит с подписками, которые API не разрешил'
+  sent: Отправлен
+  where-ses-and-sns-calls-go: Куда идут запросы SES и SNS
+  services-saved: Сервисы сохранены.
+  admin: Администратор
+  monitor: Наблюдение
+  enforce: Блокировка
+  nothing-is-refused-or-counted: Ничего не блокируется и не считается
+  every-message-goes-through-what-would-be: 'Все сообщения проходят; то, что было бы заблокировано, пишется в журнал'
+  refuses-over-budget-messages-and-pauses-abusers: Блокирует сообщения сверх лимита и останавливает нарушителей
+  messages-day: Сообщений / день
+  allowed-countries: Разрешённые страны
+  any-or-e-g-gb-fr: 'Любые; или, например, GB, FR'
+  why-this-exception-exists: Зачем это исключение
+  remove-exception: Удалить исключение
+  scope: Область
+  reason: Причина
+  until: До
+  automatic: Автоматически
+  lift-pause: Снять паузу
+  blocked: Заблокировано
+  numbers: Номера
+  daily-budget: Дневной лимит
+  paused: Приостановлено
+  last-send: Последняя отправка
+  sms-guard-settings-saved: Настройки защиты SMS сохранены.
+  sms-guard-reset-to-the-environment-defaults: Защита SMS сброшена к значениям сервера.
+  sms-paused: SMS приостановлены.
+  sms-resumed: SMS возобновлены.
+  whole-platform: Вся платформа
+  off-sms-is-not-budgeted: Выключено · SMS не ограничены
+  sms-settings-saved: Настройки SMS сохранены.
+  where-uploaded-files-are-kept: Где хранятся загруженные файлы
+  filesystem-configuration-saved: Настройки хранилища сохранены.
+  two-factor-policy-saved: Правила 2FA сохранены.
+  newest-first: Сначала новые
+  oldest-first: Сначала старые
+  name-a-z: Имя А–Я
+  last-signed-in: Последний вход
+  system-admin: Системный администратор
+  owner: Владелец
+  member: Участник
+  driver: Водитель
+  customer: Клиент
+  any: Любой
+  count-members: 'Участников: {count}'
+  signed-out-now: Вышли из системы
+  email-to-the-user: Письмо пользователю
+  access: Доступ
+  expires: Действует до
+  two-factor: Двухфакторная защита
+  returns-to: Вернётся в
+  sessions: Сеансы
+  identity-checked-by: Личность проверил
+  ends-sessions: Завершит сеансы
+  revoked: Отозвана
+  next-sign-in: Следующий вход
+  signed-in-as: Вход от имени
+  ends-after: Закончится через
+  logged-in-the-audit-log: Записывается в журнал аудита
+  done-of-count-members-verb: 'Участники: {done} из {count} — {verb}'
+  resolved: Решено
+  this-can-sign-in-again: '{this} снова может войти'
+  two-factor-reset-for-this: '{this}: 2FA сброшена'
+  reset: Сбросить
+  sessions-of-this-revoked: '{this}: сеансы завершены'
+  tokens: Токены
+  devices: Устройства
+  this-is-a-system-admin: '{this} теперь системный администратор'
+  this-is-no-longer-a-system-admin: '{this} больше не системный администратор'
+  this-marked-verified: '{this}: подтверждение отмечено'
+  verification-sent-to-this: '{this}: подтверждение отправлено'
+  phone: Телефон
+  reset-link-sent: Ссылка для сброса отправлена
+  one-time-password-set: Одноразовый пароль задан
+  sent-to: Отправлено на
+  impersonating-this: 'Вы вошли как {this}'
+  system-admins: Системные администраторы
+  everything: Всё
+  sign-ins: Входы
+  admin-actions: Действия администратора
+  membership-activated: Участник активирован.
+  membership-deactivated: Участник отключён.
+  removed-from-companyname: 'Исключён из {companyname}.'
+  added-to-pick: 'Добавлен в {pick}.'
+  name: Название
+  type: Тип
+  created: Создан
+  email-verified: Почта подтверждена
+  phone-verified: Телефон подтверждён
+  not-an-admin: Не администратор
+  not-an-admin-grant-needs-2fa-on: Не администратор · сначала нужно включить 2FA
+  profile: Профиль
+  activity: Активность
+  missing-metric-slug: Не указан показатель.
+  unable-to-load-metric: Не удалось загрузить показатель.
+  admin-summary: Сводка администратора
+  no-items-require-attention: Ничто не требует внимания.
+  missing-dashboard-widget-slug: Не указан виджет.
+  unable-to-load-dashboard-widget: Не удалось загрузить виджет.
+  pending-attention: Требует внимания
+  unavailable: Недоступен
+  hello-world-from-fleetbase: "Привет от Fleetbase \U0001F680"
+  this-is-a-test-push-notification: Это тестовое push-уведомление!
+  notification-channel-s-configuration-saved: Настройки каналов уведомлений сохранены.
+  rotate-the-secret-for-app: 'Заменить секрет приложения {app}?'
+  the-current-secret-stops-working-immediately-the: 'Текущий секрет сразу перестанет работать. Приложение не получит новых токенов, пока в нём не укажут новый секрет.'
+  rotate-secret: Сменить секрет
+  turn-off-app: 'Выключить {app}?'
+  turn-app-back-on: 'Включить {app} снова?'
+  everyone-signed-in-through-this-app-is: 'Все, кто вошёл через это приложение, выйдут, а его доступы будут отозваны. Повторное включение их не вернёт: пользователям нужно будет разрешить доступ заново.'
+  people-can-authorize-the-app-again: Приложению снова можно будет разрешать доступ.
+  turn-off: Выключить
+  turn-on: Включить
+  access-revoked: Доступ отозван.
+  run-check-configuration-to-confirm-provider-acce: 'Нажмите «Проверить настройки», чтобы убедиться, что {provider} принимает эти данные.'
+  oauth-configuration-saved: Настройки OAuth сохранены.
+  this-is-a-fleetbase-sms-test: Это тестовое SMS от Fleetbase.
+  off-tokens-are-verified-nothing-is-denied: 'Выключено: токены проверяются, ничего не блокируется'
+  log-would-be-denials-are-logged-nothing: 'Журнал: то, что было бы заблокировано, записывается, но не блокируется'
+  enforce-unauthorized-subscriptions-and-client-pu: 'Блокировка: подписки без разрешения и публикация от клиентов отклоняются'
+  socket-settings-saved-the-socket-server-applies: Настройки сокетов сохранены. Сервер применит их примерно через 30 секунд.
+  enforce-socket-authentication: Включить обязательную проверку сокетов?
+  save-and-enforce: Сохранить и включить
+  ending-impersonation-session: Завершаем вход от имени пользователя.
+  remove-authenticator-app: Удалить приложение-аутентификатор
+  authenticator-app-removed: Приложение-аутентификатор удалено.
+  recovery-codes-copied: Коды восстановления скопированы.
+  could-not-copy-select-the-codes-and: Не удалось скопировать. Выделите коды и скопируйте вручную.
+  validate-current-password: Проверка текущего пароля
+  validate-password: Проверить пароль
+  invalid-current-password: Текущий пароль неверный.
+  welcome-to-fleetbase: Добро пожаловать в Fleetbase!
+  email-successfully-verified: Почта подтверждена!
+  welcome-to-t: 'Добро пожаловать в {t}'
+  verify-account-by-phone: Подтвердить аккаунт по телефону
+  send: Отправить
+  no-phone-number-provided: Номер телефона не указан.
+  verification-code-sms-sent: SMS с кодом отправлено!
+  resend-verification-code: Отправить код ещё раз
+  no-email-number-provided: Адрес почты не указан.
+  verification-code-email-sent: Письмо с кодом отправлено!
+  email-change-verification-sent-confirm-the-new: 'Письмо для смены почты отправлено. Подтвердите новый адрес, чтобы входить с ним.'
+  failed-to-request-email-change: Не удалось запросить смену почты.
+  password-changed-successfully: Пароль успешно изменен.
+  failed-to-change-password: Не удалось изменить пароль.
+  profile-changes-saved: Изменения профиля сохранены.
+  invitation-from-organization-declined: 'Приглашение от {organization} отклонено'
+  leave-organization: 'Выйти из {organization}?'
+  stay: Остаться
+  leave: Выйти
+  choose-a-new-owner-first: Сначала выберите нового владельца
+  give-organization-to-someone-else: 'Передать {organization} другому'
+  give-it-and-leave: Передать и выйти
+  give-it: Передать
+  organization-has-a-new-owner: '{organization}: новый владелец назначен'
+  light: Светлая
+  dark: Тёмная
+  branding-settings-saved: Настройки оформления сохранены.
+  organization-users: Пользователи организации
+  api-calls: Запросы к API
+  webhook-callbacks: Вызовы вебхуков
+  organization-updated: Организация обновлена.
+  update-organization-status: Изменить статус организации
+  set-this-organization-status-to-status: 'Установить организации статус {status}?'
+  update-status: Обновить статус
+  organization-status-updated: Статус организации изменён.
+  mark-onboarding-complete: Отметить настройку завершённой
+  mark-onboarding-incomplete: Отметить настройку незавершённой
+  mark-this-organization-onboarding-as-complete: Отметить настройку этой организации завершённой?
+  mark-this-organization-onboarding-as-incomplete: Отметить настройку этой организации незавершённой?
+  mark-complete: Отметить завершённым
+  mark-incomplete: Отметить незавершённым
+  organization-onboarding-updated: Состояние настройки организации изменено.
+  two-factor-authentication: Двухфакторная защита
+  linked-sign-in-providers: Привязанные способы входа
+  last-sign-in: Последний вход
+  impersonate: Войти от имени
+  change-password: Изменить пароль
+  verify: Подтвердить
+  activate: Активировать
+  deactivate: Отключить
+  transfer-ownership: Передать владение
+  remove-from-organization: Исключить из организации
+  now-impersonating-email: 'Входим как {email}...'
+  transfer-organization-ownership-to-email: 'Передать владение организацией {email}?'
+  organization-ownership-transferred: Владение организацией передано.
+  impersonate-owner: Войти как владелец
+  copy-public-id: Скопировать публичный ID
+  copy-uuid: Скопировать UUID
+  refresh: Обновить
+  edit-settings: Изменить настройки
+  label-copied-to-clipboard: '{label}: скопировано.'
+  this-organization-does-not-have-an-owner: 'У этой организации нет владельца, под которым можно войти.'
+  now-impersonating-owner: 'Входим как {owner}...'
+  views: Представления
+  needs-attention-2: Требует внимания
+  missing-owner: Нет владельца
+  incomplete-onboarding: Настройка не завершена
+  inactive-status: Не активна
+  clear-view: Сбросить представление
+  export: Экспорт
+  export-selected: Экспортировать выбранные
+  pending: Ожидает
+  missing-owner-2: Нет владельца
+  owner-email: Почта владельца
+  country: Страна
+  timezone: Часовой пояс
+  onboarding: Подключение
+  complete: Завершено
+  last-updated: Последнее обновление
+  view-organization-2: Просмотреть организацию
+  open-activity: Открыть активность
+  owner-name: Имя владельца
+  owner-phone: Телефон владельца
+  owner-ip-address: IP-адрес владельца
+  organization-type: Тип организации
+  registered-on-or-after: Зарегистрирована не раньше
+  registered-on-or-before: Зарегистрирована не позже
+  updated-on-or-after: Обновлена не раньше
+  updated-on-or-before: Обновлена не позже
+  count-notifications-deleted: 'Удалено уведомлений: {count}'
+  count-notifications-marked-as-read: 'Отмечено прочитанными: {count}'
+  notification-marked-as-read: Уведомление отмечено прочитанным.
+  authentication-settings-saved: Настройки входа сохранены.
+  organization-changes-successfully-saved: Изменения организации сохранены.
+  notification-settings-successfully-saved: Настройки уведомлений сохранены.
+  invitation-accepted-welcome-to-fleetbase: 'Приглашение принято, добро пожаловать в Fleetbase!'
+  set-a-new-password: Задайте новый пароль
+  configuration-health-for-mail-queue-filesystem-s: 'Состояние настроек почты, очереди, хранилища, сокетов, уведомлений и планировщика.'
+  system-diagnostics: Диагностика системы
+  recent-sensitive-activity-across-admin-managed-r: Последние важные действия администраторов.
+  admin-activity: Действия администраторов
+  organizations-that-need-support-ownership-onboar: 'Организации, которым нужны поддержка, владелец, настройка или проверка статуса.'
+  organization-risk-queue: 'Организации, требующие внимания'
+  missing-or-risky-system-configuration-detected-b: Отсутствующие или рискованные настройки системы.
+  configuration-gaps: Пробелы в настройках
+  user-and-organization-creation-trend-for-the: Новые пользователи и организации за последние и предыдущие 30 дней.
+  platform-growth-trend: Рост платформы
+  sign-in-security: Вход и безопасность
+  not-acknowledged: Не подтверждено
+  not-resolved: Не решено
+  visibly-see: Видеть
+  never-executed: Не запускался
+  freqlabel-on-days-times: '{freqLabel}: {days}{times}'
+  you-do-not-have-authorization-to-access: У вас нет доступа к админке!
+  not-available-on-this-server-yet: На этом сервере пока недоступно.
+  from-your-authenticator-app: Из приложения-аутентификатора
+  sent-to-destination: 'Отправлено на {destination}'
+  platform: Платформа
+  maintenance: Обслуживание
+  health-checks-what-needs-attention-and-the: 'Проверки состояния, что требует внимания и показатели'
+  every-organization-on-this-instance-its-members: 'Все организации системы, их участники и модерация'
+  branding: Брендинг
+  console-icon-and-logo-and-the-default: 'Значок и логотип консоли, тема по умолчанию'
+  jobs-and-schedule: Задания и расписание
+  scheduled-tasks-their-runs-failed-jobs-and: 'Задачи по расписанию, их запуски, ошибки и очереди'
+  every-person-across-organizations-and-the-system: Все пользователи всех организаций и системные администраторы
+  sign-in-and-2fa: Вход и 2FA
+  social-sign-in-the-two-factor-policy: 'Вход через соцсети, правила 2FA, сеансы и вход от имени пользователя'
+  sign-in-with-google: Вход через Google
+  sign-in-with-microsoft: Вход через Microsoft
+  sign-in-with-github: Вход через GitHub
+  sign-in-with-apple: Вход через Apple
+  two-factor-for-everyone: 2FA для всех
+  two-factor-required-for-admins: 2FA обязательна для администраторов
+  two-factor-methods: Способы 2FA
+  session-lifetime: Длительность сеанса
+  impersonation-policy: Правила входа от имени пользователя
+  link-accounts-by-verified-email: Связывать аккаунты по подтверждённой почте
+  rotate-the-platform-token: Заменить токен платформы
+  rotate-an-app-secret: Заменить секрет приложения
+  traffic-and-abuse: Трафик и злоупотребления
+  rate-limits-api-consumers-and-sms-guard: 'Ограничения запросов, потребители API и защита SMS'
+  requests-per-minute: Запросов в минуту
+  organization-overrides: Исключения для организаций
+  api-consumers: Потребители API
+  sms-guard-budgets: Лимиты защиты SMS
+  messaging: Сообщения
+  email-sms-and-push-notifications-each-with: 'Почта, SMS и push-уведомления, у каждого своя проверка'
+  mail-driver: Почтовый драйвер
+  from-address: Адрес отправителя
+  send-test-email: Отправить тестовое письмо
+  sms-providers: Сервисы SMS
+  sms-routing-rules: Правила маршрутизации SMS
+  email-branding: Оформление писем
+  apple-push-apns: Push-уведомления Apple (APNs)
+  firebase-push-fcm: Push-уведомления Firebase (FCM)
+  storage: Хранилище
+  where-files-are-kept-with-a-test: 'Где хранятся файлы, с проверкой'
+  default-disk: Диск по умолчанию
+  s3-bucket: Корзина S3
+  infrastructure: Инфраструктура
+  queue-realtime-database-and-cache: 'Очередь, обмен в реальном времени, база данных и кэш'
+  queue-connection: Подключение очереди
+  realtime-socket-server: Сервер сокетов
+  database-connection: Подключение к базе данных
+  maps-and-routing: Карты и маршруты
+  map-provider-routing-engines-live-tracking-defau: 'Сервис карт, сервисы маршрутов, отслеживание по умолчанию'
+  google-maps-api-key: Ключ API Google Maps
+  map-locale: Язык карты
+  services: Сервисы
+  aws-ipinfo-sentry-and-other-connected-services: 'AWS, IPInfo, Sentry и другие подключённые сервисы'
+  aws-credentials: Данные для входа AWS
+  what-is-installed-its-version-its-health: 'Что установлено, версии, состояние и где добавлены страницы'
+  registry-connection: Подключение к магазину
+  backup-schedule: Расписание копий
+  backup-storage-disk: Диск для копий
+  backup-retention: Срок хранения копий
+  download-a-backup: Скачать копию
+  restore-a-backup: Восстановить копию
+  audit-log: Журнал аудита
+  every-admin-action-with-who-where-and: 'Каждое действие администратора: кто, где и что изменил'
+  data-retention: Хранение данных
+  how-long-each-log-is-kept-before: Сколько хранится каждый журнал до удаления
+  audit-log-retention: Срок хранения журнала аудита
+  archived-organizations-purge: Удаление архивных организаций
+  the-version-this-instance-runs-and-what: Какая версия установлена и что нового
+  your-browser-storage-is-full-your-onboarding: 'Хранилище браузера заполнено. Ход настройки сохранится временно и может пропасть, если закрыть вкладку. Завершите настройку сейчас.'
+  no-email-address-provided: Адрес почты не указан.
+  count-times-an-hour: 'Раз в час: {count}'
+  never-run: Не запускалось
+  open-sheet: Открыть карточку
+  impersonate-owner-2: Войти от имени владельца
+  change-limits: Изменить лимиты
+  transfer-ownership-2: Передать владение
+  suspend: Приостановить…
+  restore: Восстановить…
+  archive: Архивировать…
+  restore-from-archive: Восстановить из архива…
+  archived-purge-day: 'В архиве · удаление {day}'
+  inactive: Неактивный
+  deletion-due: Пора удалить
+  impersonate-2: Войти от имени…
+  verify-email-or-phone: Подтвердить почту или телефон…
+  reset-password: Сбросить пароль…
+  revoke-sessions: Завершить сеансы…
+  reset-two-factor: Сбросить 2FA…
+  grant-system-admin: Сделать системным администратором…
+  revoke-system-admin: Снять права системного администратора…
+  unsuspend: Возобновить…
+  developers-console: Консоль разработчика
+  receive-a-unique-code-via-sms: Получать одноразовый код по SMS
+  receive-a-unique-code-via-email: Получать одноразовый код по почте
+  get-codes-from-an-app-like-authy: 'Получать коды в приложении: Authy, 1Password, Microsoft Authenticator или Google Authenticator'
+
+ember-ui-js:
+  all: Все
+  comments: Комментарии
+  changes: Изменения
+  created: Создан
+  deleted: Удалено
+  restored: Восстановлено
+  updated: Обновлено
+  untitled-chat: Чат без названия
+  no-messages-yet: Сообщений пока нет
+  sent-a-message: Отправил(а) сообщение
+  message-title: 'Сообщение: {title}'
+  are-you-sure-you-wish-to-end: 'Завершить этот чат ({title})?'
+  once-this-chat-is-ended-it-will: После завершения чат будет недоступен всем.
+  unable-to-create-chat: Не удалось создать чат.
+  are-you-sure-you-would-like-to: Выйти из этого чата?
+  are-you-sure-you-wish-to-remove: 'Исключить участника ({participant}) из чата?'
+  once-you-leave-this-chat-you-will: 'После выхода вы потеряете доступ к чату, пока вас не добавят снова'
+  proceeding-remove-this-participant-from-the-chat: Участник будет исключён из чата.
+  edit-chat-channel-name: Изменить название чата
+  save-changes: Сохранить изменения
+  name-required-to-save-changes: 'Чтобы сохранить, введите название.'
+  pages: Страницы
+  module: Модуль
+  open-beside-this-page: Открыть рядом с этой страницей
+  open-in-a-new-tab: Открыть в новой вкладке
+  search-fleetbase: Поиск по Fleetbase
+  open-beside-this-page-2: Открыть рядом с этой страницей…
+  open-in-a-new-tab-2: Открыть в новой вкладке…
+  go-to-search-or-run: 'Перейти, найти или выполнить…'
+  delete-this-comment: Удалить этот комментарий?
+  it-is-gone-for-everyone-this-cannot: Он исчезнет у всех. Отменить это нельзя.
+  delete-this-comment-and-replies: 'Удалить этот комментарий и {replies}?'
+  they-are-gone-for-everyone-this-cannot: Они исчезнут у всех. Отменить это нельзя.
+  full-row: Вся строка
+  new-custom-field-group: Новая группа полей
+  untitled-field: Поле без названия
+  delete-this-field-group: Удалить эту группу полей?
+  once-this-field-group-is-deleted-it: 'После удаления этой группы полей она не будет восстановлена, и вы потеряете все пользовательские поля внутри.'
+  delete: Удалить
+  delete-this-custom-field: Удалить это пользовательское поле?
+  once-this-custom-field-is-deleted-it: 'После удаления поле нельзя восстановить, все его данные пропадут.'
+  added-n: 'Добавлено ×{n}'
+  any: Любой
+  all-records: Все записи
+  the-view-could-not-be-saved: Не удалось сохранить представление.
+  fleetbase-legal-notices: Правовая информация Fleetbase
+  done: Готово
+  untitled-column: Колонка без названия
+  count-unsaved-changes: 'Несохранённых изменений: {count}'
+  resize-panes-ratiopercent-ratiopercent2: 'Размер панелей, {ratioPercent} / {ratioPercent2}'
+  split-percent-percent2: 'Разделено {percent} / {percent2}'
+  swap-panes: Поменять панели местами
+  open-split-page-as-its-own-tab: Открыть вторую страницу в своей вкладке
+  close-split: Закрыть вторую страницу
+  show-every-section: Показать все разделы
+  show-only-title: 'Показать только {title}'
+  show-fewer: Показать меньше
+  title-pages: '{title}: страницы'
+  module-pages: Страницы модуля
+  not-available: Недоступно
+  fleetbase-is-being-upgraded: Fleetbase обновляется
+  it-was-deleted-moved-or-never-existed: 'Страница удалена, перемещена или никогда не существовала. Другие вкладки открыты.'
+  we-ll-be-back-in-a-few: 'Мы вернёмся через несколько минут. Водители могут работать в приложении: их данные загрузятся, когда всё заработает.'
+  something-went-wrong-on-our-side-the: Что-то пошло не так на нашей стороне. Остальные модули работают.
+  home: Главная
+  organization-settings: Настройки организации
+  create-or-join-organizations: Создать или присоединиться к организациям
+  explore-extensions: Изучить расширения
+  admin: Администратор
+  logout: Выйти
+  view-profile: Мой профиль
+  show-keyboard-shortcuts: Показать горячие клавиши
+  changelog: История изменений
+  developers: Разработчикам
+  join-discord-community: Сообщество в Discord
+  help-support: Помощь и поддержка
+  documentation: Документация
+  fleetbase-documentation: Документация Fleetbase
+  you-don-t-have-access-to-modulename: 'У вас нет доступа: {moduleName}'
+  alerts: Оповещения
+  orders: Заказы
+  billing: Счета
+  mentions: Упоминания
+  notification: Уведомление
+  needs-action: Нужны действия
+  today: Сегодня
+  earlier: Раньше
+  notifications: Уведомления
+  untitled: Без названия
+  no-records-match-these-filters: 'Нет записей по этим фильтрам: {records}'
+  panel: Панель
+  light: Светлая
+  dark: Тёмная
+  auto: Авто
+  invitation-from-organization-declined: 'Приглашение от {organization} отклонено'
+  map: Карта
+  table: Таблица
+  board: Доска
+  there-are-no-releases-yet: Выпусков пока нет.
+  the-release-notes-could-not-be-loaded: Не удалось загрузить список изменений. Полный список есть на GitHub.
+  left-half: Левая половина
+  right-half: Правая половина
+  left-third: Левая треть
+  right-third: Правая треть
+  left-two-thirds: Левые две трети
+  right-two-thirds: Правые две трети
+  centre-third: Средняя треть
+  fill-the-screen: На весь экран
+  top-half: Верхняя половина
+  bottom-half: Нижняя половина
+  top-left-quarter: Левая верхняя четверть
+  top-right-quarter: Правая верхняя четверть
+  bottom-left-quarter: Левая нижняя четверть
+  bottom-right-quarter: Правая нижняя четверть
+  title-guide: '{title}: руководство'
+  drop-to-fill-the-screen: 'Отпустите, чтобы открыть на весь экран'
+  drop-to-fill-the-tolowercase: 'Отпустите: {toLowerCase}'
+  invalid-component-definition-expected-an-extensi: 'Неверное описание компонента: нужен ExtensionComponent со свойствами engine и path или class.'
+  library-couldn-t-load: 'Не удалось загрузить {library}'
+  preview-metadata: Предпросмотр данных
+  key-is-required: Введите ключ
+  must-be-snake-case-start-with-a: 'Только snake_case (сначала буква, затем a-z0-9_)'
+  key-must-be-unique: Такой ключ уже есть
+  unable-to-load-the-changelog: Не удалось загрузить список изменений.
+  join-organization: 'Присоединиться к {organization}?'
+  sets-settled: 'Задаёт: {settled}.'
+  enter-the-code-from-the-email: Введите код из письма.
+  give-it-a-name: Введите название.
+  choose-its-time-zone: Выберите часовой пояс.
+  text: Текст
+  integer: Целое число
+  decimal: Дробное число
+  date: Дата
+  date-time: Дата и время
+  boolean: Булево
+  calculate-the-number-of-days-between-two: Сколько дней между двумя датами
+  combine-multiple-text-fields: Объединить несколько текстовых полей
+  return-different-values-based-on-conditions: Вернуть разные значения по условиям
+  read-a-number-stored-in-a-json: 'Прочитать число из JSON-колонки, например meta (сумма заказа в центах), как дробное'
+  bucket-rows-by-month-use-it-as: Сгруппировать строки по месяцам; используйте как колонку группировки
+  reference-related-columns-by-their-path-as: 'Обратиться к связанной колонке по пути из списка, например к количеству в данных позиции заказа'
+  divide-with-protection-against-division-by-zero: Деление с защитой от деления на ноль
+  no-createlabel-with-this-name: 'Нет записей с таким названием: {createLabel}'
+  add-term: 'Добавить «{term}»...'
+  summaries: Итоги
+  one-value-across-every-matching-row-or: 'Одно значение по всем строкам или по каждой группе, если отчёт сгруппирован. Выберите только их, чтобы получить строку итогов, или добавьте группировку, чтобы сочетать с другими полями.'
+  edit-computed-column: Изменить вычисляемую колонку
+  add-computed-column: Добавить вычисляемую колонку
+  update: Обновить
+  add: Добавить
+  no-conditions: Нет условий
+  'true': Да
+  'false': Нет
+  count: Количество
+  count-distinct: Количество уникальных
+  sum: Сумма
+  average: Среднее
+  minimum: Минимальная
+  maximum: Максимум
+  concatenate: Объединить
+  all-records-2: Все записи
+  select-columns-first-to-enable-grouping: 'Чтобы группировать, сначала выберите колонки'
+  no-non-aggregated-columns-available-for-grouping: Нет обычных колонок для группировки
+  ascending: По возрастанию
+  descending: По убыванию
+  select-columns-first-to-enable-sorting: 'Чтобы сортировать, сначала выберите колонки'
+  fn-of-bylabel: '{fn}: {byLabel}'
+  configuration: Конфигурация
+  preview: Предпросмотр
+  failed-to-load-data-sources: Не удалось загрузить источники данных
+  more-actions: Другие действия
+  could-not-load-the-rest: Не удалось загрузить остальное
+  sign-here: Распишитесь здесь
+  no-signature: Подписи нет
+  no-records-yet: Записей пока нет
+  read-guide: Открыть руководство
+  needs-attention: Требует внимания
+  new-workspace: Новое рабочее пространство
+  rename-workspace: Переименовать рабочее пространство
+  rows-from-datasource: 'Строки из {datasource}'
+  rows-from-a-variable: Строки из переменной
+  rows-from-queryendpoint: 'Строки из {queryendpoint}'
+  rows-from-a-query: Строки из запроса
+  qr-code: QR-код
+  enter-an-api-endpoint-to-query: Введите адрес API для запроса.
+  enter-a-path-on-the-fleetbase-api: 'Введите путь в API Fleetbase, а не полный адрес: запросы отправляются с вашим сеансом.'
+  regular: Обычный
+  medium: Средний
+  semi-bold: Полужирный
+  bold: Жирный
+  extra-bold: Очень жирный
+  black: Самый жирный
+  solid: Сплошная
+  dashed: Штриховая
+  dotted: Пунктирная
+  cover: Заполнить с обрезкой
+  contain: Вписать
+  fill: Растянуть
+  none: Нет
+  image-upload-failed-message: 'Не удалось загрузить изображение: {message}'
+  rectangle: Прямоугольник
+  circle: Круг
+  a4-210-297-mm: A4 (210 × 297 мм)
+  a3-297-420-mm: A3 (297 × 420 мм)
+  a5-148-210-mm: A5 (148 × 210 мм)
+  letter-216-279-mm: Letter (216 × 279 мм)
+  legal-216-356-mm: Legal (216 × 356 мм)
+  custom: Своя
+  portrait: Книжная
+  landscape: Альбомная
+  order: Заказ
+  driver: Водитель
+  place: Место
+  vendor: Подрядчик
+  contact: Контакт
+  issue: Проблема
+  vehicle: Транспорт
+  fuel-report: Отчёт о топливе
+  purchase-rate: Покупная ставка
+  label-is-required: Введите название.
+  please-select-a-resource-type: Выберите тип данных.
+  image: Изображение
+  line: Позиция
+  shape: Форма
+  barcode: Штрихкод
+  unbalanced-curly-braces-in-formula: В формуле не закрыта фигурная скобка.
+  company-name: Название компании
+  company-email: Почта компании
+  company-phone: Телефон компании
+  company-address: Адрес компании
+  company-logo-url: Ссылка на логотип компании
+  current-user: Текущий пользователь
+  user-email: Электронная почта пользователя
+  current-datetime: Текущие дата и время
+  today-s-date: Сегодняшняя дата
+  current-year: Текущий год
+  queries: Запросы
+  italic: Курсив
+  underline: Подчёркнутый
+  strikethrough: Зачёркнутый
+  superscript: Верхний индекс
+  subscript: Нижний индекс
+  heading-1: Заголовок 1
+  heading-2: Заголовок 2
+  heading-3: Заголовок 3
+  serif: С засечками
+  monospace: Моноширинный
+  unset: Сбросить
+  add-column-before: Добавить колонку слева
+  add-column-after: Добавить колонку справа
+  delete-column: Удалить колонку
+  add-row-before: Добавить строку выше
+  add-row-after: Добавить строку ниже
+  delete-row: Удалить строку
+  delete-table: Удалить таблицу
+  insert-a-youtube-video: Вставить видео YouTube
+  youtube-video-url-is-invalid: Неверная ссылка на видео YouTube.
+  insert-a-table: Вставить таблицу
+  enter-unitname: 'Введите: {unitName}'
+  no-email: Нет почты
+  select-report: Выберите отчёт
+  confirm: Подтвердить
+  failed-to-load-record: Не удалось загрузить запись.
+  edit: Изменить
+  no-columns-selected: Колонки не выбраны
+  invalid-coordinates: Неверные координаты
+  display-a-saved-report: Показать сохранённый отчёт
+  report: Отчет
+  loading: Загрузка...
+  you-are-in-name: 'Вы в организации {name}'
+  minutes-min-ago: '{minutes} мин назад'
+  search-and-commands: Поиск и команды
+  chat-and-ai: Чат и ИИ
+  switch-module: Сменить модуль
+  customize-the-dock: Настроить панель
+  focus-mode: Режим фокусировки
+  show-shortcuts: Показать сочетания клавиш
+  close-a-panel-or-dialog: Закрыть панель или окно
+  everywhere: Везде
+  tabs: Вкладки
+  next-tab: Следующая вкладка
+  previous-tab: Предыдущая вкладка
+  open-beside-the-current-page: Открыть рядом с текущей страницей
+  search: Поиск
+  move-between-results: Переход между результатами
+  open-a-result: Открыть результат
+  settings: Настройки
+  save-changes-2: Сохранить изменения
+  inner: Внутреннее
+  left: Слева
+  right: Справа
+  full: Полное
+  the-report-could-not-be-run: Не удалось построить отчёт.
+  email: Почта
+  phone: Телефон
+  role: Роль
+  company: Компания
+  last-seen: Был в сети
+  status: Статус
+  owner: Владелец
+  members: Участники
+  country: Страна
+  timezone: Часовой пояс
+  description: Описание
+  guard: Защита
+  policies: Политики
+  permissions: Разрешения
+  type: Тип
+  size: Размер
+  uploaded-by: Кто загрузил
+  uploaded: Загружено
+  parent: Родитель
+  for: Для
+  icon: Иконка
+  colour: Цвет
+  ctrl: Ctrl

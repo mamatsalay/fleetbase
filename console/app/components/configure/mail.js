@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConfigureMailComponent extends Component {
     @service fetch;
@@ -151,7 +152,7 @@ export default class ConfigureMailComponent extends Component {
                 resend: this.serializeResendConfig(),
                 microsoftGraph: this.serializeMicrosoftGraphConfig(),
             });
-            this.notifications.success('Mail configuration saved.');
+            this.notifications.success(translate('console-js.mail-configuration-saved', 'Mail configuration saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

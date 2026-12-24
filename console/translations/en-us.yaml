@@ -3130,3 +3130,887 @@ ember-ui:
   translations: Translations
   upload-new: Upload new
   ok: Ok
+
+console-js:
+  api-key: API key
+  access-token: Access token
+  user: User
+  anonymous: Anonymous
+  unrecognized: Unrecognized
+  unknown: Unknown
+  requests: Requests
+  throttled-429: Throttled (429)
+  peak-unit: 'Peak / {unit}'
+  consumers: Consumers
+  default-limit: Default limit
+  requests-unit: 'Requests / {unit}'
+  all: All
+  settings: Settings
+  people: People
+  security: Security
+  extensions: Extensions
+  done-took: 'Done · {took}'
+  done: Done
+  running: Running
+  failed: Failed
+  skipped: Skipped
+  waiting: Waiting
+  restore-the-fresh-backup-formatwhen: 'Restore the fresh backup ({formatWhen})'
+  restore-the-fresh-backup: Restore the fresh backup
+  the-restore-did-not-answer-still-trying: The restore did not answer; still trying.
+  restore-from-formatwhen: 'Restore from {formatWhen}'
+  checking-the-file: Checking the file…
+  the-file-could-not-be-checked-verifyerror: 'The file could not be checked: {verifyError}'
+  file-checked-it-opens-and-its-checksum: 'File checked: it opens and its checksum matches ({parts}).'
+  the-restore-checks-the-file-before-anything: 'The restore checks the file before anything changes. {note}'
+  database-is-restored-into-a-new-database: '{database} is restored into a new database, {trim}. This instance keeps running on its own data, in maintenance mode while the file is read.'
+  everything-written-since-lostsince-is-replaced-e: 'Everything written since {lostSince} is replaced. Everyone is signed out and the API answers 503 until the restore finishes.'
+  completed: Completed
+  queued: Queued
+  download-through-a-link-that-expires: Download through a link that expires
+  check-the-file-it-opens-its-checksum: 'Check the file: it opens, its checksum matches and its tables are there'
+  restore-this-backup-with-safeguards: 'Restore this backup, with safeguards'
+  pruned: Pruned
+  verified: Verified
+  check-failed: Check failed
+  scheduled-backups-are-off-only-run-backup: 'Scheduled backups are off: only Run backup now makes one.'
+  core-logs: Core logs
+  retention-saved: Retention saved.
+  every-hour: Every hour
+  every-6-hours: Every 6 hours
+  every-12-hours: Every 12 hours
+  daily: Daily
+  weekly: Weekly
+  ms-ms: '{ms} ms'
+  started: Started
+  database: Database
+  trigger: Trigger
+  status: Status
+  size: Size
+  duration: Duration
+  error: Error
+  database-backup-settings-saved: Database backup settings saved.
+  database-backups-reset-to-the-environment-defaul: Database backups reset to the environment defaults.
+  backup-queued-it-runs-in-the-background: Backup queued. It runs in the background; use Refresh to follow its progress.
+  details: Details
+  preview: Preview
+  confirm: Confirm
+  this-could-not-be-done: This could not be done.
+  row-is-back-on-the-queue-queue: '{row} is back on the {queue} queue.'
+  every-failed-job-is-back-on-its: Every failed job is back on its queue.
+  deleted-the-failed-row: 'Deleted the failed {row}.'
+  backlog: Backlog
+  working: Working
+  empty: Empty
+  no-queue-worker-has-reported-since-formatwhen: 'No queue worker has reported since {formatWhen}. Jobs wait until one runs (queue:work or Horizon).'
+  no-queue-worker-has-reported-jobs-wait: 'No queue worker has reported. Jobs wait until one runs (queue:work or Horizon).'
+  run-this-task-now-outside-its-schedule: 'Run this task now, outside its schedule'
+  started-row-its-run-shows-in-the: 'Started {row}. Its run shows in the logs when it finishes.'
+  scheduled-tasks: Scheduled tasks
+  failed-jobs: Failed jobs
+  queues: Queues
+  the-scheduler-is-not-running: The scheduler is not running
+  seconds: Seconds
+  mail-configuration-saved: Mail configuration saved.
+  not-set: Not set
+  map-settings-saved: Map settings saved.
+  members-lose-access-now: Members lose access now
+  navigator-drivers-signed-out: Navigator drivers signed out
+  api-keys-answer-403: API keys answer 403
+  purged-with-a-backup-first: Purged with a backup first
+  members-signed-out-cannot-sign-in: 'Members signed out, cannot sign in'
+  webhooks-paused: Webhooks paused
+  scheduled-tasks-for-the-org-skipped: Scheduled tasks for the org skipped
+  this-suspended: '{this} suspended'
+  suspended: Suspended
+  members-signed-out: Members signed out
+  owner-emailed: Owner emailed
+  api-keys: API keys
+  this-restored: '{this} restored'
+  active-again: Active again
+  this-archived: '{this} archived'
+  purge: Purge
+  this-restored-from-archive: '{this} restored from archive'
+  cancelled-by-an-admin: Cancelled by an admin
+  deletion-of-this-cancelled: 'Deletion of {this} cancelled'
+  schedule-cleared: Schedule cleared
+  limits-of-this-changed: 'Limits of {this} changed'
+  newowner-now-owns-this: '{newOwner} now owns {this}'
+  previous-owner: Previous owner
+  impersonating-owner: 'Impersonating {owner}'
+  needs-attention: Needs attention
+  onboarding-open: Onboarding open
+  archived: Archived
+  this-server-cannot-list-organization-s-own: 'This server cannot list {organization}''s own installs yet; instance-wide extensions serve every organization.'
+  organization-has-no-extensions-installed: '{organization} has no extensions installed.'
+  users: Users
+  drivers: Drivers
+  api-requests-per-minute: API requests per minute
+  sms-per-day-sms-guard: SMS per day (SMS Guard)
+  staff: Staff
+  customers: Customers
+  unverified: Unverified
+  active: Active
+  not-activated: Not activated
+  staff-staff-customers-customers: '{staff} staff · {customers} customers'
+  orders: Orders
+  api-requests: API requests
+  webhooks: Webhooks
+  suspended-members-cannot-sign-in-and-api: Suspended · members cannot sign in and API keys answer 403
+  organization-saved: Organization saved.
+  overview: Overview
+  members: Members
+  limits: Limits
+  activity-and-audit: Activity and audit
+  admin-overview: Admin Overview
+  organizations: Organizations
+  active-admins: Active admins
+  unable-to-load-admin-overview: Unable to load admin overview.
+  scheduler: Scheduler
+  stale: Stale
+  open-jobs: Open jobs
+  none: None
+  review: Review
+  queue: Queue
+  missing: Missing
+  set-up: Set up
+  backups: Backups
+  'off': 'Off'
+  never: Never
+  run-now: Run now
+  send-test: Send test
+  updates: Updates
+  not-checked: Not checked
+  check: Check
+  security-fix: Security fix
+  update: Update
+  current: Current
+  open: Open
+  configured: Configured
+  scheduler-has-not-run-for-formatage: 'Scheduler has not run for {formatAge}'
+  the-scheduler-has-never-run: The scheduler has never run
+  scheduled-backups-are-off: Scheduled backups are off
+  no-successful-backup-for-backups: 'No successful backup for {backups}'
+  title-is-not-configured: '{title} is not configured'
+  fix: Fix
+  purge-jobs-last-ran-formatday-logs-are: 'Purge jobs last ran {formatDay}: logs are not trimmed'
+  count-checks-need-attention: '{count} checks need attention'
+  backup-queued-it-runs-in-the-background-2: Backup queued. It runs in the background; Backups shows its progress.
+  round-min-ago: '{round} min ago'
+  round-days-ago: '{round} days ago'
+  apps-that-sign-in-with-fleetbase: Apps that sign in with Fleetbase
+  api-access: API access
+  the-platform-token-and-apps-that-sign: The platform token and apps that sign in with Fleetbase
+  disabled: Disabled
+  new-app: New app
+  copied: Copied.
+  app-registered: App registered.
+  app-updated: App updated.
+  runs: Runs
+  schedule-and-storage: Schedule and storage
+  database-backups-their-schedule-and-storage-and: 'Database backups, their schedule and storage, and restore'
+  backup-queued-it-runs-in-the-background-3: Backup queued. It runs in the background; Refresh shows its progress.
+  organization-sheet-page: 'Organization sheet › {page}'
+  nothing-in-admin: Nothing in admin
+  'on': 'On'
+  not-set-up: Not set up
+  tested: Tested
+  no-credentials-yet: No credentials yet
+  email: Email
+  off-nobody-can-sign-in-as-another: Off · nobody can sign in as another user
+  on-admins-without-2fa-lose-admin-pages: On · admins without 2FA lose admin pages after the grace period
+  off-admins-choose-for-themselves: Off · admins choose for themselves
+  sign-in-options: Sign-in options
+  saved-the-saved: 'Saved the {saved}.'
+  up-to-date: Up to date
+  update-available: Update available
+  no-longer-supported: No longer supported
+  security-fix-available: Security fix available
+  android-and-web-not-set-up: Android and web · not set up
+  project-firebaseproject-service-account-key: 'Project {firebaseProject} · Service account key'
+  service-account-key: Service account key
+  incomplete: Incomplete
+  the-test-could-not-be-sent: The test could not be sent.
+  push-settings-saved: Push settings saved.
+  jobs-run-inside-the-request-that-starts: Jobs run inside the request that starts them
+  where-jobs-wait-for-a-worker: Where jobs wait for a worker
+  passed: Passed
+  the-test-could-not-run: The test could not run.
+  queue-configuration-saved: Queue configuration saved.
+  decayminutes-min: '{decayMinutes} min'
+  organization: Organization
+  unlimited: Unlimited
+  requests-window: Requests / window
+  note: Note
+  why-this-override-exists: Why this override exists
+  view-organization: View organization
+  remove-override: Remove override
+  rate-limit-settings-saved: Rate limit settings saved.
+  rate-limits-reset-to-the-environment-defaults: Rate limits reset to the environment defaults.
+  reachable-from-the-api: Reachable from the API
+  no-status-was-returned: No status was returned
+  not-reported-by-this-socket-server-version: Not reported by this socket server version
+  what-the-socket-server-runs: What the socket server runs
+  what-happens-to-subscriptions-the-api-does: What happens to subscriptions the API does not authorize
+  sent: Sent
+  where-ses-and-sns-calls-go: Where SES and SNS calls go
+  services-saved: Services saved.
+  admin: Admin
+  monitor: Monitor
+  enforce: Enforce
+  nothing-is-refused-or-counted: Nothing is refused or counted
+  every-message-goes-through-what-would-be: Every message goes through; what would be refused is logged
+  refuses-over-budget-messages-and-pauses-abusers: Refuses over-budget messages and pauses abusers
+  messages-day: Messages / day
+  allowed-countries: Allowed countries
+  any-or-e-g-gb-fr: 'Any; or e.g. GB, FR'
+  why-this-exception-exists: Why this exception exists
+  remove-exception: Remove exception
+  scope: Scope
+  reason: Reason
+  until: Until
+  automatic: Automatic
+  lift-pause: Lift pause
+  blocked: Blocked
+  numbers: Numbers
+  daily-budget: Daily budget
+  paused: Paused
+  last-send: Last send
+  sms-guard-settings-saved: SMS guard settings saved.
+  sms-guard-reset-to-the-environment-defaults: SMS guard reset to the environment defaults.
+  sms-paused: SMS paused.
+  sms-resumed: SMS resumed.
+  whole-platform: Whole platform
+  off-sms-is-not-budgeted: Off · SMS is not budgeted
+  sms-settings-saved: SMS settings saved.
+  where-uploaded-files-are-kept: Where uploaded files are kept
+  filesystem-configuration-saved: Filesystem configuration saved.
+  two-factor-policy-saved: Two-factor policy saved.
+  newest-first: Newest first
+  oldest-first: Oldest first
+  name-a-z: Name A–Z
+  last-signed-in: Last signed in
+  system-admin: System admin
+  owner: Owner
+  member: Member
+  driver: Driver
+  customer: Customer
+  any: Any
+  count-members: '{count} members'
+  signed-out-now: Signed out now
+  email-to-the-user: Email to the user
+  access: Access
+  expires: Expires
+  two-factor: Two-factor
+  returns-to: Returns to
+  sessions: Sessions
+  identity-checked-by: Identity checked by
+  ends-sessions: Ends sessions
+  revoked: Revoked
+  next-sign-in: Next sign-in
+  signed-in-as: Signed in as
+  ends-after: Ends after
+  logged-in-the-audit-log: Logged in the audit log
+  done-of-count-members-verb: '{done} of {count} members {verb}'
+  resolved: Resolved
+  this-can-sign-in-again: '{this} can sign in again'
+  two-factor-reset-for-this: 'Two-factor reset for {this}'
+  reset: Reset
+  sessions-of-this-revoked: 'Sessions of {this} revoked'
+  tokens: Tokens
+  devices: Devices
+  this-is-a-system-admin: '{this} is a system admin'
+  this-is-no-longer-a-system-admin: '{this} is no longer a system admin'
+  this-marked-verified: '{this} marked verified'
+  verification-sent-to-this: 'Verification sent to {this}'
+  phone: Phone
+  reset-link-sent: Reset link sent
+  one-time-password-set: One-time password set
+  sent-to: Sent to
+  impersonating-this: 'Impersonating {this}'
+  system-admins: System admins
+  everything: Everything
+  sign-ins: Sign-ins
+  admin-actions: Admin actions
+  membership-activated: Membership activated.
+  membership-deactivated: Membership deactivated.
+  removed-from-companyname: 'Removed from {companyname}.'
+  added-to-pick: 'Added to {pick}.'
+  name: Name
+  type: Type
+  created: Created
+  email-verified: Email verified
+  phone-verified: Phone verified
+  not-an-admin: Not an admin
+  not-an-admin-grant-needs-2fa-on: Not an admin · grant needs 2FA on first
+  profile: Profile
+  activity: Activity
+  missing-metric-slug: Missing metric slug.
+  unable-to-load-metric: Unable to load metric.
+  admin-summary: Admin Summary
+  no-items-require-attention: No items require attention.
+  missing-dashboard-widget-slug: Missing dashboard widget slug.
+  unable-to-load-dashboard-widget: Unable to load dashboard widget.
+  pending-attention: Pending attention
+  unavailable: Unavailable
+  hello-world-from-fleetbase: "Hello World from Fleetbase \U0001F680"
+  this-is-a-test-push-notification: This is a test push notification!
+  notification-channel-s-configuration-saved: Notification channel's configuration saved.
+  rotate-the-secret-for-app: 'Rotate the secret for {app}?'
+  the-current-secret-stops-working-immediately-the: The current secret stops working immediately. The app cannot get new tokens until it is updated with the new secret.
+  rotate-secret: Rotate secret
+  turn-off-app: 'Turn off {app}?'
+  turn-app-back-on: 'Turn {app} back on?'
+  everyone-signed-in-through-this-app-is: 'Everyone signed in through this app is signed out, and every access it holds is revoked. Turning it back on does not restore them; users authorize it again.'
+  people-can-authorize-the-app-again: People can authorize the app again.
+  turn-off: Turn off
+  turn-on: Turn on
+  access-revoked: Access revoked.
+  run-check-configuration-to-confirm-provider-acce: 'Run "Check configuration" to confirm {provider} accepts these credentials before offering it.'
+  oauth-configuration-saved: OAuth configuration saved.
+  this-is-a-fleetbase-sms-test: This is a Fleetbase SMS test.
+  off-tokens-are-verified-nothing-is-denied: 'Off: tokens are verified, nothing is denied'
+  log-would-be-denials-are-logged-nothing: 'Log: would-be denials are logged, nothing is denied'
+  enforce-unauthorized-subscriptions-and-client-pu: 'Enforce: unauthorized subscriptions and client publishing are refused'
+  socket-settings-saved-the-socket-server-applies: Socket settings saved. The socket server applies them within about 30 seconds.
+  enforce-socket-authentication: Enforce socket authentication?
+  save-and-enforce: Save and enforce
+  ending-impersonation-session: Ending impersonation session.
+  remove-authenticator-app: Remove authenticator app
+  authenticator-app-removed: Authenticator app removed.
+  recovery-codes-copied: Recovery codes copied.
+  could-not-copy-select-the-codes-and: Could not copy. Select the codes and copy them instead.
+  validate-current-password: Validate Current Password
+  validate-password: Validate Password
+  invalid-current-password: Invalid current password.
+  welcome-to-fleetbase: Welcome to Fleetbase!
+  email-successfully-verified: Email successfully verified!
+  welcome-to-t: 'Welcome to {t}'
+  verify-account-by-phone: Verify Account by Phone
+  send: Send
+  no-phone-number-provided: No phone number provided.
+  verification-code-sms-sent: Verification code SMS sent!
+  resend-verification-code: Resend Verification Code
+  no-email-number-provided: No email number provided.
+  verification-code-email-sent: Verification code email sent!
+  email-change-verification-sent-confirm-the-new: Email change verification sent. Confirm the new address before your login email changes.
+  failed-to-request-email-change: Failed to request email change.
+  password-changed-successfully: Password changed successfully.
+  failed-to-change-password: Failed to change password.
+  profile-changes-saved: Profile changes saved.
+  invitation-from-organization-declined: 'Invitation from {organization} declined'
+  leave-organization: 'Leave {organization}?'
+  stay: Stay
+  leave: Leave
+  choose-a-new-owner-first: Choose a new owner first
+  give-organization-to-someone-else: 'Give {organization} to someone else'
+  give-it-and-leave: Give it and leave
+  give-it: Give it
+  organization-has-a-new-owner: '{organization} has a new owner'
+  light: Light
+  dark: Dark
+  branding-settings-saved: Branding settings saved.
+  organization-users: Organization users
+  api-calls: API calls
+  webhook-callbacks: Webhook callbacks
+  organization-updated: Organization updated.
+  update-organization-status: Update Organization Status
+  set-this-organization-status-to-status: 'Set this organization status to {status}?'
+  update-status: Update Status
+  organization-status-updated: Organization status updated.
+  mark-onboarding-complete: Mark Onboarding Complete
+  mark-onboarding-incomplete: Mark Onboarding Incomplete
+  mark-this-organization-onboarding-as-complete: Mark this organization onboarding as complete?
+  mark-this-organization-onboarding-as-incomplete: Mark this organization onboarding as incomplete?
+  mark-complete: Mark Complete
+  mark-incomplete: Mark Incomplete
+  organization-onboarding-updated: Organization onboarding updated.
+  two-factor-authentication: Two-factor authentication
+  linked-sign-in-providers: Linked sign-in providers
+  last-sign-in: Last sign-in
+  impersonate: Impersonate
+  change-password: Change Password
+  verify: Verify
+  activate: Activate
+  deactivate: Deactivate
+  transfer-ownership: Transfer Ownership
+  remove-from-organization: Remove from Organization
+  now-impersonating-email: 'Now impersonating {email}...'
+  transfer-organization-ownership-to-email: 'Transfer organization ownership to {email}?'
+  organization-ownership-transferred: Organization ownership transferred.
+  impersonate-owner: Impersonate Owner
+  copy-public-id: Copy Public ID
+  copy-uuid: Copy UUID
+  refresh: Refresh
+  edit-settings: Edit Settings
+  label-copied-to-clipboard: '{label} copied to clipboard.'
+  this-organization-does-not-have-an-owner: This organization does not have an owner to impersonate.
+  now-impersonating-owner: 'Now impersonating {owner}...'
+  views: Views
+  needs-attention-2: Needs Attention
+  missing-owner: Missing Owner
+  incomplete-onboarding: Incomplete Onboarding
+  inactive-status: Inactive Status
+  clear-view: Clear View
+  export: Export
+  export-selected: Export selected
+  pending: Pending
+  missing-owner-2: Missing owner
+  owner-email: Owner email
+  country: Country
+  timezone: Timezone
+  onboarding: Onboarding
+  complete: Complete
+  last-updated: Last Updated
+  view-organization-2: View Organization
+  open-activity: Open Activity
+  owner-name: Owner name
+  owner-phone: Owner phone
+  owner-ip-address: Owner IP address
+  organization-type: Organization type
+  registered-on-or-after: Registered on or after
+  registered-on-or-before: Registered on or before
+  updated-on-or-after: Updated on or after
+  updated-on-or-before: Updated on or before
+  count-notifications-deleted: '{count} notifications deleted'
+  count-notifications-marked-as-read: '{count} notifications marked as read'
+  notification-marked-as-read: Notification marked as read.
+  authentication-settings-saved: Authentication settings saved.
+  organization-changes-successfully-saved: Organization changes successfully saved.
+  notification-settings-successfully-saved: Notification settings successfully saved.
+  invitation-accepted-welcome-to-fleetbase: 'Invitation accepted, welcome to Fleetbase!'
+  set-a-new-password: Set a new password
+  configuration-health-for-mail-queue-filesystem-s: 'Configuration health for mail, queue, filesystem, socket, notifications, and scheduler.'
+  system-diagnostics: System Diagnostics
+  recent-sensitive-activity-across-admin-managed-r: Recent sensitive activity across admin-managed resources.
+  admin-activity: Admin Activity
+  organizations-that-need-support-ownership-onboar: 'Organizations that need support, ownership, onboarding, or status review.'
+  organization-risk-queue: Organization Risk Queue
+  missing-or-risky-system-configuration-detected-b: Missing or risky system configuration detected by the console host.
+  configuration-gaps: Configuration Gaps
+  user-and-organization-creation-trend-for-the: User and organization creation trend for the current and previous 30-day windows.
+  platform-growth-trend: Platform Growth Trend
+  sign-in-security: Sign-in & security
+  not-acknowledged: Not acknowledged
+  not-resolved: Not resolved
+  visibly-see: Visibly See
+  never-executed: Never executed
+  freqlabel-on-days-times: '{freqLabel} on {days}{times}'
+  you-do-not-have-authorization-to-access: You do not have authorization to access admin!
+  not-available-on-this-server-yet: Not available on this server yet.
+  from-your-authenticator-app: From your authenticator app
+  sent-to-destination: 'Sent to {destination}'
+  platform: Platform
+  maintenance: Maintenance
+  health-checks-what-needs-attention-and-the: 'Health checks, what needs attention and the figures'
+  every-organization-on-this-instance-its-members: 'Every organization on this instance, its members and moderation'
+  branding: Branding
+  console-icon-and-logo-and-the-default: 'Console icon and logo, and the default theme'
+  jobs-and-schedule: Jobs and schedule
+  scheduled-tasks-their-runs-failed-jobs-and: 'Scheduled tasks, their runs, failed jobs and queues'
+  every-person-across-organizations-and-the-system: 'Every person across organizations, and the system admins'
+  sign-in-and-2fa: Sign-in and 2FA
+  social-sign-in-the-two-factor-policy: 'Social sign-in, the two-factor policy, sessions and impersonation'
+  sign-in-with-google: Sign in with Google
+  sign-in-with-microsoft: Sign in with Microsoft
+  sign-in-with-github: Sign in with GitHub
+  sign-in-with-apple: Sign in with Apple
+  two-factor-for-everyone: Two-factor for everyone
+  two-factor-required-for-admins: Two-factor required for admins
+  two-factor-methods: Two-factor methods
+  session-lifetime: Session lifetime
+  impersonation-policy: Impersonation policy
+  link-accounts-by-verified-email: Link accounts by verified email
+  rotate-the-platform-token: Rotate the platform token
+  rotate-an-app-secret: Rotate an app secret
+  traffic-and-abuse: Traffic and abuse
+  rate-limits-api-consumers-and-sms-guard: 'Rate limits, API consumers and SMS Guard'
+  requests-per-minute: Requests per minute
+  organization-overrides: Organization overrides
+  api-consumers: API consumers
+  sms-guard-budgets: SMS Guard budgets
+  messaging: Messaging
+  email-sms-and-push-notifications-each-with: 'Email, SMS and push notifications, each with a test'
+  mail-driver: Mail driver
+  from-address: From address
+  send-test-email: Send test email
+  sms-providers: SMS providers
+  sms-routing-rules: SMS routing rules
+  email-branding: Email branding
+  apple-push-apns: Apple push (APNs)
+  firebase-push-fcm: Firebase push (FCM)
+  storage: Storage
+  where-files-are-kept-with-a-test: 'Where files are kept, with a test'
+  default-disk: Default disk
+  s3-bucket: S3 bucket
+  infrastructure: Infrastructure
+  queue-realtime-database-and-cache: 'Queue, realtime, database and cache'
+  queue-connection: Queue connection
+  realtime-socket-server: Realtime socket server
+  database-connection: Database connection
+  maps-and-routing: Maps and routing
+  map-provider-routing-engines-live-tracking-defau: 'Map provider, routing engines, live tracking defaults'
+  google-maps-api-key: Google Maps API key
+  map-locale: Map locale
+  services: Services
+  aws-ipinfo-sentry-and-other-connected-services: 'AWS, IPInfo, Sentry and other connected services'
+  aws-credentials: AWS credentials
+  what-is-installed-its-version-its-health: 'What is installed, its version, its health and where it adds pages'
+  registry-connection: Registry connection
+  backup-schedule: Backup schedule
+  backup-storage-disk: Backup storage disk
+  backup-retention: Backup retention
+  download-a-backup: Download a backup
+  restore-a-backup: Restore a backup
+  audit-log: Audit log
+  every-admin-action-with-who-where-and: 'Every admin action, with who, where and the change'
+  data-retention: Data retention
+  how-long-each-log-is-kept-before: How long each log is kept before it is purged
+  audit-log-retention: Audit log retention
+  archived-organizations-purge: Archived organizations purge
+  the-version-this-instance-runs-and-what: The version this instance runs and what is new
+  your-browser-storage-is-full-your-onboarding: Your browser storage is full. Your onboarding progress will be saved temporarily but may be lost if you close this tab. Please complete the onboarding process in this session.
+  no-email-address-provided: No email address provided.
+  count-times-an-hour: '{count} times an hour'
+  never-run: Never run
+  open-sheet: Open sheet
+  impersonate-owner-2: Impersonate owner
+  change-limits: Change limits
+  transfer-ownership-2: Transfer ownership
+  suspend: Suspend…
+  restore: Restore…
+  archive: Archive…
+  restore-from-archive: Restore from archive…
+  archived-purge-day: 'Archived · purge {day}'
+  inactive: Inactive
+  deletion-due: Deletion due
+  impersonate-2: Impersonate…
+  verify-email-or-phone: Verify email or phone…
+  reset-password: Reset password…
+  revoke-sessions: Revoke sessions…
+  reset-two-factor: Reset two-factor…
+  grant-system-admin: Grant system admin…
+  revoke-system-admin: Revoke system admin…
+  unsuspend: Unsuspend…
+  developers-console: Developers Console
+  receive-a-unique-code-via-sms: Receive a unique code via SMS
+  receive-a-unique-code-via-email: Receive a unique code via Email
+  get-codes-from-an-app-like-authy: 'Get codes from an app like Authy, 1Password, Microsoft Authenticator, or Google Authenticator'
+
+ember-ui-js:
+  all: All
+  comments: Comments
+  changes: Changes
+  created: Created
+  deleted: Deleted
+  restored: Restored
+  updated: Updated
+  untitled-chat: Untitled Chat
+  no-messages-yet: No messages yet
+  sent-a-message: Sent a message
+  message-title: 'Message {title}'
+  are-you-sure-you-wish-to-end: 'Are you sure you wish to end this chat ({title})?'
+  once-this-chat-is-ended-it-will: 'Once this chat is ended, it will no longer be accessible for anyone.'
+  unable-to-create-chat: Unable to create chat.
+  are-you-sure-you-would-like-to: Are you sure you would like to leave this chat?
+  are-you-sure-you-wish-to-remove: 'Are you sure you wish to remove this participant ({participant}) from the chat?'
+  once-you-leave-this-chat-you-will: Once you leave this chat you will not be able to access this chat unless you are added as a participant again
+  proceeding-remove-this-participant-from-the-chat: Proceeding remove this participant from the chat.
+  edit-chat-channel-name: Edit chat channel name
+  save-changes: Save Changes
+  name-required-to-save-changes: Name required to save changes.
+  pages: Pages
+  module: Module
+  open-beside-this-page: Open beside this page
+  open-in-a-new-tab: Open in a new tab
+  search-fleetbase: Search Fleetbase
+  open-beside-this-page-2: Open beside this page…
+  open-in-a-new-tab-2: Open in a new tab…
+  go-to-search-or-run: 'Go to, search or run…'
+  delete-this-comment: Delete this comment?
+  it-is-gone-for-everyone-this-cannot: It is gone for everyone. This cannot be undone.
+  delete-this-comment-and-replies: 'Delete this comment and {replies}?'
+  they-are-gone-for-everyone-this-cannot: They are gone for everyone. This cannot be undone.
+  full-row: Full row
+  new-custom-field-group: New custom field group
+  untitled-field: Untitled Field
+  delete-this-field-group: Delete this field group?
+  once-this-field-group-is-deleted-it: Once this field group is deleted it will not be recoverable and you will lose all custom fields inside.
+  delete: Delete
+  delete-this-custom-field: Delete this custom field?
+  once-this-custom-field-is-deleted-it: Once this custom field is deleted it will not be recoverable and you will lose all data assosciated.
+  added-n: 'Added ×{n}'
+  any: Any
+  all-records: All records
+  the-view-could-not-be-saved: The view could not be saved.
+  fleetbase-legal-notices: Fleetbase Legal Notices
+  done: Done
+  untitled-column: Untitled Column
+  count-unsaved-changes: '{count} unsaved changes'
+  resize-panes-ratiopercent-ratiopercent2: 'Resize panes, {ratioPercent} / {ratioPercent2}'
+  split-percent-percent2: 'Split {percent} / {percent2}'
+  swap-panes: Swap panes
+  open-split-page-as-its-own-tab: Open split page as its own tab
+  close-split: Close split
+  show-every-section: Show every section
+  show-only-title: 'Show only {title}'
+  show-fewer: Show fewer
+  title-pages: '{title} pages'
+  module-pages: Module pages
+  not-available: Not available
+  fleetbase-is-being-upgraded: Fleetbase is being upgraded
+  it-was-deleted-moved-or-never-existed: 'It was deleted, moved or never existed. Your other tabs are still open.'
+  we-ll-be-back-in-a-few: We’ll be back in a few minutes. Drivers can keep working in the app; their updates sync when we’re back.
+  something-went-wrong-on-our-side-the: Something went wrong on our side. The other modules are still working.
+  home: Home
+  organization-settings: Organization settings
+  create-or-join-organizations: Create or join organizations
+  explore-extensions: Explore extensions
+  admin: Admin
+  logout: Logout
+  view-profile: View Profile
+  show-keyboard-shortcuts: Show keyboard shortcuts
+  changelog: Changelog
+  developers: Developers
+  join-discord-community: Join Discord Community
+  help-support: Help & Support
+  documentation: Documentation
+  fleetbase-documentation: Fleetbase Documentation
+  you-don-t-have-access-to-modulename: 'You don’t have access to {moduleName}'
+  alerts: Alerts
+  orders: Orders
+  billing: Billing
+  mentions: Mentions
+  notification: Notification
+  needs-action: Needs action
+  today: Today
+  earlier: Earlier
+  notifications: Notifications
+  untitled: Untitled
+  no-records-match-these-filters: 'No {records} match these filters'
+  panel: Panel
+  light: Light
+  dark: Dark
+  auto: Auto
+  invitation-from-organization-declined: 'Invitation from {organization} declined'
+  map: Map
+  table: Table
+  board: Board
+  there-are-no-releases-yet: There are no releases yet.
+  the-release-notes-could-not-be-loaded: The release notes could not be loaded. The full changelog is on GitHub.
+  left-half: Left half
+  right-half: Right half
+  left-third: Left third
+  right-third: Right third
+  left-two-thirds: Left two thirds
+  right-two-thirds: Right two thirds
+  centre-third: Centre third
+  fill-the-screen: Fill the screen
+  top-half: Top half
+  bottom-half: Bottom half
+  top-left-quarter: Top left quarter
+  top-right-quarter: Top right quarter
+  bottom-left-quarter: Bottom left quarter
+  bottom-right-quarter: Bottom right quarter
+  title-guide: '{title} guide'
+  drop-to-fill-the-screen: Drop to fill the screen
+  drop-to-fill-the-tolowercase: 'Drop to fill the {toLowerCase}'
+  invalid-component-definition-expected-an-extensi: Invalid component definition. Expected an ExtensionComponent with engine and path/class properties.
+  library-couldn-t-load: '{library} couldn’t load'
+  preview-metadata: Preview metadata
+  key-is-required: Key is required
+  must-be-snake-case-start-with-a: 'Must be snake_case (start with a letter, a-z0-9_)'
+  key-must-be-unique: Key must be unique
+  unable-to-load-the-changelog: Unable to load the changelog.
+  join-organization: 'Join {organization}?'
+  sets-settled: 'Sets {settled}.'
+  enter-the-code-from-the-email: Enter the code from the email.
+  give-it-a-name: Give it a name.
+  choose-its-time-zone: Choose its time zone.
+  text: Text
+  integer: Integer
+  decimal: Decimal
+  date: Date
+  date-time: Date & Time
+  boolean: Boolean
+  calculate-the-number-of-days-between-two: Calculate the number of days between two dates
+  combine-multiple-text-fields: Combine multiple text fields
+  return-different-values-based-on-conditions: Return different values based on conditions
+  read-a-number-stored-in-a-json: 'Read a number stored in a JSON column such as meta, e.g. an order total in cents, as a decimal'
+  bucket-rows-by-month-use-it-as: Bucket rows by month; use it as a Group By column
+  reference-related-columns-by-their-path-as: 'Reference related columns by their path, as listed in the column picker, e.g. a quantity kept in order item metadata'
+  divide-with-protection-against-division-by-zero: Divide with protection against division by zero
+  no-createlabel-with-this-name: 'No {createLabel} with this name'
+  add-term: 'Add "{term}"...'
+  summaries: Summaries
+  one-value-across-every-matching-row-or: 'One value across every matching row, or one per group when the report is grouped. Select them on their own for a totals row, or add a Group By to combine them with other fields.'
+  edit-computed-column: Edit Computed Column
+  add-computed-column: Add Computed Column
+  update: Update
+  add: Add
+  no-conditions: No conditions
+  'true': 'True'
+  'false': 'False'
+  count: Count
+  count-distinct: Count Distinct
+  sum: Sum
+  average: Average
+  minimum: Minimum
+  maximum: Maximum
+  concatenate: Concatenate
+  all-records-2: All Records
+  select-columns-first-to-enable-grouping: Select columns first to enable grouping
+  no-non-aggregated-columns-available-for-grouping: No non-aggregated columns available for grouping
+  ascending: Ascending
+  descending: Descending
+  select-columns-first-to-enable-sorting: Select columns first to enable sorting
+  fn-of-bylabel: '{fn} of {byLabel}'
+  configuration: Configuration
+  preview: Preview
+  failed-to-load-data-sources: Failed to load data sources
+  more-actions: More actions
+  could-not-load-the-rest: Could not load the rest
+  sign-here: Sign here
+  no-signature: No signature
+  no-records-yet: No records yet
+  read-guide: Read guide
+  needs-attention: Needs attention
+  new-workspace: New workspace
+  rename-workspace: Rename workspace
+  rows-from-datasource: 'Rows from {datasource}'
+  rows-from-a-variable: Rows from a variable
+  rows-from-queryendpoint: 'Rows from {queryendpoint}'
+  rows-from-a-query: Rows from a query
+  qr-code: QR Code
+  enter-an-api-endpoint-to-query: Enter an API endpoint to query.
+  enter-a-path-on-the-fleetbase-api: 'Enter a path on the Fleetbase API, not a full URL — requests are sent with your session credentials.'
+  regular: Regular
+  medium: Medium
+  semi-bold: Semi Bold
+  bold: Bold
+  extra-bold: Extra Bold
+  black: Black
+  solid: Solid
+  dashed: Dashed
+  dotted: Dotted
+  cover: Cover
+  contain: Contain
+  fill: Fill
+  none: None
+  image-upload-failed-message: 'Image upload failed: {message}'
+  rectangle: Rectangle
+  circle: Circle
+  a4-210-297-mm: A4 (210 × 297 mm)
+  a3-297-420-mm: A3 (297 × 420 mm)
+  a5-148-210-mm: A5 (148 × 210 mm)
+  letter-216-279-mm: Letter (216 × 279 mm)
+  legal-216-356-mm: Legal (216 × 356 mm)
+  custom: Custom
+  portrait: Portrait
+  landscape: Landscape
+  order: Order
+  driver: Driver
+  place: Place
+  vendor: Vendor
+  contact: Contact
+  issue: Issue
+  vehicle: Vehicle
+  fuel-report: Fuel Report
+  purchase-rate: Purchase Rate
+  label-is-required: Label is required.
+  please-select-a-resource-type: Please select a resource type.
+  image: Image
+  line: Line
+  shape: Shape
+  barcode: Barcode
+  unbalanced-curly-braces-in-formula: Unbalanced curly braces in formula.
+  company-name: Company Name
+  company-email: Company Email
+  company-phone: Company Phone
+  company-address: Company Address
+  company-logo-url: Company Logo URL
+  current-user: Current User
+  user-email: User Email
+  current-datetime: Current DateTime
+  today-s-date: Today's Date
+  current-year: Current Year
+  queries: Queries
+  italic: Italic
+  underline: Underline
+  strikethrough: Strikethrough
+  superscript: Superscript
+  subscript: Subscript
+  heading-1: Heading 1
+  heading-2: Heading 2
+  heading-3: Heading 3
+  serif: Serif
+  monospace: Monospace
+  unset: Unset
+  add-column-before: Add Column Before
+  add-column-after: Add Column After
+  delete-column: Delete Column
+  add-row-before: Add Row Before
+  add-row-after: Add Row After
+  delete-row: Delete Row
+  delete-table: Delete Table
+  insert-a-youtube-video: Insert a Youtube Video
+  youtube-video-url-is-invalid: Youtube video URL is invalid.
+  insert-a-table: Insert a Table
+  enter-unitname: 'Enter {unitName}'
+  no-email: No email
+  select-report: Select report
+  confirm: Confirm
+  failed-to-load-record: Failed to load record.
+  edit: Edit
+  no-columns-selected: No columns selected
+  invalid-coordinates: Invalid coordinates
+  display-a-saved-report: Display a saved report
+  report: Report
+  loading: Loading...
+  you-are-in-name: 'You are in {name}'
+  minutes-min-ago: '{minutes} min ago'
+  search-and-commands: Search and commands
+  chat-and-ai: Chat and AI
+  switch-module: Switch module
+  customize-the-dock: Customize the dock
+  focus-mode: Focus mode
+  show-shortcuts: Show shortcuts
+  close-a-panel-or-dialog: Close a panel or dialog
+  everywhere: Everywhere
+  tabs: Tabs
+  next-tab: Next tab
+  previous-tab: Previous tab
+  open-beside-the-current-page: Open beside the current page
+  search: Search
+  move-between-results: Move between results
+  open-a-result: Open a result
+  settings: Settings
+  save-changes-2: Save changes
+  inner: Inner
+  left: Left
+  right: Right
+  full: Full
+  the-report-could-not-be-run: The report could not be run.
+  email: Email
+  phone: Phone
+  role: Role
+  company: Company
+  last-seen: Last seen
+  status: Status
+  owner: Owner
+  members: Members
+  country: Country
+  timezone: Timezone
+  description: Description
+  guard: Guard
+  policies: Policies
+  permissions: Permissions
+  type: Type
+  size: Size
+  uploaded-by: Uploaded by
+  uploaded: Uploaded
+  parent: Parent
+  for: For
+  icon: Icon
+  colour: Colour
+  ctrl: 'Ctrl '

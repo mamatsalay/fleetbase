@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { next } from '@ember/runloop';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * `Admin::ShellContext` — System admin's place in the context bar (SH1):
@@ -28,11 +29,11 @@ export default class AdminShellContextComponent extends Component {
 
     get crumbs() {
         const tabTitle = this.adminNavigation.currentPage?.title ?? 'System admin';
-        const crumbs = [{ label: 'Admin', route: 'console.admin.index', tabTitle }];
+        const crumbs = [{ label: translate('console-js.admin', 'Admin'), route: 'console.admin.index', tabTitle }];
         const extension = this.adminNavigation.openExtension;
         const page = this.adminNavigation.currentPage;
         if (extension) {
-            crumbs.push({ label: 'Extensions', route: 'console.admin.virtual', models: ['extensions'], query: { view: 'extensions' }, tabTitle });
+            crumbs.push({ label: translate('console-js.extensions', 'Extensions'), route: 'console.admin.virtual', models: ['extensions'], query: { view: 'extensions' }, tabTitle });
             crumbs.push({ label: extension.title, tabTitle });
         }
         // A page in a group names its group (Platform › Messaging); People's pages stand alone (Organizations).

@@ -6,14 +6,45 @@ import { task } from 'ember-concurrency';
 import { format, isValid } from 'date-fns';
 import organizationStatus from '../../../utils/admin/organization-status';
 import { organizationActions } from '../../../utils/admin/organization-actions';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export const TABS = [
-    { id: 'overview', label: 'Overview' },
-    { id: 'members', label: 'Members' },
-    { id: 'limits', label: 'Limits' },
-    { id: 'extensions', label: 'Extensions' },
-    { id: 'activity', label: 'Activity and audit' },
-    { id: 'settings', label: 'Settings' },
+    {
+        id: 'overview',
+        get label() {
+            return translate('console-js.overview', 'Overview');
+        },
+    },
+    {
+        id: 'members',
+        get label() {
+            return translate('console-js.members', 'Members');
+        },
+    },
+    {
+        id: 'limits',
+        get label() {
+            return translate('console-js.limits', 'Limits');
+        },
+    },
+    {
+        id: 'extensions',
+        get label() {
+            return translate('console-js.extensions', 'Extensions');
+        },
+    },
+    {
+        id: 'activity',
+        get label() {
+            return translate('console-js.activity-and-audit', 'Activity and audit');
+        },
+    },
+    {
+        id: 'settings',
+        get label() {
+            return translate('console-js.settings', 'Settings');
+        },
+    },
 ];
 
 /**

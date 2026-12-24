@@ -2,6 +2,7 @@ import ConfigureServicesComponent from '../configure/services';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * The services this page configures: each a row, and its fields in a sheet.
@@ -18,7 +19,17 @@ const SERVICES = [
         fields: [
             ['awsKey', 'Access key ID', { mono: true, placeholder: 'AKIA…' }],
             ['awsSecret', 'Secret access key', { secret: true }],
-            ['awsRegion', 'Region', { mono: true, placeholder: 'us-east-1', sub: 'Where SES and SNS calls go' }],
+            [
+                'awsRegion',
+                'Region',
+                {
+                    mono: true,
+                    placeholder: 'us-east-1',
+                    get sub() {
+                        return translate('console-js.where-ses-and-sns-calls-go', 'Where SES and SNS calls go');
+                    },
+                },
+            ],
         ],
         required: ['awsKey', 'awsSecret'],
     },
@@ -153,7 +164,7 @@ export default class AdminServicesSettingsComponent extends ConfigureServicesCom
             });
             this.snapshot();
             this.editing = null;
-            this.notifications.success('Services saved.');
+            this.notifications.success(translate('console-js.services-saved', 'Services saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

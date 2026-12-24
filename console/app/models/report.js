@@ -5,6 +5,7 @@ import { getOwner } from '@ember/application';
 import fleetbaseApiFetch from '@fleetbase/ember-core/utils/fleetbase-api-fetch';
 import { isPresent } from '@ember/utils';
 import { format, formatDistanceToNow } from 'date-fns';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ReportModel extends Model {
     /** @ids */
@@ -182,7 +183,7 @@ export default class ReportModel extends Model {
 
     @computed('last_executed_at') get lastExecutedDisplay() {
         if (!this.last_executed_at) {
-            return 'Never executed';
+            return translate('console-js.never-executed', 'Never executed');
         }
 
         return this.last_executed_at.toLocaleDateString() + ' ' + this.last_executed_at.toLocaleTimeString();

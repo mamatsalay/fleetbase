@@ -5,12 +5,33 @@ import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { format, isValid, parseISO } from 'date-fns';
 import { userStatus, userActions, isAdminUser, hasTwoFa } from '../../../utils/admin/user-actions';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export const USER_TABS = [
-    { id: 'profile', label: 'Profile' },
-    { id: 'security', label: 'Security' },
-    { id: 'organizations', label: 'Organizations' },
-    { id: 'activity', label: 'Activity' },
+    {
+        id: 'profile',
+        get label() {
+            return translate('console-js.profile', 'Profile');
+        },
+    },
+    {
+        id: 'security',
+        get label() {
+            return translate('console-js.security', 'Security');
+        },
+    },
+    {
+        id: 'organizations',
+        get label() {
+            return translate('console-js.organizations', 'Organizations');
+        },
+    },
+    {
+        id: 'activity',
+        get label() {
+            return translate('console-js.activity', 'Activity');
+        },
+    },
 ];
 
 export function day(value) {

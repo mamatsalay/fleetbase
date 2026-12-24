@@ -4,6 +4,7 @@ import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
 import { format as formatDate } from 'date-fns';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const FIELDS = ['name', 'description', 'redirect_uris', 'allowed_scopes', 'logo_url', 'website_url', 'privacy_url', 'terms_url', 'official', 'development', 'confidential'];
 
@@ -52,11 +53,13 @@ export default class AdminPagesApiAccessComponent extends ConfigureOauthAppsComp
     }
 
     get title() {
-        return this.isAppsView ? 'Apps that sign in with Fleetbase' : 'API access';
+        return this.isAppsView ? translate('console-js.apps-that-sign-in-with-fleetbase', 'Apps that sign in with Fleetbase') : translate('console-js.api-access', 'API access');
     }
 
     get description() {
-        return this.isAppsView ? '“Continue with Fleetbase” for other products' : 'The platform token and apps that sign in with Fleetbase';
+        return this.isAppsView
+            ? '“Continue with Fleetbase” for other products'
+            : translate('console-js.the-platform-token-and-apps-that-sign', 'The platform token and apps that sign in with Fleetbase');
     }
 
     get rows() {
@@ -75,9 +78,9 @@ export default class AdminPagesApiAccessComponent extends ConfigureOauthAppsComp
     get views() {
         const active = this.rows.filter((row) => row.isActive).length;
         return [
-            { id: 'all', label: 'All', count: this.rows.length },
-            { id: 'active', label: 'Active', count: active },
-            { id: 'disabled', label: 'Disabled', count: this.rows.length - active },
+            { id: 'all', label: translate('console-js.all', 'All'), count: this.rows.length },
+            { id: 'active', label: translate('console-js.active', 'Active'), count: active },
+            { id: 'disabled', label: translate('console-js.disabled', 'Disabled'), count: this.rows.length - active },
         ];
     }
 
@@ -149,7 +152,7 @@ export default class AdminPagesApiAccessComponent extends ConfigureOauthAppsComp
         this.startCreate();
         this.savedForm = null;
         this.creating = true;
-        this.adminNavigation.setTrail([{ label: 'New app' }]);
+        this.adminNavigation.setTrail([{ label: translate('console-js.new-app', 'New app') }]);
     }
 
     @action closeSheet() {
@@ -209,7 +212,7 @@ export default class AdminPagesApiAccessComponent extends ConfigureOauthAppsComp
 
     @action copy(value) {
         navigator.clipboard?.writeText(value ?? '');
-        this.notifications.success('Copied.');
+        this.notifications.success(translate('console-js.copied', 'Copied.'));
     }
 
     /** Register or update the open app, then keep it open (a new one with its secret shown once). */
@@ -217,7 +220,7 @@ export default class AdminPagesApiAccessComponent extends ConfigureOauthAppsComp
         try {
             if (this.creating) {
                 const payload = yield this.fetch.post('oauth-server/apps', this.serialize());
-                this.notifications.success('App registered.');
+                this.notifications.success(translate('console-js.app-registered', 'App registered.'));
                 yield this.load.perform();
                 const row = this.rows.find((item) => item.id === payload.app?.id);
                 if (row) {
@@ -226,7 +229,7 @@ export default class AdminPagesApiAccessComponent extends ConfigureOauthAppsComp
                 this.revealedSecret = { app: payload.app, secret: payload.client_secret };
             } else {
                 yield this.fetch.put(`oauth-server/apps/${this.selectedId}`, this.serialize());
-                this.notifications.success('App updated.');
+                this.notifications.success(translate('console-js.app-updated', 'App updated.'));
                 yield this.load.perform();
                 if (this.selected) {
                     this.select(this.selected);

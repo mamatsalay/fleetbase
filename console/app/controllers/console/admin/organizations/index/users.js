@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { later } from '@ember/runloop';
 import window from 'ember-window-mock';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConsoleAdminOrganizationsIndexUsersController extends Controller {
     @service filters;
@@ -102,12 +103,12 @@ export default class ConsoleAdminOrganizationsIndexUsersController extends Contr
             width: '9%',
             actions: [
                 {
-                    label: 'Impersonate',
+                    label: translate('console-js.impersonate', 'Impersonate'),
                     icon: 'user-secret',
                     fn: this.impersonateUser,
                 },
                 {
-                    label: 'Change Password',
+                    label: translate('console-js.change-password', 'Change Password'),
                     icon: 'lock-open',
                     fn: this.changeUserPassword,
                 },
@@ -130,7 +131,7 @@ export default class ConsoleAdminOrganizationsIndexUsersController extends Contr
             const { token } = await this.fetch.post('auth/impersonate', { user: user.id });
             await this.router.transitionTo('console');
             this.session.manuallyAuthenticate(token);
-            this.notifications.info(`Now impersonating ${user.email}...`);
+            this.notifications.info(translate('console-js.now-impersonating-email', 'Now impersonating {email}...', { email: user.email }));
 
             // Handed back so the caller can cancel the pending reload; the same timer on
             // ImpersonatorTray was unreachable once scheduled.

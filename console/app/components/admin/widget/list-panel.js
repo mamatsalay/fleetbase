@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class AdminWidgetListPanelComponent extends Component {
     @service fetch;
@@ -21,7 +22,7 @@ export default class AdminWidgetListPanelComponent extends Component {
     }
 
     get title() {
-        return this.args.options?.title ?? this.data?.title ?? 'Admin Summary';
+        return this.args.options?.title ?? this.data?.title ?? translate('console-js.admin-summary', 'Admin Summary');
     }
 
     get subtitle() {
@@ -37,7 +38,7 @@ export default class AdminWidgetListPanelComponent extends Component {
     }
 
     get emptyText() {
-        return this.data?.empty ?? 'No items require attention.';
+        return this.data?.empty ?? translate('console-js.no-items-require-attention', 'No items require attention.');
     }
 
     get drilldownRoute() {
@@ -79,7 +80,7 @@ export default class AdminWidgetListPanelComponent extends Component {
 
     @task *load() {
         if (!this.slug) {
-            this.error = 'Missing dashboard widget slug.';
+            this.error = translate('console-js.missing-dashboard-widget-slug', 'Missing dashboard widget slug.');
             return;
         }
 
@@ -87,7 +88,7 @@ export default class AdminWidgetListPanelComponent extends Component {
             this.data = yield this.fetch.get(this.endpoint);
             this.error = null;
         } catch (error) {
-            this.error = error?.message ?? 'Unable to load dashboard widget.';
+            this.error = error?.message ?? translate('console-js.unable-to-load-dashboard-widget', 'Unable to load dashboard widget.');
         }
     }
 }

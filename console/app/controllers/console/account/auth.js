@@ -4,6 +4,7 @@ import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
 import getTwoFaMethods from '@fleetbase/console/utils/get-two-fa-methods';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Controller for managing user authentication and password-related actions in the console.
@@ -246,11 +247,13 @@ export default class ConsoleAccountAuthController extends Controller {
                 password: this.currentPassword,
             });
 
-            this.notifications.success('Email change verification sent. Confirm the new address before your login email changes.');
+            this.notifications.success(
+                translate('console-js.email-change-verification-sent-confirm-the-new', 'Email change verification sent. Confirm the new address before your login email changes.')
+            );
             this.newEmail = undefined;
             this.currentPassword = undefined;
         } catch (error) {
-            this.notifications.serverError(error, 'Failed to request email change.');
+            this.notifications.serverError(error, translate('console-js.failed-to-request-email-change', 'Failed to request email change.'));
         }
     }
 
@@ -273,9 +276,9 @@ export default class ConsoleAccountAuthController extends Controller {
                 password_confirmation: this.newConfirmPassword,
             });
 
-            this.notifications.success('Password changed successfully.');
+            this.notifications.success(translate('console-js.password-changed-successfully', 'Password changed successfully.'));
         } catch (error) {
-            this.notifications.serverError(error, 'Failed to change password.');
+            this.notifications.serverError(error, translate('console-js.failed-to-change-password', 'Failed to change password.'));
         }
 
         this.changePasswordCurrentPassword = undefined;

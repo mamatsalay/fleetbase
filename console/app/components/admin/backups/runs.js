@@ -4,13 +4,39 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { formatWhen, formatDay, formatAge, formatBytes, formatDuration, ageMs, newestStart, heartbeatStatus, BACKUP_INTERVALS } from '../../../utils/admin/operations';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const STATUS = {
-    completed: { label: 'Completed', tone: 'ok' },
-    failed: { label: 'Failed', tone: 'crit' },
-    running: { label: 'Running', tone: 'info' },
-    pending: { label: 'Queued', tone: 'neutral' },
-    queued: { label: 'Queued', tone: 'neutral' },
+    completed: {
+        get label() {
+            return translate('console-js.completed', 'Completed');
+        },
+        tone: 'ok',
+    },
+    failed: {
+        get label() {
+            return translate('console-js.failed', 'Failed');
+        },
+        tone: 'crit',
+    },
+    running: {
+        get label() {
+            return translate('console-js.running', 'Running');
+        },
+        tone: 'info',
+    },
+    pending: {
+        get label() {
+            return translate('console-js.queued', 'Queued');
+        },
+        tone: 'neutral',
+    },
+    queued: {
+        get label() {
+            return translate('console-js.queued', 'Queued');
+        },
+        tone: 'neutral',
+    },
 };
 
 /**
@@ -40,20 +66,22 @@ export default class AdminBackupsRunsComponent extends Component {
     }
 
     get downloadNote() {
-        return this.canDownload ? 'Download through a link that expires' : this.adminCapabilities.note('backup_download');
+        return this.canDownload ? translate('console-js.download-through-a-link-that-expires', 'Download through a link that expires') : this.adminCapabilities.note('backup_download');
     }
 
     get verifyNote() {
-        return this.canVerify ? 'Check the file: it opens, its checksum matches and its tables are there' : this.adminCapabilities.note('backup_verify');
+        return this.canVerify
+            ? translate('console-js.check-the-file-it-opens-its-checksum', 'Check the file: it opens, its checksum matches and its tables are there')
+            : this.adminCapabilities.note('backup_verify');
     }
 
     get restoreNote() {
-        return this.canRestore ? 'Restore this backup, with safeguards' : this.adminCapabilities.note('backup_restore');
+        return this.canRestore ? translate('console-js.restore-this-backup-with-safeguards', 'Restore this backup, with safeguards') : this.adminCapabilities.note('backup_restore');
     }
 
     get rows() {
         return (this.args.runs ?? []).map((run) => {
-            const status = run.pruned_at ? { label: 'Pruned', tone: 'neutral' } : (STATUS[run.status] ?? { label: run.status ?? '—', tone: 'neutral' });
+            const status = run.pruned_at ? { label: translate('console-js.pruned', 'Pruned'), tone: 'neutral' } : (STATUS[run.status] ?? { label: run.status ?? '—', tone: 'neutral' });
             const check = this.verified[run.id];
             return {
                 run,
@@ -62,7 +90,11 @@ export default class AdminBackupsRunsComponent extends Component {
                 database: run.connection ?? run.database ?? '—',
                 size: formatBytes(run.size_bytes),
                 took: formatDuration(run.duration_ms),
-                status: check ? (check.ok ? { label: 'Verified', tone: 'ok' } : { label: 'Check failed', tone: 'crit' }) : status,
+                status: check
+                    ? check.ok
+                        ? { label: translate('console-js.verified', 'Verified'), tone: 'ok' }
+                        : { label: translate('console-js.check-failed', 'Check failed'), tone: 'crit' }
+                    : status,
                 statusTitle: check ? check.summary : run.error,
                 isRestorable: run.status === 'completed' && !run.pruned_at,
             };
@@ -76,7 +108,12 @@ export default class AdminBackupsRunsComponent extends Component {
             return null;
         }
         if (!settings.enabled) {
-            return { tone: 'warn', text: 'Scheduled backups are off: only Run backup now makes one.', link: 'Turn them on', go: 'settings' };
+            return {
+                tone: 'warn',
+                text: translate('console-js.scheduled-backups-are-off-only-run-backup', 'Scheduled backups are off: only Run backup now makes one.'),
+                link: 'Turn them on',
+                go: 'settings',
+            };
         }
         const lastGood = this.args.lastSuccess?.completed_at ?? this.args.runs?.find((run) => run.status === 'completed')?.completed_at;
         const interval = BACKUP_INTERVALS[settings.frequency] ?? BACKUP_INTERVALS.daily;

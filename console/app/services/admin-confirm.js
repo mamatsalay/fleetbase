@@ -1,5 +1,6 @@
 import Service, { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Re-confirmation with the admin's own two-factor code before a destructive
@@ -48,8 +49,8 @@ export default class AdminConfirmService extends Service {
             return null;
         }
         if (challenge.method === 'authenticator') {
-            return 'From your authenticator app';
+            return translate('console-js.from-your-authenticator-app', 'From your authenticator app');
         }
-        return challenge.destination ? `Sent to ${challenge.destination}` : null;
+        return challenge.destination ? translate('console-js.sent-to-destination', 'Sent to {destination}', { destination: challenge.destination }) : null;
     }
 }

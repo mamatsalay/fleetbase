@@ -4,6 +4,7 @@ import { capitalize } from '@ember/string';
 import { pluralize } from 'ember-inflector';
 import { format, formatDistanceToNow } from 'date-fns';
 import humanize from '@fleetbase/ember-core/utils/humanize';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export const parserPermissionName = function (permissionName, index = 0) {
     const parts = permissionName.split(' ');
@@ -97,7 +98,7 @@ export default class PermissionModel extends Model {
         }
 
         if (action === 'see') {
-            return 'Visibly See';
+            return translate('console-js.visibly-see', 'Visibly See');
         }
 
         return titleize(action);

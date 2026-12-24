@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { getOwner } from '@ember/application';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** Engines that are instance-wide (they serve every organization), not installed per org. */
 const INSTANCE_WIDE = ['@fleetbase/registry-bridge-engine', '@fleetbase/ledger-engine', '@fleetbase/iam-engine', '@fleetbase/dev-engine'];
@@ -43,10 +44,16 @@ export default class AdminOrganizationsSheetExtensionsComponent extends Componen
 
     get summary() {
         if (this.installed === null && !this.load.isRunning) {
-            return `This server cannot list ${this.args.organization.name}'s own installs yet; instance-wide extensions serve every organization.`;
+            return translate(
+                'console-js.this-server-cannot-list-organization-s-own',
+                "This server cannot list {organization}'s own installs yet; instance-wide extensions serve every organization.",
+                { organization: this.args.organization.name }
+            );
         }
         const count = this.rows.filter((row) => row.isInstalled).length;
-        return count ? `${this.args.organization.name} has ${count} extension${count === 1 ? '' : 's'} installed.` : `${this.args.organization.name} has no extensions installed.`;
+        return count
+            ? `${this.args.organization.name} has ${count} extension${count === 1 ? '' : 's'} installed.`
+            : translate('console-js.organization-has-no-extensions-installed', '{organization} has no extensions installed.', { organization: this.args.organization.name });
     }
 
     @task *load() {

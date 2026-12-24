@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ModalsValidatePasswordComponent extends Component {
     @service fetch;
@@ -20,8 +21,8 @@ export default class ModalsValidatePasswordComponent extends Component {
     }
 
     setupOptions() {
-        this.options.title = 'Validate Current Password';
-        this.options.acceptButtonText = 'Validate Password';
+        this.options.title = translate('console-js.validate-current-password', 'Validate Current Password');
+        this.options.acceptButtonText = translate('console-js.validate-password', 'Validate Password');
         this.options.declineButtonHidden = true;
         this.options.confirm = (modal) => {
             modal.startLoading();
@@ -40,7 +41,7 @@ export default class ModalsValidatePasswordComponent extends Component {
 
             isPasswordValid = true;
         } catch (error) {
-            this.notifications.serverError(error, 'Invalid current password.');
+            this.notifications.serverError(error, translate('console-js.invalid-current-password', 'Invalid current password.'));
         }
 
         if (typeof this.options.onValidated === 'function') {

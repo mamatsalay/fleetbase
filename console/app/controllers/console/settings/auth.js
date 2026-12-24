@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConsoleSettingsAuthController extends Controller {
     @service fetch;
@@ -55,7 +56,7 @@ export default class ConsoleSettingsAuthController extends Controller {
             yield this.fetch.post('companies/auth-settings', {
                 allow_users_change_password: this.allowUsersChangePassword,
             });
-            this.notifications.success('Authentication settings saved.');
+            this.notifications.success(translate('console-js.authentication-settings-saved', 'Authentication settings saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

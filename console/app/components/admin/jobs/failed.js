@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task, timeout } from 'ember-concurrency';
 import { formatWhen } from '../../../utils/admin/operations';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const PAGE_SIZE = 50;
 
@@ -92,7 +93,7 @@ export default class AdminJobsFailedComponent extends Component {
         try {
             yield this.fetch.post('admin/jobs/failed/retry', { ids: [row.id] });
             this.jobs = this.jobs.filter((job) => (job.uuid ?? job.id) !== row.id);
-            this.notifications.success(`${row.name} is back on the ${row.queue} queue.`);
+            this.notifications.success(translate('console-js.row-is-back-on-the-queue-queue', '{row} is back on the {queue} queue.', { row: row.name, queue: row.queue }));
             this.args.onCount?.();
         } catch (error) {
             this.notifications.serverError(error);
@@ -102,7 +103,7 @@ export default class AdminJobsFailedComponent extends Component {
     @task *retryAll() {
         try {
             yield this.fetch.post('admin/jobs/failed/retry', { all: true });
-            this.notifications.success('Every failed job is back on its queue.');
+            this.notifications.success(translate('console-js.every-failed-job-is-back-on-its', 'Every failed job is back on its queue.'));
             this.page = 1;
             yield this.load.perform();
             this.args.onCount?.();
@@ -119,7 +120,7 @@ export default class AdminJobsFailedComponent extends Component {
             if (this.selected?.id === row.id) {
                 this.close();
             }
-            this.notifications.success(`Deleted the failed ${row.name}.`);
+            this.notifications.success(translate('console-js.deleted-the-failed-row', 'Deleted the failed {row}.', { row: row.name }));
             this.args.onCount?.();
         } catch (error) {
             this.notifications.serverError(error);

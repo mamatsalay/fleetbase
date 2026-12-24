@@ -2,6 +2,7 @@ import Controller from '@ember/controller';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConsoleAdminOrganizationsDetailsSettingsController extends Controller {
     @service router;
@@ -33,7 +34,7 @@ export default class ConsoleAdminOrganizationsDetailsSettingsController extends 
     @action async saveOrganization(organization) {
         try {
             await organization.save();
-            this.notifications.success('Organization updated.');
+            this.notifications.success(translate('console-js.organization-updated', 'Organization updated.'));
             this.isEditing = false;
             this.router.refresh();
             return true;
@@ -45,15 +46,15 @@ export default class ConsoleAdminOrganizationsDetailsSettingsController extends 
 
     @action setStatus(status) {
         this.modalsManager.confirm({
-            title: 'Update Organization Status',
-            body: `Set this organization status to ${status}?`,
-            acceptButtonText: 'Update Status',
+            title: translate('console-js.update-organization-status', 'Update Organization Status'),
+            body: translate('console-js.set-this-organization-status-to-status', 'Set this organization status to {status}?', { status }),
+            acceptButtonText: translate('console-js.update-status', 'Update Status'),
             confirm: async (modal) => {
                 modal.startLoading();
 
                 try {
                     await this.fetch.patch(`companies/${this.model.uuid}/status`, { status });
-                    this.notifications.success('Organization status updated.');
+                    this.notifications.success(translate('console-js.organization-status-updated', 'Organization status updated.'));
                     return this.router.refresh();
                 } catch (error) {
                     this.notifications.serverError(error);
@@ -64,15 +65,19 @@ export default class ConsoleAdminOrganizationsDetailsSettingsController extends 
 
     @action setOnboarding(completed) {
         this.modalsManager.confirm({
-            title: completed ? 'Mark Onboarding Complete' : 'Mark Onboarding Incomplete',
-            body: completed ? 'Mark this organization onboarding as complete?' : 'Mark this organization onboarding as incomplete?',
-            acceptButtonText: completed ? 'Mark Complete' : 'Mark Incomplete',
+            title: completed
+                ? translate('console-js.mark-onboarding-complete', 'Mark Onboarding Complete')
+                : translate('console-js.mark-onboarding-incomplete', 'Mark Onboarding Incomplete'),
+            body: completed
+                ? translate('console-js.mark-this-organization-onboarding-as-complete', 'Mark this organization onboarding as complete?')
+                : translate('console-js.mark-this-organization-onboarding-as-incomplete', 'Mark this organization onboarding as incomplete?'),
+            acceptButtonText: completed ? translate('console-js.mark-complete', 'Mark Complete') : translate('console-js.mark-incomplete', 'Mark Incomplete'),
             confirm: async (modal) => {
                 modal.startLoading();
 
                 try {
                     await this.fetch.patch(`companies/${this.model.uuid}/onboarding`, { completed });
-                    this.notifications.success('Organization onboarding updated.');
+                    this.notifications.success(translate('console-js.organization-onboarding-updated', 'Organization onboarding updated.'));
                     return this.router.refresh();
                 } catch (error) {
                     this.notifications.serverError(error);

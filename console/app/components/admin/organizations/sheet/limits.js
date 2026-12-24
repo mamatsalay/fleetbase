@@ -2,13 +2,36 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** Limits known before the limit registry (core-api #359): usage from the org's figures, the instance default. */
 const KNOWN_LIMITS = [
-    { key: 'users', title: 'Users', usageKey: 'users_count' },
-    { key: 'drivers', title: 'Drivers', usageKey: 'drivers_count' },
-    { key: 'api_requests_per_minute', title: 'API requests per minute' },
-    { key: 'sms_per_day', title: 'SMS per day (SMS Guard)' },
+    {
+        key: 'users',
+        get title() {
+            return translate('console-js.users', 'Users');
+        },
+        usageKey: 'users_count',
+    },
+    {
+        key: 'drivers',
+        get title() {
+            return translate('console-js.drivers', 'Drivers');
+        },
+        usageKey: 'drivers_count',
+    },
+    {
+        key: 'api_requests_per_minute',
+        get title() {
+            return translate('console-js.api-requests-per-minute', 'API requests per minute');
+        },
+    },
+    {
+        key: 'sms_per_day',
+        get title() {
+            return translate('console-js.sms-per-day-sms-guard', 'SMS per day (SMS Guard)');
+        },
+    },
 ];
 
 const SOURCES = { default: 'Default', override: 'Override' };

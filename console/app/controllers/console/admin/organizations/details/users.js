@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { later } from '@ember/runloop';
 import window from 'ember-window-mock';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConsoleAdminOrganizationsDetailsUsersController extends Controller {
     @service intl;
@@ -74,19 +75,19 @@ export default class ConsoleAdminOrganizationsDetailsUsersController extends Con
             sortable: true,
         },
         {
-            label: 'Two-factor authentication',
+            label: translate('console-js.two-factor-authentication', 'Two-factor authentication'),
             valuePath: 'two_factor_enabled',
             cellComponent: 'admin/table/cell/two-factor',
             resizable: true,
         },
         {
-            label: 'Linked sign-in providers',
+            label: translate('console-js.linked-sign-in-providers', 'Linked sign-in providers'),
             valuePath: 'oauth_providers',
             cellComponent: 'admin/table/cell/oauth-providers',
             resizable: true,
         },
         {
-            label: 'Last sign-in',
+            label: translate('console-js.last-sign-in', 'Last sign-in'),
             valuePath: 'lastLogin',
             resizable: true,
         },
@@ -102,12 +103,12 @@ export default class ConsoleAdminOrganizationsDetailsUsersController extends Con
             width: '9%',
             actions: [
                 {
-                    label: 'Impersonate',
+                    label: translate('console-js.impersonate', 'Impersonate'),
                     icon: 'user-secret',
                     fn: this.impersonateUser,
                 },
                 {
-                    label: 'Change Password',
+                    label: translate('console-js.change-password', 'Change Password'),
                     icon: 'lock-open',
                     fn: this.changeUserPassword,
                 },
@@ -115,27 +116,27 @@ export default class ConsoleAdminOrganizationsDetailsUsersController extends Con
                     separator: true,
                 },
                 {
-                    label: 'Verify',
+                    label: translate('console-js.verify', 'Verify'),
                     icon: 'circle-check',
                     fn: this.verifyUser,
                 },
                 {
-                    label: 'Activate',
+                    label: translate('console-js.activate', 'Activate'),
                     icon: 'user-check',
                     fn: this.activateUser,
                 },
                 {
-                    label: 'Deactivate',
+                    label: translate('console-js.deactivate', 'Deactivate'),
                     icon: 'user-slash',
                     fn: this.deactivateUser,
                 },
                 {
-                    label: 'Transfer Ownership',
+                    label: translate('console-js.transfer-ownership', 'Transfer Ownership'),
                     icon: 'crown',
                     fn: this.transferOwnership,
                 },
                 {
-                    label: 'Remove from Organization',
+                    label: translate('console-js.remove-from-organization', 'Remove from Organization'),
                     icon: 'user-xmark',
                     class: 'text-red-600',
                     fn: this.removeUser,
@@ -154,7 +155,7 @@ export default class ConsoleAdminOrganizationsDetailsUsersController extends Con
             const { token } = await this.fetch.post('auth/impersonate', { user: user.id });
             await this.router.transitionTo('console');
             this.session.manuallyAuthenticate(token);
-            this.notifications.info(`Now impersonating ${user.email}...`);
+            this.notifications.info(translate('console-js.now-impersonating-email', 'Now impersonating {email}...', { email: user.email }));
             later(() => window.location.reload(), 600);
         } catch (error) {
             this.notifications.serverError(error);
@@ -182,16 +183,16 @@ export default class ConsoleAdminOrganizationsDetailsUsersController extends Con
 
     @action transferOwnership(user) {
         this.modalsManager.confirm({
-            title: 'Transfer Ownership',
-            body: `Transfer organization ownership to ${user.name || user.email}?`,
-            acceptButtonText: 'Transfer Ownership',
+            title: translate('console-js.transfer-ownership', 'Transfer Ownership'),
+            body: translate('console-js.transfer-organization-ownership-to-email', 'Transfer organization ownership to {email}?', { email: user.name || user.email }),
+            acceptButtonText: translate('console-js.transfer-ownership', 'Transfer Ownership'),
             acceptButtonIcon: 'crown',
             confirm: async (modal) => {
                 modal.startLoading();
 
                 try {
                     await this.fetch.post(`companies/${this.company.uuid}/transfer-ownership`, { newOwner: this.userIdentifier(user) });
-                    this.notifications.success('Organization ownership transferred.');
+                    this.notifications.success(translate('console-js.organization-ownership-transferred', 'Organization ownership transferred.'));
                     return this.router.refresh();
                 } catch (error) {
                     this.notifications.serverError(error);
