@@ -81,6 +81,21 @@ module('Unit | Service | admin-navigation', function (hooks) {
         assert.true(users.core);
     });
 
+    test('every core page and its settings have a text to show and to search by', function (assert) {
+        this.service.registerCorePages();
+        this.menu.adminMenuPanels = this.registered.map(({ title, items, options }) => ({ title, slug: options.slug, items: items.map((item) => ({ ...item, view: item.slug })) }));
+
+        const pages = Object.values(CORE_PANEL_PAGES).flat();
+        const texts = pages.flatMap((page) => [page.title, page.description, ...(page.settings ?? []).map((setting) => setting.label)]);
+        assert.deepEqual(
+            texts.filter((text) => typeof text !== 'string' || !text.trim()),
+            []
+        );
+
+        const [found] = this.service.search('Restore a backup');
+        assert.deepEqual([found.kind, found.label, found.page.slug], ['setting', 'Restore a backup', 'maintenance']);
+    });
+
     test('panels: core slugs join their group, a group of its own is placed by priority, the rest list under Extensions', function (assert) {
         this.menu.adminMenuPanels = [
             { title: 'Security', slug: 'security', items: [{ title: 'Sign-in', view: 'sign-in', priority: 10 }] },
