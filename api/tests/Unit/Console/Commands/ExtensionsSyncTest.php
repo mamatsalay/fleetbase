@@ -181,6 +181,41 @@ class ExtensionsSyncTest extends TestCase
         $this->assertSame([], $this->environmentOf($command));
     }
 
+    public function test_registered_credentials_are_added_to_those_in_the_environment(): void
+    {
+        $config = new class {
+            public static function current(): string
+            {
+                return 'instance-token';
+            }
+        };
+        $auth = new class('') {
+            public function __construct(private string $token)
+            {
+            }
+
+            public function composerEnv(?string $existing): array
+            {
+                return ['COMPOSER_AUTH' => json_encode(['existing' => $existing, 'token' => $this->token])];
+            }
+        };
+        $command = $this->syncWith($config::class, $auth::class, new BufferedOutput());
+        putenv('COMPOSER_AUTH=from-environment');
+
+        try {
+            $environment = $this->environmentOf($command);
+        } finally {
+            putenv('COMPOSER_AUTH');
+        }
+
+        $this->assertSame(['existing' => 'from-environment', 'token' => 'instance-token'], json_decode($environment['COMPOSER_AUTH'], true));
+
+        file_put_contents($this->api . '/extensions/composer.lock', '{}');
+        (fn () => $this->runComposer('/tmp', ['composer', 'update']))->call($command);
+
+        Process::assertRan(fn (PendingProcess $process) => json_decode($process->environment['COMPOSER_AUTH'] ?? '', true)['token'] === 'instance-token');
+    }
+
     public function test_settings_that_cannot_be_read_leave_composer_without_credentials_and_say_so(): void
     {
         $failing = new class {
