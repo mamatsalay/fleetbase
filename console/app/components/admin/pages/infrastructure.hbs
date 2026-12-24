@@ -1,6 +1,6 @@
 <Admin::Page
-    @title="Infrastructure"
-    @description="Queue, realtime, database and cache"
+    @title={{t "console-ui.infrastructure"}}
+    @description={{t "console-ui.queue-realtime-database-and-cache"}}
     @slot="console:admin:platform:infrastructure"
     @tabs={{array (hash id="queue" label="Queue") (hash id="realtime" label="Realtime") (hash id="database" label="Database")}}
     @tab={{@controller.tab}}

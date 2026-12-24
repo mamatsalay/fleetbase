@@ -38,13 +38,12 @@ jobs:
         uses: docker/setup-buildx-action@v3
 
       # The extension packages (fleetbase/core-api, fleetops-api, …) resolve from
-      # GitHub via composer github-oauth during the image build. Without this token
-      # the API image build cannot install dependencies. Same secret the deploy
-      # workflows already use.
+      # GitHub via composer github-oauth during the image build. They are public, so
+      # the run's built-in token is enough when _GITHUB_AUTH_TOKEN is not set.
       - name: Check composer auth availability
         id: auth
         run: |
-          if [[ -n "${{ secrets._GITHUB_AUTH_TOKEN }}" ]]; then
+          if [[ -n "${{ secrets._GITHUB_AUTH_TOKEN || secrets.GITHUB_TOKEN }}" ]]; then
             echo "available=true" >> "$GITHUB_OUTPUT"
           else
             echo "available=false" >> "$GITHUB_OUTPUT"
@@ -66,7 +65,7 @@ jobs:
           docker build \
             --file docker/Dockerfile \
             --target app-release \
-            --build-arg GITHUB_AUTH_KEY="${{ secrets._GITHUB_AUTH_TOKEN }}" \
+            --build-arg GITHUB_AUTH_KEY="${{ secrets._GITHUB_AUTH_TOKEN || secrets.GITHUB_TOKEN }}" \
             --tag fleetbase-local/api:latest \
             .
 

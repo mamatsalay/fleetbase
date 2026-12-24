@@ -17,7 +17,7 @@
                                 @options={{this.notifiables}}
                                 @selected={{get this.notificationSettings (concat (get-notification-key notification.definition notification.name) ".notifiables")}}
                                 @onChange={{fn this.onSelectNotifiable notification}}
-                                @placeholder="Select notifiables..."
+                                @placeholder={{t "console-ui.select-notifiables"}}
                                 @triggerClass="form-select form-input flex-1"
                                 as |notifiable|
                             >
@@ -33,18 +33,18 @@
             @title="SMS"
             @tip="A sender name such as your brand in place of a phone number, for every SMS sent for your organization. Delivery depends on local carriers: some regions require one, some block it, and you are responsible for local messaging rules."
         >
-            <Settings::Row @label="Alphanumeric sender ID" @sub="Replaces the number shown as the SMS sender">
-                <Toggle @isToggled={{this.company.options.alpha_numeric_sender_id_enabled}} @onToggle={{this.toggleAlphaNumericSenderId}} aria-label="Alphanumeric sender ID" />
+            <Settings::Row @label={{t "console-ui.alphanumeric-sender-id"}} @sub="Replaces the number shown as the SMS sender">
+                <Toggle @isToggled={{this.company.options.alpha_numeric_sender_id_enabled}} @onToggle={{this.toggleAlphaNumericSenderId}} aria-label={{t "console-ui.alphanumeric-sender-id"}} />
             </Settings::Row>
             {{#if this.company.options.alpha_numeric_sender_id_enabled}}
-                <Settings::Row @label="Sender ID" @sub="Up to 11 letters or numbers" @indent={{true}}>
+                <Settings::Row @label={{t "console-ui.sender-id"}} @sub="Up to 11 letters or numbers" @indent={{true}}>
                     <input
                         type="text"
                         class="form-input"
                         maxlength="11"
                         value={{this.company.options.alpha_numeric_sender_id}}
                         placeholder="ACMELOGIST"
-                        aria-label="Sender ID"
+                        aria-label={{t "console-ui.sender-id"}}
                         {{on "input" this.setAlphaNumericSenderId}}
                     />
                 </Settings::Row>

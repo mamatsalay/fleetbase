@@ -1,7 +1,7 @@
 {{! U4: account events, sign-ins, security changes and admin actions on this person. }}
 {{#if (this.adminCapabilities.has "user_activity")}}
     <div class="console-admin-toolbar is-sheet">
-        <div class="console-admin-segments" role="tablist" aria-label="Activity filters">
+        <div class="console-admin-segments" role="tablist" aria-label={{t "console-ui.activity-filters"}}>
             {{#each this.filterTabs as |filter|}}
                 <button
                     type="button"
@@ -17,10 +17,10 @@
         <table class="console-admin-table" data-test-user-activity>
             <thead>
                 <tr>
-                    <th>When</th>
-                    <th>Event</th>
-                    <th>Where</th>
-                    <th>Detail</th>
+                    <th>{{t "console-ui.when"}}</th>
+                    <th>{{t "console-ui.event"}}</th>
+                    <th>{{t "console-ui.where"}}</th>
+                    <th>{{t "console-ui.detail"}}</th>
                 </tr>
             </thead>
             <tbody>
@@ -41,7 +41,7 @@
     <Admin::Pending
         @feature="user_activity"
         @icon="clock-rotate-left"
-        @title="No activity per person yet"
-        @description="Account events, sign-ins, security changes and admin actions on this person will be listed here."
+        @title={{t "console-ui.no-activity-per-person-yet"}}
+        @description={{t "console-ui.account-events-sign-ins-security-changes-and"}}
     />
 {{/if}}

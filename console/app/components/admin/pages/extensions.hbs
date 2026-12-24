@@ -1,6 +1,6 @@
 <Admin::Page
-    @title="Extensions"
-    @description="What is installed and where each one adds settings"
+    @title={{t "console-ui.extensions"}}
+    @description={{t "console-ui.what-is-installed-and-where-each-one"}}
     @slot="console:admin:extensions"
     @flush={{true}}
 >
@@ -9,10 +9,10 @@
             <table class="console-admin-table" data-test-admin-extensions-table>
                 <thead>
                     <tr>
-                        <th class="console-admin-ops-col-20">Extension</th>
-                        <th class="console-admin-ops-col-12">Version</th>
-                        <th>Admin pages and sections</th>
-                        <th class="console-admin-ops-col-20">Health</th>
+                        <th class="console-admin-ops-col-20">{{t "console-ui.extension"}}</th>
+                        <th class="console-admin-ops-col-12">{{t "console-ui.version"}}</th>
+                        <th>{{t "console-ui.admin-pages-and-sections"}}</th>
+                        <th class="console-admin-ops-col-20">{{t "console-ui.health"}}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -29,7 +29,7 @@
                                 {{else if this.loadHealth.isRunning}}
                                     <span class="console-admin-muted">…</span>
                                 {{else}}
-                                    <span class="console-admin-muted" title="It registers no health checks or scheduled tasks">—</span>
+                                    <span class="console-admin-muted" title={{t "console-ui.it-registers-no-health-checks-or-scheduled"}}>—</span>
                                 {{/if}}
                             </td>
                         </tr>

@@ -1117,3 +1117,1015 @@ layout:
         view-profile: View profile
         keyboard-shortcuts: Show keyboard shortcuts
         changelog: Changelog
+
+console-ui:
+  time-window: Time window
+  sort-by: Sort by
+  most-requests: Most requests
+  most-throttled: Most throttled
+  refresh: Refresh
+  consumer-metrics-are-unavailable-they-are-stored: 'Consumer metrics are unavailable: they are stored in Redis, which could not be reached.'
+  consumer-tracking-is-turned-off-in: Consumer tracking is turned off in
+  rate-limits: Rate limits
+  so-no-new-requests-are-being-counted: ', so no new requests are being counted.'
+  requests-over-the: Requests over the
+  consumer: Consumer
+  organization: Organization
+  scope: Scope
+  requests: Requests
+  avg-min: Avg / min
+  peak-min: Peak / min
+  throttled: Throttled
+  limit: Limit
+  share: Share
+  last-seen: Last seen
+  actions: Actions
+  clear-this-consumer-s-rate-limit-window: Clear this consumer's rate-limit window
+  no-api-requests: No API requests
+  confirmed-with-2fa: Confirmed with 2FA
+  while-impersonating: While impersonating
+  field: Field
+  before: Before
+  after: After
+  reason: Reason
+  subject: Subject
+  kept-for-the-audit-log-s-retention: 'Kept for the audit log''s retention (365 days by default), apart from activity.'
+  audit-log-views: Audit log views
+  search-actions: Search actions
+  export: Export
+  the-audit-log-could-not-be-loaded: The audit log could not be loaded
+  try-again-in-a-moment: Try again in a moment.
+  nothing-recorded-here-yet: Nothing recorded here yet
+  admin-actions-are-recorded-from-now-on: Admin actions are recorded from now on and kept 365 days by default (Data retention).
+  when: When
+  who: Who
+  action: Action
+  where: Where
+  change: Change
+  show-more: Show more
+  step: Step
+  status: Status
+  queued-the-steps-start-in-a-moment: 'Queued: the steps start in a moment.'
+  restore-finished: Restore finished
+  maintenance-mode-off: · maintenance mode off.
+  view-audit-entry: View audit entry
+  the-restore-failed: The restore failed
+  maintenance-mode-is-off: Maintenance mode is off.
+  the-instance-stays-in-maintenance-mode-until: The instance stays in maintenance mode until you restore the fresh backup or end it.
+  end-maintenance-mode: End maintenance mode
+  if-any-step-fails-the-instance-stays: 'If any step fails, the instance stays in maintenance mode and offers the fresh backup taken first.'
+  maintenance-mode-is-off-the-scheduler-and: Maintenance mode is off; the scheduler and queues resumed.
+  database-in-this-run: Database in this run
+  completed: Completed
+  restore-into: Restore into
+  this-instance: This instance
+  a-new-database-inspect-first: A new database (inspect first)
+  new-database-name: New database name
+  back-up-now-first: Back up now first
+  a-fresh-backup-of-today-kept-until: 'A fresh backup of today, kept until you delete it'
+  always-on-for-a-restore: Always on for a restore
+  maintenance-mode: Maintenance mode
+  everyone-is-signed-out-the-api-answers: Everyone is signed out; the API answers 503 while restoring
+  pause-the-scheduler-and-queues: Pause the scheduler and queues
+  no-jobs-write-during-the-restore: No jobs write during the restore
+  restored-into: Restored into
+  this-instance-s-data: This instance's data
+  data-written-after: Data written after
+  people-signed-out: People signed out
+  estimated-time: Estimated time
+  no-backups-have-run-yet: No backups have run yet
+  run-backup-now-makes-one-schedule-and: Run backup now makes one; Schedule and storage sets when they run.
+  started: Started
+  database: Database
+  size: Size
+  took: Took
+  download: Download
+  verify: Verify
+  restore: Restore…
+  retention-could-not-be-loaded: Retention could not be loaded
+  backup-status: Backup Status
+  last-successful-backup: Last successful backup
+  last-run: Last run
+  none-yet: None yet
+  the-last-backup-failed: The last backup failed
+  backups-are-enabled-but-none-has-succeeded: Backups are enabled but none has succeeded in the last 26 hours.
+  backup-schedule: Backup Schedule
+  scheduled-backups: Scheduled backups
+  when-enabled-each-selected-database-is-dumped: 'When enabled, each selected database is dumped, compressed and uploaded on the schedule below.'
+  frequency: Frequency
+  time-utc: Time (UTC)
+  day-of-week: Day of week
+  databases: Databases
+  the-database-connections-to-back-up-each: The database connections to back up. Each is dumped to its own file.
+  no-database-connections-are-available: No database connections are available.
+  storage-retention: Storage & Retention
+  disk: Disk
+  the-filesystem-disk-backups-are-uploaded-to: The filesystem disk backups are uploaded to.
+  select-a-disk: Select a disk
+  bucket: Bucket
+  leave-blank-to-use-the-disk-s: Leave blank to use the disk's bucket
+  optional-upload-backups-to-a-different-s3: Optional. Upload backups to a different S3 bucket than the disk is configured with.
+  path: Path
+  e-g-backups-database: e.g. backups/database
+  folder-or-key-prefix-backups-are-written: Folder (or key prefix) backups are written under. Leave blank for the disk's root.
+  keep-for-days: Keep for (days)
+  no-age-limit: No age limit
+  backups-older-than-this-are-deleted-leave: Backups older than this are deleted. Leave blank to keep them regardless of age.
+  keep-newest-per-database: Keep newest (per database)
+  no-count-limit: No count limit
+  only-this-many-of-the-newest-backups: Only this many of the newest backups are kept for each database. Leave blank for no limit.
+  minimum-backup-size-bytes: Minimum backup size (bytes)
+  failure-notifications: Failure Notifications
+  notify-on-failure: Notify on failure
+  email-the-addresses-below-whenever-a-backup: Email the addresses below whenever a backup run fails.
+  email-addresses: Email addresses
+  separate-multiple-addresses-with-commas: Separate multiple addresses with commas.
+  recent-runs: Recent Runs
+  the-25-most-recent-backup-runs-newest: 'The 25 most recent backup runs, newest first.'
+  run-backup-now: Run backup now
+  no-backups-have-run-yet-2: No backups have run yet.
+  reset-to-defaults: Reset to Defaults
+  save-changes: Save Changes
+  database-and-cache: Database and cache
+  unknown: Unknown
+  live-checks-pending: Live checks pending
+  cache: Cache
+  connection-settings: Connection settings
+  set-on-the-server: Set on the server
+  backups: Backups
+  open: Open
+  installed: Installed
+  pages: Pages
+  no-admin-pages-of-its-own: No admin pages of its own.
+  sections-in-core-pages: Sections in core pages
+  no-sections-in-core-pages: No sections in core pages.
+  close: Close
+  steps: Steps
+  your-2fa-code-admins-re-confirm-destructive: Your 2FA code (admins re-confirm destructive actions)
+  done: Done
+  back: Back
+  cancel: Cancel
+  search-jobs: Search jobs
+  search-failed-jobs: Search failed jobs
+  retry-all: Retry all
+  flush: Flush
+  failed-jobs-could-not-be-loaded: Failed jobs could not be loaded
+  a-job-that-throws-after-its-last: A job that throws after its last attempt is kept here to inspect and retry.
+  job: Job
+  queue: Queue
+  failed: Failed
+  exception: Exception
+  retry: Retry
+  delete: Delete
+  payload: Payload
+  flush-failed-jobs: Flush failed jobs
+  failed-jobs-flushed: Failed jobs flushed.
+  failed-jobs-are-counted-not-listed-yet: 'Failed jobs are counted, not listed yet'
+  queues-could-not-be-loaded: Queues could not be loaded
+  no-queues-reported: No queues reported
+  the-sync-queue-runs-jobs-as-they: 'The sync queue runs jobs as they are made, so it has no depth.'
+  connection: Connection
+  waiting: Waiting
+  queue-depth-is-not-reported-yet: Queue depth is not reported yet
+  each-queue-will-show-how-many-jobs: 'Each queue will show how many jobs wait in it, with the worker''s last heartbeat.'
+  the-scheduler-has-not-run-since: The scheduler has not run since
+  check-that: . Check that
+  is-in-cron-or-the-scheduler-container: is in cron or the scheduler container is up.
+  task: Task
+  runs: Runs
+  run-now: Run now
+  no-scheduled-tasks-are-monitored: No scheduled tasks are monitored
+  tasks-appear-here-once-the-scheduler-has: 'Tasks appear here once the scheduler has run them; run schedule-monitor:sync after a deploy.'
+  jobs-and-schedule: Jobs and schedule
+  scheduled-tasks-failed-jobs-and-queue-depth: 'Scheduled tasks, failed jobs and queue depth'
+  delivery: Delivery
+  send-test: Send test
+  send-a-test-email: Send a test email
+  to: To
+  goes-to-you-through-the-settings-below: 'Goes to you, through the settings below as they stand, saved or not.'
+  send: Send
+  sent-through: Sent through
+  mailer: Mailer
+  region: Region
+  credentials: Credentials
+  encryption: Encryption
+  tls-encryption: TLS encryption
+  save-to-sent-items: Save to sent items
+  sender: Sender
+  from-name: From name
+  from-address: From address
+  branding: Branding
+  email-branding-has-no-server-setting-yet: Email branding has no server setting yet.
+  backend-gap: backend gap
+  email-logo: Email logo
+  inherited: Inherited
+  footer: Footer
+  edit: Edit
+  map: Map
+  google-maps-api-key: Google Maps API key
+  map-locale: Map locale
+  this-server-runs-the-action-as-it: 'This server runs the action as it does today: no reason recorded, no 2FA re-confirm, no audit entry.'
+  new-owner: New owner
+  choose-a-member: Choose a member…
+  the-current-owner: 'The current owner,'
+  stays-a-member: ', stays a member.'
+  reason-optional-recorded: 'Reason (optional, recorded)'
+  why-you-are-restoring-it: Why you are restoring it
+  choose-a-reason: Choose a reason…
+  describe-the-reason: Describe the reason
+  what-happened-in-a-few-words: 'What happened, in a few words'
+  note-to-the-owner-optional-sent-by: 'Note to the owner (optional, sent by email)'
+  anything-the-owner-should-know: Anything the owner should know
+  sign-members-out-now: Sign members out now
+  members-every-session-and-device: 'members, every session and device'
+  email-the-owner: Email the owner
+  time-limit: Time limit
+  the-session-ends-on-its-own-account: The session ends on its own; account changes are blocked while impersonating.
+  tell: Tell
+  an-email-that-an-admin-signed-in: 'An email that an admin signed in as them, and why'
+  used: Used
+  new-limit: New limit
+  email-the-owner-the-new-limits: Email the owner the new limits
+  signed-in-as: Signed in as
+  ends-after: Ends after
+  banner-while-impersonating: Banner while impersonating
+  yes-with-end: 'Yes, with End'
+  logged-in-the-audit-log: Logged in the audit log
+  email-to-the-owner: Email to the owner ·
+  your-fleetbase-organization: Your Fleetbase organization
+  reason-2: 'Reason:'
+  recorded-in-the-audit-log-as: Recorded in the audit log as
+  not-recorded-in-the-audit-log-on: Not recorded in the audit log on this server.
+  organizations: Organizations
+  every-organization-on-this-instance-its-members: 'Every organization on this instance, its members and moderation'
+  organization-views: Organization views
+  name-owner-email: 'Name, owner, email'
+  search-organizations: Search organizations
+  no-organizations-here: No organizations here
+  nothing-matches-this-view-and-search: Nothing matches this view and search.
+  owner: Owner
+  users: Users
+  country: Country
+  previous-page: Previous page
+  next-page: Next page
+  admin-actions-on-this-organization: Admin actions on this organization
+  open-in-audit-log: Open in Audit log
+  admin: Admin
+  no-admin-actions-yet-suspend-archive-impersonate: 'No admin actions yet. Suspend, archive, impersonate and edits appear here.'
+  admin-actions-are-recorded-once-the-audit: Admin actions are recorded once the audit log is on the server.
+  organization-activity: Organization activity
+  extensions-add-the-organization-s-own-events: 'Extensions add the organization''s own events here (orders, drivers, sign-ins).'
+  extension: Extension
+  version: Version
+  for-this-org: For this org
+  needs-an-admin-install-for-org-endpoint: 'Needs an admin install-for-org endpoint, not on the server yet'
+  installing-or-removing-for-an-organization-with: 'Installing or removing for an organization, with a logged reason, needs an admin endpoint that is not on the server yet.'
+  limits: Limits
+  edit-limits: Edit limits…
+  source: Source
+  limits-and-their-sources-come-with-the: Limits and their sources come with the limit registry.
+  member-views: Member views
+  name-email: 'Name, email'
+  search-members: Search members
+  members-could-not-be-loaded: Members could not be loaded
+  select: Select
+  name: Name
+  role: Role
+  email: Email
+  phone: Phone
+  no-members-in-this-view: No members in this view.
+  send-verification: Send verification
+  revoke-sessions: Revoke sessions…
+  suspend: Suspend…
+  open-a-member-for-their-sheet-profile: 'Open a member for their sheet: profile, security, organizations, activity and every user moderation action.'
+  deletion-was-due: Deletion was due
+  and-did-not-happen: and did not happen.
+  warned: Warned
+  cancel-it-or-archive-to-keep-a: 'cancel it, or archive to keep a 30-day undo.'
+  owner-email: Owner email
+  owner-phone: Owner phone
+  moderation: Moderation
+  deletion: Deletion
+  due: Due
+  from-the-inactivity-warning-archive-instead-to: from the inactivity warning; archive instead to keep a 30-day undo
+  cancel-deletion: Cancel deletion
+  archive: Archive…
+  editing-another-organization-needs-core-api-pr: Editing another organization needs core-api PR B.
+  identity: Identity
+  acme-logistics: Acme Logistics
+  country-timezone-currency: Country · timezone · currency
+  timezone: Timezone
+  america-new-york: America/New_York
+  currency: Currency
+  sign-in-policy: Sign-in policy
+  require-two-factor-for-members: Require two-factor for members
+  discard: Discard
+  save: Save
+  danger-zone: Danger zone
+  transfer-ownership: Transfer ownership
+  transfer: Transfer…
+  archive-2: Archive
+  active: Active
+  impersonate-owner: Impersonate owner
+  moderate: Moderate
+  organization-sections: Organization sections
+  this-organization-could-not-be-loaded: This organization could not be loaded
+  it-may-have-been-removed: It may have been removed.
+  legacy-overview-widget: Legacy overview widget
+  overview: Overview
+  health-attention-and-the-platform-s-figures: 'Health, attention and the platform''s figures'
+  re-run-checks: Re-run checks
+  health: Health
+  check: Check
+  detail: Detail
+  the-queue-worker-a-mail-test-a: 'The queue worker, a mail test, a storage write and the realtime socket are checked live once the server reports health.'
+  needs-attention: Needs attention
+  nothing-needs-attention: Nothing needs attention.
+  new-app: New app
+  apps: Apps
+  app: App
+  redirect-host: Redirect host
+  client-id: Client ID
+  created: Created
+  disabled: Disabled
+  apps-that-sign-in-with-fleetbase: Apps that sign in with Fleetbase
+  client: · client
+  its-secret-is-shown-once-after-you: 'Its secret is shown once, after you register it'
+  app-sections: App sections
+  details: Details
+  e-g-apphelm: e.g. AppHelm
+  shown-on-the-consent-screen: 'Shown on the consent screen: “'
+  wants-to-access-your-fleetbase-account: wants to access your Fleetbase account”.
+  description: Description
+  what-the-app-does-in-one-sentence: 'What the app does, in one sentence'
+  website: Website
+  privacy-policy: Privacy policy
+  terms: Terms
+  logo: Logo
+  made-by-fleetbase: Made by Fleetbase
+  development-app: Development app
+  confidential: Confidential
+  copy: Copy
+  client-secret: Client secret
+  rotate-secret: Rotate secret…
+  shown-once: shown once
+  redirect-uris: Redirect URIs
+  add: Add
+  remove: Remove
+  none-yet-add-the-app-s-callback: None yet. Add the app's callback URL.
+  add-a-redirect-uri: Add a redirect URI
+  scopes: Scopes
+  requested-scopes: Requested scopes
+  organizations-that-authorized-it: Organizations that authorized it
+  revoke: Revoke
+  activity: Activity
+  no-log-yet: No log yet
+  each-change-to-this-app-secret-rotated: 'Each change to this app (secret rotated, turned off, an access revoked) will be listed here.'
+  audit-log: Audit log
+  every-admin-action-with-before-and-after: 'Every admin action, with before and after'
+  nothing-is-recorded-yet: Nothing is recorded yet
+  every-admin-action-will-be-listed-here: 'Every admin action will be listed here with who made it, where and the change, kept 365 days by default.'
+  data-retention: Data retention
+  how-long-each-kind-of-record-is: How long each kind of record is kept
+  retention-is-fixed-on-this-server: Retention is fixed on this server
+  each-log-will-get-its-own-retention: 'Each log will get its own retention here: the admin audit log keeps 365 days by default, archived organizations are purged after 30.'
+  extensions: Extensions
+  what-is-installed-and-where-each-one: What is installed and where each one adds settings
+  admin-pages-and-sections: Admin pages and sections
+  it-registers-no-health-checks-or-scheduled: It registers no health checks or scheduled tasks
+  infrastructure: Infrastructure
+  queue-realtime-database-and-cache: 'Queue, realtime, database and cache'
+  maps-and-routing: Maps and routing
+  map-provider-routing-engines-live-tracking-defau: 'Map provider, routing engines, live tracking defaults'
+  messaging: Messaging
+  email-sms-and-push-each-with-a: 'Email, SMS and push, each with a test'
+  services: Services
+  aws-sentry-ipinfo-and-other-connected-services: 'AWS, Sentry, IPInfo and other connected services'
+  sign-in-and-2fa: Sign-in and 2FA
+  how-people-sign-in-to-this-instance: How people sign in to this instance
+  social-sign-in: Social sign-in
+  test-sign-in: Test sign-in
+  no-sign-in-providers-are-available-on: No sign-in providers are available on this server.
+  two-factor: Two-factor
+  two-factor-sign-in: Two-factor sign-in
+  require-for-system-admins: Require for system admins
+  require-two-factor-for-system-admins: Require two-factor for system admins
+  grace-period: Grace period
+  grace-period-in-days: Grace period in days
+  require-for-everyone: Require for everyone
+  require-two-factor-for-everyone: Require two-factor for everyone
+  methods: Methods
+  default-code-method: Default code method
+  sessions: Sessions
+  session-lifetime: Session lifetime
+  session-lifetime-in-days: Session lifetime in days
+  impersonation: Impersonation
+  allow-impersonation: Allow impersonation
+  default-length: Default length
+  default-impersonation-length-in-minutes: Default impersonation length in minutes
+  longest-impersonation: Longest impersonation
+  longest-impersonation-in-minutes: Longest impersonation in minutes
+  ask-for-a-reason: Ask for a reason
+  tell-the-user: Tell the user
+  session-lifetime-and-impersonation: Session lifetime and impersonation
+  sign-people-out-after-inactivity-and-limit: 'Sign people out after inactivity, and limit impersonation: a reason, 15 to 60 minutes, a banner, the user told, every one logged.'
+  sign-in-options: Sign-in options
+  show-provider-buttons: Show provider buttons
+  new-sign-ups-through-a-provider: New sign-ups through a provider
+  link-accounts-by-verified-email: Link accounts by verified email
+  changes-are-saved-with-the-page: Changes are saved with the page
+  callback-url: Callback URL
+  register-this-exact-url-as-a-redirect: Register this exact URL as a redirect URI in
+  s-developer-console: '''s developer console.'
+  check-configuration: Check configuration
+  storage: Storage
+  where-files-are-kept-with-a-test: 'Where files are kept, with a test'
+  traffic-and-abuse: Traffic and abuse
+  rate-limits-api-consumers-and-sms-guard: 'Rate limits, API consumers and SMS Guard'
+  updates: Updates
+  the-version-this-instance-runs-and-what: The version this instance runs and what is new
+  check-now: Check now
+  loading-the-update-status: Loading the update status
+  this-instance-runs: This instance runs
+  latest-release: Latest release
+  oldest-supported: Oldest supported
+  last-checked: Last checked
+  security-advisories: Security advisories
+  release: Release
+  release-notes: Release notes
+  upgrade-guide: Upgrade guide
+  the-update-check-did-not-answer: The update check did not answer
+  check-now-to-try-again: Check now to try again.
+  everyone-on-this-instance-across-organizations: 'Everyone on this instance, across organizations'
+  users-across-organizations: Users across organizations
+  find-a-person-in-any-organization-and: 'Find a person in any organization and open their sheet. Until then, members are listed in each organization''s sheet.'
+  platform-api-token: Platform API token
+  token: Token
+  configured: Configured
+  rotate: Rotate…
+  not-configured: Not configured
+  generate: Generate…
+  last-used: Last used
+  rotate-platform-api-token: Rotate platform API token
+  confirm: Confirm
+  copy-new-token: Copy new token
+  last-rotated: Last rotated
+  last-used-2: · last used
+  the-old-token-stops-working-as-soon: 'The old token stops working as soon as you rotate. Integrations using it (the registry, AppHelm) need the new one.'
+  new-token: New token
+  i-have-copied-the-token: I have copied the token
+  logged-as-platform-token-rotated: Logged as “Platform token rotated”
+  providers: Providers
+  set-up: Set up
+  test: Test
+  send-a-test-push-through: Send a test push through
+  the-device-s-token: The device's token
+  title: Title
+  test-notification: Test notification
+  message: Message
+  this-is-a-test-from-fleetbase: This is a test from Fleetbase
+  sent-through-the-settings-as-they-stand: 'Sent through the settings as they stand, saved or not.'
+  sent-in: Sent in
+  key: Key
+  key-id: Key ID
+  team-id: Team ID
+  bundle-id: Bundle ID
+  private-key: Private key
+  environment: Environment
+  production: Production
+  service-account: Service account
+  project: Project
+  firebase-console-project-settings-service-accoun: Firebase console › Project settings › Service accounts › Generate new private key.
+  driver: Driver
+  worker: Worker
+  queue-worker: Queue worker
+  jobs: Jobs
+  default-limit: Default limit
+  reset-to-defaults-2: Reset to defaults
+  rate-limiting: Rate limiting
+  requests-per-minute: Requests per minute
+  window: Window
+  track-consumers: Track consumers
+  unlimited-api-keys: Unlimited API keys
+  organization-overrides: Organization overrides
+  add-override: Add override
+  orphaned: Orphaned
+  no-limit: No limit
+  note: Note
+  why-this-override-exists: Why this override exists
+  remove-override: Remove override
+  no-overrides-every-organization-has-the-default: 'No overrides: every organization has the default limit.'
+  api-rate-limiting: API Rate Limiting
+  limits-apply-to-each-api-consumer-separately: 'Limits apply to each API consumer separately (every API key, access token, or anonymous client address), so a single busy integration is throttled on its own without affecting anyone else.'
+  when-disabled-no-api-request-is-ever: 'When disabled, no API request is ever rejected with 429. Only disable this for load testing.'
+  rate-limiting-is-off-any-consumer-can: 'Rate limiting is off: any consumer can send unlimited requests.'
+  requests-per-window: Requests per window
+  window-minutes: Window (minutes)
+  track-api-consumers: Track API consumers
+  count-requests-per-consumer-for-the-api: Count requests per consumer for the API Consumers view. Requires Redis.
+  api-key-s-bypass-rate-limiting-via: API key(s) bypass rate limiting via THROTTLE_UNLIMITED_API_KEYS.
+  organization-overrides-2: Organization Overrides
+  give-an-organization-s-consumers-a-different: 'Give an organization''s consumers a different limit, or lift the limit entirely, for high-volume integrations.'
+  add-organization: Add organization
+  socket-server: Socket server
+  the-internal-stats-endpoint-needs-socketcluster: 'The internal stats endpoint needs SOCKETCLUSTER_AUTH_KEY on the API and the socket server, and the API must reach the socket server''s internal port.'
+  connections: Connections
+  running: Running
+  last-config-sync: Last config sync
+  the-socket-server-s-last-config-poll: The socket server's last config poll failed (
+  it-keeps-running-its-last-good-config: ). It keeps running its last good config.
+  the-socket-server-is-not-running-these: The socket server is not running these settings yet. It polls the API every 30 seconds; refresh to check again.
+  authentication: Authentication
+  auth-key: Auth key
+  socket-authentication: Socket authentication
+  override: Override
+  use-environment: Use environment
+  mode: Mode
+  token-lifetime: Token lifetime
+  origins: Origins
+  allowed-origins: Allowed origins
+  publisher-origin: Publisher origin
+  recent-denials: Recent denials
+  client-2: Client
+  channel-prefix: Channel prefix
+  count: Count
+  last: Last
+  no-denials-reported: No denials reported.
+  test-channel: Test channel
+  awaiting-events: Awaiting events…
+  search-admin-and-settings: Search admin and settings
+  admin-search-results: Admin search results
+  pages-and-settings-matching: Pages and settings matching “
+  no-admin-page-or-setting-matches: No admin page or setting matches “
+  organizations-named: Organizations named “
+  connected-services: Connected services
+  not-set: Not set
+  send-a-test-event-to: Send a test event to
+  sent-with-the-dsn-as-it-stands: 'Sent with the DSN as it stands, saved or not.'
+  moved-from-services: Moved from Services
+  sms-providers: SMS providers
+  guard: Guard
+  the-guard-is-off-a-leaked-storefront: 'The guard is off: a leaked storefront key can send an unlimited number of text messages. Only turn it off to diagnose a delivery problem.'
+  nothing-is-refused-or-paused-watch-the: 'Nothing is refused or paused. Watch the sms.would_block log entries, then switch to Enforce.'
+  budgets: Budgets
+  per-destination: Per destination
+  cooldown-between-messages-to-the-same-number: 'Cooldown between messages to the same number, in seconds'
+  messages-to-the-same-number-per-hour: Messages to the same number per hour
+  messages-to-the-same-number-per-day: Messages to the same number per day
+  per-ip-address: Per IP address
+  messages-per-ip-address-per-15-minutes: Messages per IP address per 15 minutes
+  messages-per-ip-address-per-day: Messages per IP address per day
+  per-organization: Per organization
+  messages-per-organization-per-minute: Messages per organization per minute
+  messages-per-organization-per-hour: Messages per organization per hour
+  messages-per-organization-per-day: Messages per organization per day
+  new-organizations: New organizations
+  probation-length-in-days: Probation length in days
+  messages-per-new-organization-per-day: Messages per new organization per day
+  whole-platform: Whole platform
+  messages-for-the-whole-platform-per-hour: Messages for the whole platform per hour
+  messages-for-the-whole-platform-per-day: Messages for the whole platform per day
+  circuit-breaker: Circuit breaker
+  pause-length: Pause length
+  burst-of-new-numbers: Burst of new numbers
+  new-country: New country
+  unverified-codes: Unverified codes
+  codes-per-hour-before-conversion-counts: Codes per hour before conversion counts
+  minimum-share-verified-in-percent: 'Minimum share verified, in percent'
+  alert-emails: Alert emails
+  blocked-destinations: Blocked destinations
+  destination: Destination
+  kind: Kind
+  number-prefix: Number prefix
+  destination-to-block: Destination to block
+  block: Block
+  organization-exceptions: Organization exceptions
+  add-exception: Add exception
+  daily-budget: Daily budget
+  countries: Countries
+  any-or-gb-fr: 'Any; or GB, FR'
+  why-this-exception-exists: Why this exception exists
+  no-exceptions-every-organization-has-the-default: 'No exceptions: every organization has the default budget.'
+  pauses: Pauses
+  pause-sms: Pause SMS
+  pause-length-in-minutes-blank-pauses-until: Pause length in minutes; blank pauses until lifted
+  reason-e-g-incident-42: 'Reason, e.g. incident 42'
+  pause: Pause
+  until: Until
+  set-by: Set by
+  until-lifted: Until lifted
+  lift: Lift
+  nothing-is-paused: Nothing is paused.
+  sent: Sent
+  blocked: Blocked
+  numbers: Numbers
+  budget-day: Budget / day
+  last-send: Last send
+  paused: Paused
+  no-text-messages-were-sent-in-this: No text messages were sent in this window.
+  the-send-ledger-is-not-available-run: 'The send ledger is not available: run the pending migrations.'
+  sms-guard: SMS Guard
+  every-text-message-passes-the-guard-before: 'Every text message passes the guard before a provider is called. It refuses numbers that cannot receive a text, enforces a budget per organization and for the platform as a whole, and pauses an organization automatically when its traffic looks like SMS pumping. Changes here apply within a minute, without a deployment.'
+  when-disabled-no-text-message-is-ever: When disabled no text message is ever refused or counted. Only disable this to diagnose a delivery problem.
+  monitor-lets-every-message-through-and-logs: 'Monitor lets every message through and logs what would have been refused; use it right after a deployment, then switch to enforce.'
+  enforce: Enforce
+  monitor: Monitor
+  the-guard-is-off-a-leaked-storefront-2: 'The guard is off: a leaked storefront key can send an unlimited number of text messages.'
+  monitor-mode-nothing-is-refused-or-paused: 'Monitor mode: nothing is refused or paused. Watch the sms.would_block log entries, then switch to enforce.'
+  messages-not-money-a-blank-field-means: 'Messages, not money. A blank field means no limit for that window. The organization budget is the default for every organization; add an exception below for one that needs more.'
+  organization-minute: Organization / minute
+  organization-hour: Organization / hour
+  organization-day: Organization / day
+  same-number-cooldown-s: 'Same number: cooldown (s)'
+  same-number-hour: Same number / hour
+  same-number-day: Same number / day
+  new-organizations-probation-days: 'New organizations: probation days'
+  new-organizations-day: New organizations / day
+  whole-platform-hour: Whole platform / hour
+  whole-platform-day: Whole platform / day
+  circuit-breaker-and-destinations: Circuit Breaker and Destinations
+  an-organization-is-paused-for-the-pause: 'An organization is paused for the pause length when it uses up its daily budget, hits its hourly budget twice, texts a burst of distinct new numbers, texts a country it never has before, or has codes going unverified. Administrators are alerted each time.'
+  pause-length-minutes: Pause length (minutes)
+  distinct-new-numbers-in-10-min: Distinct new numbers in 10 min
+  sends-to-a-new-country-in-10: Sends to a new country in 10 min
+  codes-hour-before-conversion-counts: Codes / hour before conversion counts
+  minimum-verified: Minimum verified (%)
+  blocked-countries: Blocked countries
+  two-letter-codes-comma-separated: 'Two-letter codes, comma separated.'
+  e-g-kp-ir: 'e.g. KP, IR'
+  blocked-prefixes: Blocked prefixes
+  premium-satellite-and-similar-ranges: 'Premium, satellite and similar ranges.'
+  comma-separated-every-system-administrator-is-al: Comma separated. Every system administrator is alerted as well.
+  organization-exceptions-2: Organization Exceptions
+  give-an-organization-a-larger-or-smaller: 'Give an organization a larger (or smaller) daily budget, lift it entirely, or restrict the countries it may text.'
+  a-paused-organization-sends-no-text-messages: A paused organization sends no text messages; flows with an email fallback keep working by email. Pauses the breaker set expire on their own; lift one early here.
+  minutes: Minutes
+  blank-pauses-until-lifted: Blank pauses until lifted.
+  incident-42: incident 42
+  add-provider: Add provider
+  enabled: Enabled
+  'off': 'Off'
+  send-a-test-sms-through: Send a test SMS through
+  routing-rules: Routing rules
+  add-rule: Add rule
+  numbers-send-through: numbers send through
+  provider: Provider
+  everything-else: Everything else
+  abuse-protection: Abuse protection
+  default: Default
+  default-provider: Default provider
+  make-default: Make default
+  method: Method
+  use-tls: Use TLS
+  headers-json: Headers (JSON)
+  query-params-json: Query params (JSON)
+  body-template-json: Body template (JSON)
+  default-disk: Default disk
+  google-cloud-storage-is-already-configured-in: Google Cloud Storage is already configured in the server's environment. Changing the values below may break it.
+  service-account-key: Service account key
+  upload-json: Upload JSON
+  pruned: Pruned
+  none-linked: None linked
+  unavailable: Unavailable
+  no-owner-assigned: No owner assigned
+  authenticator-app: Authenticator app
+  two-factor-policy: Two-factor policy
+  loading-the-two-factor-policy: Loading the two-factor policy
+  save-two-factor-policy: Save two-factor policy
+  filter: Filter
+  filter-users: Filter users
+  any-organization: Any organization
+  find-an-organization: Find an organization
+  no-organization-matches: No organization matches.
+  clear-filters: Clear filters
+  what-to-verify: What to verify
+  marks-the-email-as-verified-for: Marks the email as verified for
+  how: How
+  send-a-code: Send a code
+  the-person-confirms-it-themselves-recommended: The person confirms it themselves (recommended)
+  mark-verified: Mark verified
+  you-checked-it-another-way-say-how: You checked it another way; say how below
+  how-it-was-checked: How it was checked
+  called-them-on-the-number-on-file: Called them on the number on file
+  you-will-be-signed-in-as: You will be signed in as
+  until-you-end-it-from-the-banner: until you end it from the banner.
+  whole-account: Whole account
+  only-in: Only in
+  how-you-confirmed-it-is-them: How you confirmed it is them
+  choose: Choose…
+  expires-optional: Expires (optional)
+  access-is-revoked-within-the-hour-after: Access is revoked within the hour after this day.
+  reset-how: Reset how
+  send-a-reset-link: Send a reset link
+  recommended: (recommended)
+  set-a-one-time-password: Set a one-time password
+  shown-once-they-must-change-it-at: Shown once; they must change it at sign-in
+  sign-them-out-now: Sign them out now
+  every-session-and-device: Every session and device
+  one-time-password-shown-once: One-time password · shown once
+  user-views: User views
+  name-email-phone: 'Name, email, phone'
+  search-users: Search users
+  choose-the-person-to-make-a-system: Choose the person to make a system admin.
+  two-factor-is-required-for-system-admins: 'Two-factor is required for system admins. Admins without it are asked to set it up at their next sign-in and lose admin pages after the grace period. Without it now:'
+  nobody-here: Nobody here
+  nothing-matches-this-view-search-and-filter: 'Nothing matches this view, search and filter.'
+  last-sign-in: Last sign-in
+  'on': 'On'
+  activity-filters: Activity filters
+  event: Event
+  no-activity-per-person-yet: No activity per person yet
+  account-events-sign-ins-security-changes-and: 'Account events, sign-ins, security changes and admin actions on this person will be listed here.'
+  reason-recorded-in-the-audit-log: Reason (recorded in the audit log)
+  joined: Joined
+  deactivate: Deactivate
+  activate: Activate
+  keep: Keep
+  remove-2: Remove…
+  a-user-suspended-from-the-moderate-menu: 'A user suspended from the Moderate menu is suspended everywhere. To block them in one organization only, deactivate the membership.'
+  unsuspend: Unsuspend…
+  sign-in-as-this-user: Sign in as this user
+  reason-banner-time-limit-logged: 'Reason, banner, time limit, logged'
+  impersonate: Impersonate…
+  account-security: Account security
+  reset-2fa: Reset 2FA…
+  password: Password
+  send-a-reset-link-or-set-a: 'Send a reset link, or set a one-time password'
+  reset: Reset…
+  system-admin: System admin
+  revoke-admin: Revoke admin…
+  grant-admin: Grant admin…
+  sessions-and-tokens: Sessions and tokens
+  revoke-all: Revoke all…
+  device: Device
+  signed-in: Signed in
+  last-active: Last active
+  this-session: This session
+  sessions-and-tokens-are-listed-once-the: Sessions and tokens are listed once the server can list them.
+  members: / Members
+  impersonate-2: Impersonate
+  user-sections: User sections
+  this-person-could-not-be-loaded: This person could not be loaded
+  view-all: View all
+  loading: Loading
+  filesystem: Filesystem
+  select-the-default-filesystem-driver-for-fleetba: Select the default filesystem driver for Fleetbase to use.
+  select-filesystem-driver: Select filesystem driver
+  s3-bucket: S3 Bucket
+  s3-url: S3 URL
+  s3-endpoint: S3 Endpoint
+  warning-gcs-is-already-configured-in-the: Warning! GCS is already configured in the server environment. Changing values below may break this.
+  gcs-bucket: GCS Bucket
+  gcs-service-account-key-file: GCS Service Account Key File
+  upload-service-account-json: Upload Service Account JSON
+  test-config: Test Config
+  mail: Mail
+  select-the-default-mailer-for-fleetbase-to: Select the default mailer for Fleetbase to use.
+  select-mailer: Select mailer
+  smtp-host: SMTP Host
+  smtp-port: SMTP Port
+  smtp-encryption: SMTP Encryption
+  enabled-tls-encryption: Enabled TLS Encryption
+  smtp-username: SMTP Username
+  smtp-password: SMTP Password
+  smtp-timeout: SMTP Timeout
+  smtp-auth-mode: SMTP Auth Mode
+  client-secret-2: Client Secret
+  tenant-id: Tenant ID
+  mailgun-domain: Mailgun Domain
+  mailgun-endpoint: Mailgun Endpoint
+  mailgun-secret: Mailgun Secret
+  postmark-token: Postmark Token
+  sendgrid-api-key: Sendgrid API Key
+  resend-api-key: Resend API Key
+  from-address-2: From Address
+  input-the-email-address-for-fleetbase-to: Input the email address for Fleetbase to send emails from.
+  from-name-2: From Name
+  input-the-name-for-fleetbase-to-send: Input the name for Fleetbase to send emails from.
+  apn-configuration: APN Configuration
+  apn-key-id: APN Key ID
+  apn-team-id: APN Team ID
+  apn-app-bundle-id: APN App Bundle ID
+  upload-p8-key-file: Upload P8 Key File
+  apn-production: APN Production
+  firebase-configuration: Firebase Configuration
+  test-push-notification: Test Push Notification
+  title-2: 'Title:'
+  push-notification-title: Push Notification Title
+  message-2: 'Message:'
+  push-notification-message: Push Notification Message
+  apn-device-token: 'APN Device Token:'
+  apn-device-token-2: APN Device Token
+  fcm-device-token: 'FCM Device Token:'
+  fcm-device-token-2: FCM Device Token
+  continue-with-fleetbase: Continue with Fleetbase
+  apps-registered-here-can-sign-people-in: 'Apps registered here can sign people in with their Fleetbase account and, when the person agrees on the consent screen, act on one organization they administer. Fleetbase is the OAuth 2.0 and OpenID Connect provider; discovery is at'
+  on-this-api: on this API.
+  register-an-app: Register an app
+  copy-the-secret-now-it-is-stored: Copy the secret now. It is stored only as a hash and is not shown again.
+  this-is-a-public-app-it-has: 'This is a public app: it has no secret and must use PKCE, which every app does anyway.'
+  i-ve-copied-it: I've copied it
+  shown-on-the-consent-screen-and-under: Shown on the consent screen and under Account → Auth. A square image works best.
+  uploading: Uploading...
+  sign-in: Sign-in
+  one-per-line-matched-exactly-including-path: 'One per line. Matched exactly, including path and query. https only; http://127.0.0.1 or http://[::1] only on a development app.'
+  allowed-scopes: Allowed scopes
+  the-app-can-ask-for-these-and: The app can ask for these and nothing else. Organization scopes make the person pick an organization they administer.
+  links: Links
+  options: Options
+  shows-a-made-by-fleetbase-badge-on: Shows a “Made by Fleetbase” badge on the consent screen.
+  allows-http-127-0-0-1-and: 'Allows http://127.0.0.1 and http://[::1] redirect URIs on any port, for local testing.'
+  confidential-has-a-secret: Confidential (has a secret)
+  turn-off-for-a-mobile-or-single: Turn off for a mobile or single-page app that can't keep a secret. Every app must use PKCE either way.
+  registered-apps: Registered apps
+  development: Development
+  revoke-access: Revoke access
+  nobody-has-authorized-this-app-yet: Nobody has authorized this app yet.
+  rotate-secret-2: Rotate secret
+  no-apps-yet-register-one-to-offer: No apps yet. Register one to offer “Continue with Fleetbase”.
+  sign-in-with-oauth: Sign-in with OAuth
+  let-people-sign-in-with-an-existing: Let people sign in with an existing account from a provider. Provider credentials are stored encrypted and are never sent back to the browser. Leave a secret field blank to keep the saved value.
+  enable-oauth-sign-in: Enable OAuth sign-in
+  master-switch-when-off-no-provider-buttons: 'Master switch. When off, no provider buttons are shown on the sign-in page.'
+  allow-new-sign-ups-through-a-provider: Allow new sign-ups through a provider
+  when-off-only-people-who-already-have: 'When off, only people who already have an account and have linked the provider can sign in with it.'
+  link-existing-accounts-automatically: Link existing accounts automatically
+  when-someone-signs-in-with-a-provider: 'When someone signs in with a provider for the first time and the provider has verified their email, link it to the console account with that confirmed email instead of asking them to link it themselves. Only admin and user accounts, never customers, contacts or drivers. Two-factor still applies, and the account holder is emailed.'
+  register-this-exact-url-as-an-authorized: Register this exact URL as an authorized redirect URI in the provider's developer console.
+  not-generated-yet: Not generated yet
+  select-the-default-queue-driver-for-fleetbase: Select the default queue driver for Fleetbase to use.
+  select-queue-driver: Select queue driver
+  beanstalk-host: Beanstalk Host
+  beanstalk-queue: Beanstalk Queue
+  sqs-prefix: SQS Prefix
+  sqs-queue: SQS Queue
+  sqs-suffix: SQS Suffix
+  aws-access-key: AWS Access Key
+  aws-access-secret: AWS Access Secret
+  aws-region: AWS Region
+  google-maps-api-key-2: Google Maps API Key
+  google-maps-locale: Google Maps Locale
+  sms-providers-2: SMS Providers
+  default-provider-2: Default Provider
+  configure-provider: Configure Provider
+  twilio-token: Twilio Token
+  twilio-from: Twilio From
+  callpro-api-key: CallPro API Key
+  callpro-from: CallPro From
+  callpro-base-url: CallPro Base URL
+  vonage-api-key: Vonage API Key
+  vonage-api-secret: Vonage API Secret
+  vonage-from: Vonage From
+  messagebird-access-key: MessageBird Access Key
+  messagebird-originator: MessageBird Originator
+  aws-secret: AWS Secret
+  sns-sender-id: SNS Sender ID
+  sns-sms-type: SNS SMS Type
+  smpp-host: SMPP Host
+  smpp-port: SMPP Port
+  smpp-system-id: SMPP System ID
+  smpp-password: SMPP Password
+  smpp-source-address: SMPP Source Address
+  smpp-bind-type: SMPP Bind Type
+  source-ton: Source TON
+  source-npi: Source NPI
+  destination-ton: Destination TON
+  destination-npi: Destination NPI
+  registered-delivery: Registered Delivery
+  data-coding: Data Coding
+  smpp-service-type: SMPP Service Type
+  smpp-address-range: SMPP Address Range
+  gateway-url: Gateway URL
+  from: From
+  auth-header: Auth Header
+  auth-token: Auth Token
+  headers-json-2: Headers JSON
+  query-params-json-2: Query Params JSON
+  body-template-json-2: Body Template JSON
+  send-test-sms-here: Send Test SMS Here
+  test-message: Test Message
+  test-sms-provider: Test SMS Provider
+  test-sentry-config: Test Sentry Config
+  ip-info-api-key: IP Info API Key
+  socket-server-status: Socket Server Status
+  the-socket-server-is-reachable-from-the: The socket server is reachable from the API
+  the-socket-server-is-not-reachable-from: The socket server is not reachable from the API
+  connecting: connecting)
+  socket-server-is-running: Socket server is running
+  from-2: (from
+  not-reported-by-this-socket-server-version: Not reported by this socket server version
+  recent-denials-2: Recent Denials
+  subscriptions-and-client-publishes-the-socket-se: 'Subscriptions and client publishes the socket server refused (in enforce mode) or would have refused (in log mode) since it started, grouped by client, channel prefix and reason. The 50 most frequent are shown. Tokens and ids are never included.'
+  socket-settings: Socket Settings
+  settings-saved-here-override-the-environment-on: 'Settings saved here override the environment on the API and the socket server. The socket server picks up a change within about 30 seconds, without a restart. Tick "Use environment" to clear a setting and go back to the environment value.'
+  the-auth-key-is-never-stored-or: 'The auth key is never stored or shown here: it lives only in SOCKETCLUSTER_AUTH_KEY. To rotate it, set the new key on the API (application, queue and scheduler) and the socket server, then restart both.'
+  verify-socket-tokens-and-authorize-channel-subsc: Verify socket tokens and authorize channel subscriptions. Needs SOCKETCLUSTER_AUTH_KEY.
+  set-socketcluster-auth-key-on-the-api: Set SOCKETCLUSTER_AUTH_KEY on the API and the socket server before switching socket authentication on.
+  what-happens-to-subscriptions-the-api-does: What happens to subscriptions the API does not authorize while socket authentication is on.
+  token-lifetime-seconds: Token lifetime (seconds)
+  how-long-a-socket-token-is-valid: 'How long a socket token is valid, from 60 to 3600 seconds. Clients refresh tokens before they expire.'
+  socketcluster-origins-host-port-patterns-separat: 'SocketCluster origins: host:port patterns separated by spaces, e.g. console.example.com:*. *:* allows every origin. Applies to new connections.'
+  the-origin-header-the-api-sends-when: 'The Origin header the API sends when it publishes over the websocket (while socket authentication is off). Must be an allowed origin, e.g. https://console.example.com.'
+  save-socket-settings: Save Socket Settings
+  socketcluster-connection: SocketCluster Connection
+  output: Output
+  awaiting-events-2: Awaiting events...
+  test-socket-connection: Test Socket Connection
+  enter-your-password-to-remove-your-authenticator: 'Enter your password to remove your authenticator app. If it is your two-factor method, two-factor authentication is turned off.'
+  enter-your-password-to-get-new-recovery: Enter your password to get new recovery codes. Your current recovery codes will stop working.
+  enter-your-password-to-set-up-an: 'Enter your password to set up an authenticator app, such as Google Authenticator, Microsoft Authenticator, Authy or 1Password.'
+  current-password: Current Password
+  scan-this-qr-code-with-your-authenticator: 'Scan this QR code with your authenticator app, then enter the 6-digit code it shows.'
+  qr-code-for-your-authenticator-app: QR code for your authenticator app
+  can-t-scan-it-enter-this-key: 'Can''t scan it? Enter this key in your app instead:'
+  6-digit-code: 6-digit code
+  save-these-recovery-codes-somewhere-safe-if: 'Save these recovery codes somewhere safe. If you lose your phone, you can sign in with one of them. Each code works once, and they are only shown now.'
+  dashboard-name: Dashboard name
+  enter-the-name-of-your-dashboard: Enter the name of your dashboard
+  organization-name: Organization name
+  organization-description: Organization description
+  organization-phone-number: Organization phone number
+  organization-currency: Organization currency
+  you-own: You own
+  give-it-to-someone-before-you-leave: . Give it to someone before you leave.
+  select-a-member: Select a member
+  they-become-the-owner-you-stay-a: They become the owner. You stay a member.
+  you-lose-its-orders-and-settings-at: You lose its orders and settings at once. An administrator can invite you again.
+  confirm-password: Confirm Password
+  two-factor-authentication: Two-factor authentication
+  require-users-to-set-up-2fa: Require users to set up 2FA
+  authentication-method: Authentication method
+  recommended-2: Recommended
+  needs-setup: Needs setup
+  sign-in-security: Sign-in & security
+  current-email: Current email
+  new-email: New email
+  current-password-2: Current password
+  send-verification-email: Send verification email
+  new-password: New password
+  confirm-password-2: Confirm password
+  change-password: Change password
+  your-organization-does-not-allow-you-to: Your organization does not allow you to change your own password. Ask an administrator to change it for you.
+  new-recovery-codes: New recovery codes
+  not-set-up: Not set up
+  photo: Photo
+  waiting-for-you: Waiting for you
+  your-organizations: Your organizations
+  add-an-organization: Add an organization
+  your-role: Your role
+  member-since: Member since
+  you-are-here: You are here
+  edit-organization: Edit organization
+  api-consumers: API Consumers
+  console-icon-and-logo-and-the-default: 'Console icon and logo, and the default theme'
+  default-theme: Default theme
+  the-database-connection-comes-from-the-server: 'The database connection comes from the server''s environment (the DB_* variables), so it can''t be changed here.'
+  database-backups: Database Backups
+  oauth-apps: OAuth Apps
+  activity-stream: Activity Stream
+  review-organization-wide-activity-captured-for-t: Review organization-wide activity captured for this company UUID.
+  this-admin-extension-tab-is-unavailable: This admin extension tab is unavailable.
+  organization-profile: Organization profile
+  owner-ip-address: Owner IP address
+  registered: Registered
+  last-updated: Last updated
+  no-owner-is-assigned-to-this-organization: No owner is assigned to this organization.
+  operations-and-usage: Operations and usage
+  usage-could-not-be-loaded-retry-to: Usage could not be loaded. Retry to retrieve the latest totals.
+  totals-cover-this-organization-api-calls-and: 'Totals cover this organization. API calls and webhook callbacks reflect retained logs, not lifetime traffic. A total is unavailable when its data source is not installed or could not be loaded.'
+  access-and-onboarding: Access and onboarding
+  onboarding: Onboarding
+  recent-activity: Recent activity
+  organization-settings: Organization Settings
+  core-organization-profile-phone-and-currency-fie: 'Core organization profile, phone, and currency fields.'
+  lifecycle-controls: Lifecycle Controls
+  status-and-onboarding-changes-are-recorded-in: Status and onboarding changes are recorded in organization activity.
+  organization-status: Organization Status
+  suspend-reactivate-or-flag-inactive-access: 'Suspend, reactivate, or flag inactive access.'
+  inactive: Inactive
+  suspend-2: Suspend
+  onboarding-state: Onboarding State
+  manually-correct-onboarding-state-for-support-wo: Manually correct onboarding state for support workflows.
+  mark-complete: Mark Complete
+  mark-incomplete: Mark Incomplete
+  danger-zone-2: Danger Zone
+  destructive-organization-deletion-and-data-purge: Destructive organization deletion and data purge actions remain intentionally unavailable until separate purge contracts and confirmation workflows are added.
+  organization-users: Organization Users
+  search-members-and-review-organization-access-tw: 'Search members and review organization access, two-factor authentication, and linked sign-in providers.'
+  review-each-member-s-security-status-and: Review each member’s security status and use row actions to manage their access.
+  owner-2: 'Owner:'
+  users-2: 'Users:'
+  created-2: 'Created:'
+  ids: IDs
+  organization-admin-sections: Organization admin sections
+  rate-limits-2: Rate Limits
+  2fa-config: 2FA Config
+  platform-2fa: Platform 2FA
+  search-admin: Search admin
+  passwords: Passwords
+  users-change-their-own-password: Users change their own password
+  what-your-organization-does: What your organization does
+  select-notifiables: Select notifiables...
+  alphanumeric-sender-id: Alphanumeric sender ID
+  sender-id: Sender ID
+  organization-2fa: Organization 2FA

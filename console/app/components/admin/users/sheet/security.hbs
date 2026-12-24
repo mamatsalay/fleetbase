@@ -1,9 +1,9 @@
 {{! U2: account security, each lever a flow. }}
-<h3 class="console-admin-subhead">Account security</h3>
+<h3 class="console-admin-subhead">{{t "console-ui.account-security"}}</h3>
 <div class="console-admin-rows" data-test-user-security>
     <div class="console-admin-row">
         <div class="console-admin-row-text">
-            <strong>Two-factor</strong>
+            <strong>{{t "console-ui.two-factor"}}</strong>
             <span>{{if
                     @twoFa
                     (concat "On · " (or @user.two_fa_method @user.two_factor_method "method set"))
@@ -13,7 +13,7 @@
         {{#if @twoFa}}
             <Button
                 @size="sm"
-                @text="Reset 2FA…"
+                @text={{t "console-ui.reset-2fa"}}
                 @onClick={{fn @onRun (hash id="two-fa" disabled=(not (this.adminCapabilities.has "user_two_fa_reset")))}}
                 @disabled={{not (this.adminCapabilities.has "user_two_fa_reset")}}
                 title={{this.adminCapabilities.note "user_two_fa_reset"}}
@@ -22,12 +22,12 @@
     </div>
     <div class="console-admin-row">
         <div class="console-admin-row-text">
-            <strong>Password</strong>
-            <span>Send a reset link, or set a one-time password</span>
+            <strong>{{t "console-ui.password"}}</strong>
+            <span>{{t "console-ui.send-a-reset-link-or-set-a"}}</span>
         </div>
         <Button
             @size="sm"
-            @text="Reset…"
+            @text={{t "console-ui.reset"}}
             @onClick={{fn @onRun (hash id="password" disabled=false)}}
             @disabled={{not (this.adminCapabilities.has "user_password_reset")}}
             title={{this.adminCapabilities.note "user_password_reset"}}
@@ -35,14 +35,14 @@
     </div>
     <div class="console-admin-row">
         <div class="console-admin-row-text">
-            <strong>System admin</strong>
+            <strong>{{t "console-ui.system-admin"}}</strong>
             <span>{{this.adminLine}}</span>
         </div>
         {{#if @isAdmin}}
             <Button
                 @size="sm"
                 @type="danger"
-                @text="Revoke admin…"
+                @text={{t "console-ui.revoke-admin"}}
                 @onClick={{fn @onRun (hash id="revoke-admin" disabled=false)}}
                 @disabled={{not (this.adminCapabilities.has "user_admin_grant")}}
                 title={{this.adminCapabilities.note "user_admin_grant"}}
@@ -50,7 +50,7 @@
         {{else}}
             <Button
                 @size="sm"
-                @text="Grant admin…"
+                @text={{t "console-ui.grant-admin"}}
                 @onClick={{fn @onRun (hash id="grant-admin" disabled=false)}}
                 @disabled={{not (this.adminCapabilities.has "user_admin_grant")}}
                 title={{if (this.adminCapabilities.has "user_admin_grant") "Activation waits until their 2FA is on" (this.adminCapabilities.note "user_admin_grant")}}
@@ -59,10 +59,10 @@
     </div>
 </div>
 <div class="console-admin-subhead-row">
-    <h3 class="console-admin-subhead">Sessions and tokens</h3>
+    <h3 class="console-admin-subhead">{{t "console-ui.sessions-and-tokens"}}</h3>
     <Button
         @size="xs"
-        @text="Revoke all…"
+        @text={{t "console-ui.revoke-all"}}
         @onClick={{fn @onRun (hash id="sessions" disabled=false)}}
         @disabled={{not (this.adminCapabilities.has "user_sessions")}}
         title={{this.adminCapabilities.note "user_sessions"}}
@@ -73,21 +73,21 @@
         <table class="console-admin-table" data-test-user-sessions>
             <thead>
                 <tr>
-                    <th>Device</th>
-                    <th>Where</th>
-                    <th>Signed in</th>
-                    <th>Last active</th>
-                    <th class="is-menu"><span class="sr-only">Actions</span></th>
+                    <th>{{t "console-ui.device"}}</th>
+                    <th>{{t "console-ui.where"}}</th>
+                    <th>{{t "console-ui.signed-in"}}</th>
+                    <th>{{t "console-ui.last-active"}}</th>
+                    <th class="is-menu"><span class="sr-only">{{t "console-ui.actions"}}</span></th>
                 </tr>
             </thead>
             <tbody>
                 {{#each this.rows as |row|}}
                     <tr>
-                        <td>{{row.name}}{{#if row.current}} <Admin::Pill @tone="info">This session</Admin::Pill>{{/if}}</td>
+                        <td>{{row.name}}{{#if row.current}} <Admin::Pill @tone="info">{{t "console-ui.this-session"}}</Admin::Pill>{{/if}}</td>
                         <td class="console-admin-muted">{{row.where}}</td>
                         <td class="console-admin-muted">{{or row.signedIn "—"}}</td>
                         <td class="console-admin-muted">{{row.lastActive}}</td>
-                        <td class="is-menu"><Button @size="xs" @text="Revoke" @disabled={{row.current}} @onClick={{fn @onRun (hash id="sessions" disabled=false session=row)}} /></td>
+                        <td class="is-menu"><Button @size="xs" @text={{t "console-ui.revoke"}} @disabled={{row.current}} @onClick={{fn @onRun (hash id="sessions" disabled=false session=row)}} /></td>
                     </tr>
                 {{else}}
                     <tr><td colspan="5" class="console-admin-muted">{{if this.load.isRunning "Loading…" "No sessions or tokens."}}</td></tr>
@@ -96,5 +96,5 @@
         </table>
     </div>
 {{else}}
-    <p class="console-admin-note">Sessions and tokens are listed once the server can list them. {{this.adminCapabilities.note "user_sessions"}}</p>
+    <p class="console-admin-note">{{t "console-ui.sessions-and-tokens-are-listed-once-the"}} {{this.adminCapabilities.note "user_sessions"}}</p>
 {{/if}}

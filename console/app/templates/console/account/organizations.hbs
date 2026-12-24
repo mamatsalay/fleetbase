@@ -1,7 +1,7 @@
 {{page-title "Organizations"}}
-<Settings::Page @title="Organizations">
+<Settings::Page @title={{t "console-ui.organizations"}}>
     {{#if this.organizations.invitations.length}}
-        <Settings::Section @title="Waiting for you" @count={{this.organizations.invitations.length}} data-test-invitations>
+        <Settings::Section @title={{t "console-ui.waiting-for-you"}} @count={{this.organizations.invitations.length}} data-test-invitations>
             {{#each this.organizations.invitations key="id" as |invitation|}}
                 <Layout::OrgInvitation
                     @invitation={{invitation}}
@@ -13,19 +13,19 @@
             {{/each}}
         </Settings::Section>
     {{/if}}
-    <Settings::Section @title="Your organizations" @count={{this.rows.length}}>
+    <Settings::Section @title={{t "console-ui.your-organizations"}} @count={{this.rows.length}}>
         <:actions>
-            <Button @size="xs" @type="primary" @icon="plus" @text="Add an organization" @onClick={{this.addOrganization}} data-test-add-organization />
+            <Button @size="xs" @type="primary" @icon="plus" @text={{t "console-ui.add-an-organization"}} @onClick={{this.addOrganization}} data-test-add-organization />
         </:actions>
         <:default>
             <div class="fb-settings-table-scroll">
                 <table class="fb-settings-table console-orgs">
                     <thead>
                         <tr>
-                            <th scope="col">Organization</th>
-                            <th scope="col">Your role</th>
-                            <th scope="col">Member since</th>
-                            <th scope="col"><span class="sr-only">Actions</span></th>
+                            <th scope="col">{{t "console-ui.organization"}}</th>
+                            <th scope="col">{{t "console-ui.your-role"}}</th>
+                            <th scope="col">{{t "console-ui.member-since"}}</th>
+                            <th scope="col"><span class="sr-only">{{t "console-ui.actions"}}</span></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -36,7 +36,7 @@
                                         <Layout::OrgTile @name={{row.organization.name}} />
                                         <span class="console-org-name-text" title={{row.organization.name}}>{{row.organization.name}}</span>
                                         {{#if row.isCurrent}}
-                                            <span class="console-tag is-accent">You are here</span>
+                                            <span class="console-tag is-accent">{{t "console-ui.you-are-here"}}</span>
                                         {{/if}}
                                     </span>
                                 </td>
@@ -45,7 +45,7 @@
                                 <td class="fb-settings-table-actions">
                                     <span class="console-org-actions">
                                         {{#unless row.isCurrent}}
-                                            <Button @size="xs" @text="Open" @onClick={{fn this.openOrganization row.organization}} />
+                                            <Button @size="xs" @text={{t "console-ui.open"}} @onClick={{fn this.openOrganization row.organization}} />
                                         {{/unless}}
                                         <Layout::ChromeMenu
                                             @ariaLabel="Actions for {{row.organization.name}}"
@@ -68,5 +68,5 @@
 </Settings::Page>
 
 {{#if this.edited}}
-    <OrganizationSheet @organization={{this.edited}} @title="Edit organization" @onSave={{this.saveOrganization}} @onClose={{this.closeSheet}} />
+    <OrganizationSheet @organization={{this.edited}} @title={{t "console-ui.edit-organization"}} @onSave={{this.saveOrganization}} @onClose={{this.closeSheet}} />
 {{/if}}

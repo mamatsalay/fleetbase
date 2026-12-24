@@ -1,76 +1,76 @@
 <div class="space-y-6" ...attributes>
     {{#if this.settings}}
-        <ContentPanel @title="Socket Server Status" @open={{true}} @wrapperClass="bordered-classic">
+        <ContentPanel @title={{t "console-ui.socket-server-status"}} @open={{true}} @wrapperClass="bordered-classic">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center text-sm font-semibold" data-test-socket-reachable={{if this.status "yes" "no"}}>
                     {{#if this.status}}
                         <FaIcon @icon="circle-check" class="mr-2 text-ok" />
-                        <span class="text-text">The socket server is reachable from the API</span>
+                        <span class="text-text">{{t "console-ui.the-socket-server-is-reachable-from-the"}}</span>
                     {{else}}
                         <FaIcon @icon="triangle-exclamation" class="mr-2 text-critical" />
-                        <span class="text-text">The socket server is not reachable from the API</span>
+                        <span class="text-text">{{t "console-ui.the-socket-server-is-not-reachable-from"}}</span>
                     {{/if}}
                 </div>
-                <Button @size="sm" @icon="arrows-rotate" @text="Refresh" @onClick={{this.refresh}} @isLoading={{this.load.isRunning}} data-test-socket-refresh />
+                <Button @size="sm" @icon="arrows-rotate" @text={{t "console-ui.refresh"}} @onClick={{this.refresh}} @isLoading={{this.load.isRunning}} data-test-socket-refresh />
             </div>
 
             {{#unless this.status}}
                 <p class="mb-4 text-xs text-muted" data-test-socket-status-error>
                     {{or this.statusError "No status was returned."}}
-                    The internal stats endpoint needs SOCKETCLUSTER_AUTH_KEY on the API and the socket server, and the API must reach the socket server's internal port.
+                    {{t "console-ui.the-internal-stats-endpoint-needs-socketcluster"}}
                 </p>
             {{/unless}}
 
             <div class="grid grid-cols-1 gap-4 text-sm md:grid-cols-2">
                 <div data-test-socket-effective-enabled>
-                    <div class="text-xs uppercase tracking-wide text-muted">Socket authentication</div>
+                    <div class="text-xs uppercase tracking-wide text-muted">{{t "console-ui.socket-authentication"}}</div>
                     <div class="mt-1 flex items-center space-x-2">
                         <span class="font-semibold text-text">{{if this.settings.enabled "On" "Off"}}</span>
                         <Badge @status={{if (eq this.settings.sources.enabled "setting") "info" "default"}} @text={{if (eq this.settings.sources.enabled "setting") "Console setting" "Environment"}} @hideStatusDot={{true}} @disableHumanize={{true}} />
                     </div>
                 </div>
                 <div data-test-socket-effective-mode>
-                    <div class="text-xs uppercase tracking-wide text-muted">Mode</div>
+                    <div class="text-xs uppercase tracking-wide text-muted">{{t "console-ui.mode"}}</div>
                     <div class="mt-1 flex items-center space-x-2">
                         <span class="font-semibold text-text">{{or this.settings.mode "Socket server default (env)"}}</span>
                         <Badge @status={{if (eq this.settings.sources.mode "setting") "info" "default"}} @text={{if (eq this.settings.sources.mode "setting") "Console setting" "Environment"}} @hideStatusDot={{true}} @disableHumanize={{true}} />
                     </div>
                 </div>
                 <div data-test-socket-key>
-                    <div class="text-xs uppercase tracking-wide text-muted">Auth key</div>
+                    <div class="text-xs uppercase tracking-wide text-muted">{{t "console-ui.auth-key"}}</div>
                     <div class="mt-1 font-semibold {{if this.keyConfigured 'text-ok' 'text-warn'}}">
                         {{if this.keyConfigured "Configured" "Not configured"}}
                     </div>
                 </div>
                 <div data-test-socket-connections>
-                    <div class="text-xs uppercase tracking-wide text-muted">Connections</div>
+                    <div class="text-xs uppercase tracking-wide text-muted">{{t "console-ui.connections"}}</div>
                     <div class="mt-1 font-semibold text-text">
                         {{#if this.status}}
                             {{or this.status.clients 0}}
-                            {{#if this.status.pending_clients}}<span class="text-xs font-normal text-muted">(+{{this.status.pending_clients}} connecting)</span>{{/if}}
+                            {{#if this.status.pending_clients}}<span class="text-xs font-normal text-muted">(+{{this.status.pending_clients}} {{t "console-ui.connecting"}}</span>{{/if}}
                         {{else}}
                             —
                         {{/if}}
                     </div>
                 </div>
                 <div data-test-socket-running>
-                    <div class="text-xs uppercase tracking-wide text-muted">Socket server is running</div>
+                    <div class="text-xs uppercase tracking-wide text-muted">{{t "console-ui.socket-server-is-running"}}</div>
                     <div class="mt-1 font-semibold text-text">
                         {{#if this.serverConfig}}
                             {{if this.serverConfig.enabled "On" "Off"}}, {{this.serverConfig.mode}}
-                            <span class="text-xs font-normal text-muted">(from {{if (eq this.serverConfig.source "api") "the API" "its environment"}})</span>
+                            <span class="text-xs font-normal text-muted">{{t "console-ui.from-2"}} {{if (eq this.serverConfig.source "api") "the API" "its environment"}})</span>
                         {{else}}
                             —
                         {{/if}}
                     </div>
                 </div>
                 <div data-test-socket-last-sync>
-                    <div class="text-xs uppercase tracking-wide text-muted">Last config sync</div>
+                    <div class="text-xs uppercase tracking-wide text-muted">{{t "console-ui.last-config-sync"}}</div>
                     <div class="mt-1 font-semibold text-text">
                         {{#if this.serverConfig}}
                             {{or this.lastSyncLabel "Never"}}
                         {{else if this.status}}
-                            Not reported by this socket server version
+                            {{t "console-ui.not-reported-by-this-socket-server-version"}}
                         {{else}}
                             —
                         {{/if}}
@@ -84,7 +84,7 @@
                     data-test-socket-sync-error
                 >
                     <FaIcon @icon="triangle-exclamation" class="mr-2 mt-0.5" />
-                    <span>The socket server's last config poll failed ({{this.serverConfig.last_sync_error}}). It keeps running its last good config.</span>
+                    <span>{{t "console-ui.the-socket-server-s-last-config-poll"}}{{this.serverConfig.last_sync_error}}{{t "console-ui.it-keeps-running-its-last-good-config"}}</span>
                 </div>
             {{/if}}
 
@@ -94,26 +94,25 @@
                     data-test-socket-out-of-sync
                 >
                     <FaIcon @icon="clock" class="mr-2 mt-0.5" />
-                    <span>The socket server is not running these settings yet. It polls the API every 30 seconds; refresh to check again.</span>
+                    <span>{{t "console-ui.the-socket-server-is-not-running-these"}}</span>
                 </div>
             {{/if}}
         </ContentPanel>
 
-        <ContentPanel @title="Recent Denials" @open={{true}} @wrapperClass="bordered-classic" @panelBodyClass="p-0i" @panelBodyWrapperClass="p-0i">
+        <ContentPanel @title={{t "console-ui.recent-denials-2"}} @open={{true}} @wrapperClass="bordered-classic" @panelBodyClass="p-0i" @panelBodyWrapperClass="p-0i">
             <p class="px-4 py-3 text-sm text-muted">
-                Subscriptions and client publishes the socket server refused (in enforce mode) or would have refused (in log mode) since it started, grouped by client, channel
-                prefix and reason. The 50 most frequent are shown. Tokens and ids are never included.
+                {{t "console-ui.subscriptions-and-client-publishes-the-socket-se"}}
             </p>
             {{#if this.denials.length}}
                 <div class="overflow-x-auto border-t border-border" data-test-socket-denials>
                     <table class="min-w-full text-sm">
                         <thead>
                             <tr class="text-left text-xs uppercase tracking-wide text-muted">
-                                <th class="px-4 py-2">Client</th>
-                                <th class="px-4 py-2">Channel prefix</th>
-                                <th class="px-4 py-2">Reason</th>
-                                <th class="px-4 py-2 text-right">Count</th>
-                                <th class="px-4 py-2">Last</th>
+                                <th class="px-4 py-2">{{t "console-ui.client-2"}}</th>
+                                <th class="px-4 py-2">{{t "console-ui.channel-prefix"}}</th>
+                                <th class="px-4 py-2">{{t "console-ui.reason"}}</th>
+                                <th class="px-4 py-2 text-right">{{t "console-ui.count"}}</th>
+                                <th class="px-4 py-2">{{t "console-ui.last"}}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -130,25 +129,23 @@
                     </table>
                 </div>
             {{else}}
-                <p class="border-t border-border px-4 py-3 text-sm text-muted" data-test-socket-no-denials>No denials reported.</p>
+                <p class="border-t border-border px-4 py-3 text-sm text-muted" data-test-socket-no-denials>{{t "console-ui.no-denials-reported"}}</p>
             {{/if}}
         </ContentPanel>
 
-        <ContentPanel @title="Socket Settings" @open={{true}} @wrapperClass="bordered-classic">
+        <ContentPanel @title={{t "console-ui.socket-settings"}} @open={{true}} @wrapperClass="bordered-classic">
             <div class="mb-4 rounded-md border border-border bg-info-subtle px-4 py-3 text-sm text-info" data-test-socket-key-help>
                 <p>
-                    Settings saved here override the environment on the API and the socket server. The socket server picks up a change within about 30 seconds, without a restart.
-                    Tick "Use environment" to clear a setting and go back to the environment value.
+                    {{t "console-ui.settings-saved-here-override-the-environment-on"}}
                 </p>
                 <p class="mt-2">
-                    The auth key is never stored or shown here: it lives only in SOCKETCLUSTER_AUTH_KEY. To rotate it, set the new key on the API (application, queue and scheduler) and the
-                    socket server, then restart both.
+                    {{t "console-ui.the-auth-key-is-never-stored-or"}}
                 </p>
             </div>
 
-            <InputGroup @name="Socket authentication" @helpText="Verify socket tokens and authorize channel subscriptions. Needs SOCKETCLUSTER_AUTH_KEY.">
+            <InputGroup @name={{t "console-ui.socket-authentication"}} @helpText={{t "console-ui.verify-socket-tokens-and-authorize-channel-subsc"}}>
                 <div class="space-y-2">
-                    <Checkbox @label="Use environment" @value={{this.inherits.enabled}} @onToggle={{fn this.toggleInherit "enabled"}} data-test-socket-inherit="enabled" />
+                    <Checkbox @label={{t "console-ui.use-environment"}} @value={{this.inherits.enabled}} @onToggle={{fn this.toggleInherit "enabled"}} data-test-socket-inherit="enabled" />
                     {{#unless this.inherits.enabled}}
                         <Toggle
                             @isToggled={{this.enabled}}
@@ -159,16 +156,16 @@
                         />
                         {{#unless this.keyConfigured}}
                             <p class="text-xs text-warn" data-test-socket-key-missing>
-                                Set SOCKETCLUSTER_AUTH_KEY on the API and the socket server before switching socket authentication on.
+                                {{t "console-ui.set-socketcluster-auth-key-on-the-api"}}
                             </p>
                         {{/unless}}
                     {{/unless}}
                 </div>
             </InputGroup>
 
-            <InputGroup @name="Mode" @helpText="What happens to subscriptions the API does not authorize while socket authentication is on.">
+            <InputGroup @name={{t "console-ui.mode"}} @helpText={{t "console-ui.what-happens-to-subscriptions-the-api-does"}}>
                 <div class="space-y-2">
-                    <Checkbox @label="Use environment" @value={{this.inherits.mode}} @onToggle={{fn this.toggleInherit "mode"}} data-test-socket-inherit="mode" />
+                    <Checkbox @label={{t "console-ui.use-environment"}} @value={{this.inherits.mode}} @onToggle={{fn this.toggleInherit "mode"}} data-test-socket-inherit="mode" />
                     {{#unless this.inherits.mode}}
                         <Select
                             @options={{this.modeOptions}}
@@ -183,9 +180,9 @@
                 </div>
             </InputGroup>
 
-            <InputGroup @name="Token lifetime (seconds)" @helpText="How long a socket token is valid, from 60 to 3600 seconds. Clients refresh tokens before they expire.">
+            <InputGroup @name={{t "console-ui.token-lifetime-seconds"}} @helpText={{t "console-ui.how-long-a-socket-token-is-valid"}}>
                 <div class="space-y-2">
-                    <Checkbox @label="Use environment" @value={{this.inherits.token_ttl}} @onToggle={{fn this.toggleInherit "token_ttl"}} data-test-socket-inherit="token_ttl" />
+                    <Checkbox @label={{t "console-ui.use-environment"}} @value={{this.inherits.token_ttl}} @onToggle={{fn this.toggleInherit "token_ttl"}} data-test-socket-inherit="token_ttl" />
                     {{#unless this.inherits.token_ttl}}
                         <Input @type="number" @value={{this.tokenTtl}} min="60" max="3600" placeholder="900" class="w-full form-input" disabled={{this.isBusy}} data-test-socket-token-ttl />
                     {{/unless}}
@@ -193,11 +190,11 @@
             </InputGroup>
 
             <InputGroup
-                @name="Allowed origins"
-                @helpText="SocketCluster origins: host:port patterns separated by spaces, e.g. console.example.com:*. *:* allows every origin. Applies to new connections."
+                @name={{t "console-ui.allowed-origins"}}
+                @helpText={{t "console-ui.socketcluster-origins-host-port-patterns-separat"}}
             >
                 <div class="space-y-2">
-                    <Checkbox @label="Use environment" @value={{this.inherits.origins}} @onToggle={{fn this.toggleInherit "origins"}} data-test-socket-inherit="origins" />
+                    <Checkbox @label={{t "console-ui.use-environment"}} @value={{this.inherits.origins}} @onToggle={{fn this.toggleInherit "origins"}} data-test-socket-inherit="origins" />
                     {{#unless this.inherits.origins}}
                         <Input @value={{this.origins}} placeholder="console.example.com:*" class="w-full form-input" disabled={{this.isBusy}} data-test-socket-origins />
                     {{/unless}}
@@ -205,12 +202,12 @@
             </InputGroup>
 
             <InputGroup
-                @name="Publisher origin"
-                @helpText="The Origin header the API sends when it publishes over the websocket (while socket authentication is off). Must be an allowed origin, e.g. https://console.example.com."
+                @name={{t "console-ui.publisher-origin"}}
+                @helpText={{t "console-ui.the-origin-header-the-api-sends-when"}}
             >
                 <div class="space-y-2">
                     <Checkbox
-                        @label="Use environment"
+                        @label={{t "console-ui.use-environment"}}
                         @value={{this.inherits.publisher_origin}}
                         @onToggle={{fn this.toggleInherit "publisher_origin"}}
                         data-test-socket-inherit="publisher_origin"
@@ -225,7 +222,7 @@
                 <Button
                     @type="primary"
                     @icon="save"
-                    @text="Save Socket Settings"
+                    @text={{t "console-ui.save-socket-settings"}}
                     @onClick={{this.save}}
                     @disabled={{this.isBusy}}
                     @isLoading={{this.saveSettings.isRunning}}
@@ -239,18 +236,18 @@
         </div>
     {{/if}}
 
-    <ContentPanel @title="SocketCluster Connection" @open={{true}} @wrapperClass="bordered-classic">
+    <ContentPanel @title={{t "console-ui.socketcluster-connection"}} @open={{true}} @wrapperClass="bordered-classic">
         <div id="output" class="font-mono rounded-lg max-h-full px-6 py-4 overflow-y-scroll bg-black shadow-inner dark:shadow-none">
             <div class="flex items-center justify-between mb-4">
                 <div class="block w-1/2 font-mono text-sm font-semibold text-green-300">
-                    Output
+                    {{t "console-ui.output"}}
                 </div>
                 {{#if this.events.length}}
                     <div class="flex items-center justify-end w-1/2 text-sm text-green-300">
                         <Spinner @iconClass="green-loader" />
 
                         <span class="ml-2 text-sm font-mono">
-                            Awaiting events...
+                            {{t "console-ui.awaiting-events-2"}}
                         </span>
                     </div>
                 {{/if}}
@@ -269,7 +266,7 @@
                     <div class="flex items-center mt-6 text-green-300">
                         <Spinner @iconClass="green-loader" />
                         <span class="ml-2 text-sm font-mono">
-                            Awaiting events...
+                            {{t "console-ui.awaiting-events-2"}}
                         </span>
                     </div>
                 {{/each}}
@@ -285,6 +282,6 @@
                 <span class="text-xs" data-test-socket-test-message>{{this.testResponse.message}}</span>
             </div>
         {{/if}}
-        <Button @wrapperClass="mt-3" @icon="plug" @text="Test Socket Connection" @onClick={{this.testSocketConnection}} @isLoading={{this.isLoading}} />
+        <Button @wrapperClass="mt-3" @icon="plug" @text={{t "console-ui.test-socket-connection"}} @onClick={{this.testSocketConnection}} @isLoading={{this.isLoading}} />
     </ContentPanel>
 </div>

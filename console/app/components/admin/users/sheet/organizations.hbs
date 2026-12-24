@@ -11,26 +11,26 @@
 </div>
 {{#if this.adding}}
     <div class="console-admin-inline-fields" data-test-user-add-org>
-        <input type="search" class="form-input" placeholder="Find an organization" aria-label="Find an organization" {{on "input" (perform this.searchOrganizations)}} />
-        <select class="form-select" aria-label="Organization" {{on "change" this.setPick}}>
+        <input type="search" class="form-input" placeholder={{t "console-ui.find-an-organization"}} aria-label={{t "console-ui.find-an-organization"}} {{on "input" (perform this.searchOrganizations)}} />
+        <select class="form-select" aria-label={{t "console-ui.organization"}} {{on "change" this.setPick}}>
             <option value="">{{if this.candidates.length "Choose…" "Type to search"}}</option>
             {{#each this.candidates as |organization|}}
                 <option value={{organization.uuid}}>{{organization.name}}</option>
             {{/each}}
         </select>
-        <Button @size="sm" @type="primary" @text="Add" @disabled={{not this.pick}} @isLoading={{this.add.isRunning}} @onClick={{perform this.add}} />
+        <Button @size="sm" @type="primary" @text={{t "console-ui.add"}} @disabled={{not this.pick}} @isLoading={{this.add.isRunning}} @onClick={{perform this.add}} />
     </div>
-    <input type="text" class="form-input" placeholder="Reason (recorded in the audit log)" aria-label="Reason" value={{this.reason}} {{on "input" this.setReason}} />
+    <input type="text" class="form-input" placeholder={{t "console-ui.reason-recorded-in-the-audit-log"}} aria-label={{t "console-ui.reason"}} value={{this.reason}} {{on "input" this.setReason}} />
 {{/if}}
 <div class="console-admin-table-wrap is-inline">
     <table class="console-admin-table" data-test-user-memberships>
         <thead>
             <tr>
-                <th>Organization</th>
-                <th>Role</th>
-                <th>Status</th>
-                <th>Joined</th>
-                <th class="is-menu"><span class="sr-only">Actions</span></th>
+                <th>{{t "console-ui.organization"}}</th>
+                <th>{{t "console-ui.role"}}</th>
+                <th>{{t "console-ui.status"}}</th>
+                <th>{{t "console-ui.joined"}}</th>
+                <th class="is-menu"><span class="sr-only">{{t "console-ui.actions"}}</span></th>
             </tr>
         </thead>
         <tbody>
@@ -43,17 +43,17 @@
                     <td class="is-menu">
                         <span class="console-admin-row-buttons">
                             {{#if (eq membership.status "active")}}
-                                <Button @size="xs" @text="Deactivate" @isLoading={{this.setMembership.isRunning}} @onClick={{perform this.setMembership membership "deactivate"}} />
+                                <Button @size="xs" @text={{t "console-ui.deactivate"}} @isLoading={{this.setMembership.isRunning}} @onClick={{perform this.setMembership membership "deactivate"}} />
                             {{else}}
-                                <Button @size="xs" @text="Activate" @isLoading={{this.setMembership.isRunning}} @onClick={{perform this.setMembership membership "activate"}} />
+                                <Button @size="xs" @text={{t "console-ui.activate"}} @isLoading={{this.setMembership.isRunning}} @onClick={{perform this.setMembership membership "activate"}} />
                             {{/if}}
                             {{#if (eq this.confirming membership.company_uuid)}}
-                                <Button @size="xs" @type="danger" @text="Remove" @isLoading={{this.remove.isRunning}} @onClick={{perform this.remove membership}} />
-                                <Button @size="xs" @text="Keep" @onClick={{this.cancelRemove}} />
+                                <Button @size="xs" @type="danger" @text={{t "console-ui.remove"}} @isLoading={{this.remove.isRunning}} @onClick={{perform this.remove membership}} />
+                                <Button @size="xs" @text={{t "console-ui.keep"}} @onClick={{this.cancelRemove}} />
                             {{else}}
                                 <Button
                                     @size="xs"
-                                    @text="Remove…"
+                                    @text={{t "console-ui.remove-2"}}
                                     @disabled={{membership.is_owner}}
                                     title={{if membership.is_owner "Not possible while owner: transfer ownership first"}}
                                     @onClick={{fn this.askRemove membership}}
@@ -66,4 +66,4 @@
         </tbody>
     </table>
 </div>
-<p class="console-admin-note">A user suspended from the Moderate menu is suspended everywhere. To block them in one organization only, deactivate the membership.</p>
+<p class="console-admin-note">{{t "console-ui.a-user-suspended-from-the-moderate-menu"}}</p>

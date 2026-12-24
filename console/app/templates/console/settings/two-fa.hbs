@@ -4,7 +4,7 @@
         <Button @type="primary" @icon="save" @text={{t "common.save-changes"}} @onClick={{this.saveTwoFactor}} @isLoading={{this.saveTwoFactorSettingsForCompany.isRunning}} />
     </:actions>
     <:default>
-        <Settings::Section @title="Organization 2FA" @tip="Applies to everyone in this organization. Users pick their own method under Account › Sign-in & security.">
+        <Settings::Section @title={{t "console-ui.organization-2fa"}} @tip="Applies to everyone in this organization. Users pick their own method under Account › Sign-in & security.">
             <TwoFaSettings
                 @showEnforceOption={{true}}
                 @showMethodSelection={{false}}

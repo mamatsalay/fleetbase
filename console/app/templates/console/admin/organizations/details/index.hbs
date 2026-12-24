@@ -3,48 +3,48 @@
 <div class="mx-auto flex w-full max-w-7xl flex-col gap-4 p-4 md:p-6">
     <div class="grid w-full gap-4 lg:grid-cols-2">
         <section class="rounded-md border border-border bg-surface p-4">
-            <h2 class="text-sm font-semibold text-text">Organization profile</h2>
+            <h2 class="text-sm font-semibold text-text">{{t "console-ui.organization-profile"}}</h2>
             <dl class="mt-3 divide-y divide-border text-sm">
                 <div class="flex justify-between gap-4 py-2">
-                    <dt class="text-muted">Name</dt>
+                    <dt class="text-muted">{{t "console-ui.name"}}</dt>
                     <dd class="break-words text-right font-medium text-text">{{this.organization.name}}</dd>
                 </div>
                 <div class="flex justify-between gap-4 py-2">
-                    <dt class="text-muted">Phone</dt>
+                    <dt class="text-muted">{{t "console-ui.phone"}}</dt>
                     <dd class="text-right text-text">{{n-a this.organization.phone}}</dd>
                 </div>
                 <div class="flex justify-between gap-4 py-2">
-                    <dt class="text-muted">Website</dt>
+                    <dt class="text-muted">{{t "console-ui.website"}}</dt>
                     <dd class="break-all text-right text-text">{{n-a this.organization.website_url}}</dd>
                 </div>
                 <div class="flex justify-between gap-4 py-2">
-                    <dt class="text-muted">Country</dt>
+                    <dt class="text-muted">{{t "console-ui.country"}}</dt>
                     <dd class="text-right text-text">{{n-a this.organization.country}}</dd>
                 </div>
                 <div class="flex justify-between gap-4 py-2">
-                    <dt class="text-muted">Timezone</dt>
+                    <dt class="text-muted">{{t "console-ui.timezone"}}</dt>
                     <dd class="text-right text-text">{{n-a this.organization.timezone}}</dd>
                 </div>
                 <div class="flex justify-between gap-4 py-2">
-                    <dt class="text-muted">Currency</dt>
+                    <dt class="text-muted">{{t "console-ui.currency"}}</dt>
                     <dd class="text-right text-text">{{n-a this.organization.currency}}</dd>
                 </div>
                 <div class="flex justify-between gap-4 py-2">
-                    <dt class="text-muted">Owner IP address</dt>
+                    <dt class="text-muted">{{t "console-ui.owner-ip-address"}}</dt>
                     <dd class="font-mono text-right text-text">{{n-a this.owner.ip_address}}</dd>
                 </div>
                 <div class="flex justify-between gap-4 py-2">
-                    <dt class="text-muted">Registered</dt>
+                    <dt class="text-muted">{{t "console-ui.registered"}}</dt>
                     <dd class="text-right text-text">{{n-a this.organization.createdAt}}</dd>
                 </div>
                 <div class="flex justify-between gap-4 py-2">
-                    <dt class="text-muted">Last updated</dt>
+                    <dt class="text-muted">{{t "console-ui.last-updated"}}</dt>
                     <dd class="text-right text-text">{{n-a this.organization.updatedAt}}</dd>
                 </div>
             </dl>
 
             <div class="mt-4 border-t border-border pt-4">
-                <h3 class="text-sm font-semibold text-text">Owner</h3>
+                <h3 class="text-sm font-semibold text-text">{{t "console-ui.owner"}}</h3>
                 {{#if this.owner}}
                     <div class="mt-3 flex items-start gap-3">
                         <Image src={{this.owner.avatar_url}} class="h-9 w-9 flex-shrink-0 rounded-full border border-border object-cover" />
@@ -55,20 +55,20 @@
                         </div>
                     </div>
                 {{else}}
-                    <p class="mt-3 text-sm text-warn">No owner is assigned to this organization.</p>
+                    <p class="mt-3 text-sm text-warn">{{t "console-ui.no-owner-is-assigned-to-this-organization"}}</p>
                 {{/if}}
             </div>
         </section>
 
         <section class="rounded-md border border-border bg-surface p-4">
             <div class="flex items-center justify-between gap-3">
-                <h2 class="text-sm font-semibold text-text">Operations and usage</h2>
+                <h2 class="text-sm font-semibold text-text">{{t "console-ui.operations-and-usage"}}</h2>
                 {{#if @model.usageError}}
-                    <Button @icon="refresh" @text="Retry" @size="xs" @onClick={{this.refresh}} />
+                    <Button @icon="refresh" @text={{t "console-ui.retry"}} @size="xs" @onClick={{this.refresh}} />
                 {{/if}}
             </div>
             {{#if @model.usageError}}
-                <p class="mt-2 text-xs text-warn" role="status">Usage could not be loaded. Retry to retrieve the latest totals.</p>
+                <p class="mt-2 text-xs text-warn" role="status">{{t "console-ui.usage-could-not-be-loaded-retry-to"}}</p>
             {{/if}}
             <dl class="mt-3 divide-y divide-border text-sm" data-test-organization-usage>
                 {{#each this.usageRows as |row|}}
@@ -76,7 +76,7 @@
                         <dt class="text-muted">{{row.label}}</dt>
                         <dd class="text-right font-medium tabular-nums text-text">
                             {{#if (eq row.value null)}}
-                                <span class="font-normal text-muted">Unavailable</span>
+                                <span class="font-normal text-muted">{{t "console-ui.unavailable"}}</span>
                             {{else}}
                                 {{format-number row.value}}
                             {{/if}}
@@ -84,17 +84,17 @@
                     </div>
                 {{/each}}
             </dl>
-            <p class="mt-3 text-xs leading-5 text-muted">Totals cover this organization. API calls and webhook callbacks reflect retained logs, not lifetime traffic. A total is unavailable when its data source is not installed or could not be loaded.</p>
+            <p class="mt-3 text-xs leading-5 text-muted">{{t "console-ui.totals-cover-this-organization-api-calls-and"}}</p>
 
             <div class="mt-4 border-t border-border pt-4">
-                <h3 class="text-sm font-semibold text-text">Access and onboarding</h3>
+                <h3 class="text-sm font-semibold text-text">{{t "console-ui.access-and-onboarding"}}</h3>
                 <dl class="mt-3 space-y-3 text-sm">
                     <div class="flex items-center justify-between gap-4">
-                        <dt class="text-muted">Status</dt>
+                        <dt class="text-muted">{{t "console-ui.status"}}</dt>
                         <dd><Badge @status={{if (eq this.statusLabel "active") "success" "warning"}} @hideStatusDot={{true}}>{{this.statusLabel}}</Badge></dd>
                     </div>
                     <div class="flex items-center justify-between gap-4">
-                        <dt class="text-muted">Onboarding</dt>
+                        <dt class="text-muted">{{t "console-ui.onboarding"}}</dt>
                         <dd><Badge @status={{if this.organization.onboarding_completed "success" "warning"}} @hideStatusDot={{true}}>{{this.onboardingState}}</Badge></dd>
                     </div>
                 </dl>
@@ -106,7 +106,7 @@
         </RegistryYield>
 
         <section class="rounded-md border border-border bg-surface p-4 lg:col-span-2">
-            <h2 class="text-sm font-semibold text-text">Recent activity</h2>
+            <h2 class="text-sm font-semibold text-text">{{t "console-ui.recent-activity"}}</h2>
             <ActivityLog @companyUuid={{this.organization.uuid}} @maxVisibleActivities={{5}} @showHeader={{false}} @showControls={{false}} class="mt-3" />
         </section>
     </div>

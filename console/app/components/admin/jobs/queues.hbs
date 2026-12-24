@@ -11,21 +11,21 @@
         {{/if}}
         {{#if this.failed}}
             <div class="console-admin-pending">
-                <EmptyState @icon="triangle-exclamation" @tone="warning" @title="Queues could not be loaded" @description="Try again in a moment." />
+                <EmptyState @icon="triangle-exclamation" @tone="warning" @title={{t "console-ui.queues-could-not-be-loaded"}} @description={{t "console-ui.try-again-in-a-moment"}} />
             </div>
         {{else if (and this.loaded (eq this.rows.length 0))}}
             <div class="console-admin-pending">
-                <EmptyState @icon="layer-group" @tone="neutral" @title="No queues reported" @description="The sync queue runs jobs as they are made, so it has no depth." />
+                <EmptyState @icon="layer-group" @tone="neutral" @title={{t "console-ui.no-queues-reported"}} @description={{t "console-ui.the-sync-queue-runs-jobs-as-they"}} />
             </div>
         {{else}}
             <div class="console-admin-table-wrap is-bleed">
                 <table class="console-admin-table console-admin-ops-table" data-test-jobs-queues-table>
                     <thead>
                         <tr>
-                            <th class="console-admin-ops-col-38">Queue</th>
-                            <th class="console-admin-ops-col-22">Connection</th>
-                            <th class="console-admin-ops-col-18 is-end">Waiting</th>
-                            <th class="is-end">Status</th>
+                            <th class="console-admin-ops-col-38">{{t "console-ui.queue"}}</th>
+                            <th class="console-admin-ops-col-22">{{t "console-ui.connection"}}</th>
+                            <th class="console-admin-ops-col-18 is-end">{{t "console-ui.waiting"}}</th>
+                            <th class="is-end">{{t "console-ui.status"}}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -46,7 +46,7 @@
     <Admin::Pending
         @feature="jobs"
         @icon="layer-group"
-        @title="Queue depth is not reported yet"
-        @description="Each queue will show how many jobs wait in it, with the worker's last heartbeat."
+        @title={{t "console-ui.queue-depth-is-not-reported-yet"}}
+        @description={{t "console-ui.each-queue-will-show-how-many-jobs"}}
     />
 {{/if}}

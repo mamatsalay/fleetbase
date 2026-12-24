@@ -7,8 +7,8 @@
         <input
             type="search"
             value={{this.query}}
-            placeholder="Search admin and settings"
-            aria-label="Search admin and settings"
+            placeholder={{t "console-ui.search-admin-and-settings"}}
+            aria-label={{t "console-ui.search-admin-and-settings"}}
             aria-expanded={{if this.isOpen "true" "false"}}
             aria-controls="console-admin-search-results"
             autocomplete="off"
@@ -21,9 +21,9 @@
         <kbd aria-hidden="true">/</kbd>
     </label>
     {{#if this.isOpen}}
-        <div class="console-admin-search-results" id="console-admin-search-results" role="listbox" aria-label="Admin search results" data-test-admin-search-results>
+        <div class="console-admin-search-results" id="console-admin-search-results" role="listbox" aria-label={{t "console-ui.admin-search-results"}} data-test-admin-search-results>
             {{#if this.results.length}}
-                <div class="console-admin-search-heading">Pages and settings matching “{{this.query}}” · {{this.results.length}}</div>
+                <div class="console-admin-search-heading">{{t "console-ui.pages-and-settings-matching"}}{{this.query}}” · {{this.results.length}}</div>
                 {{#each this.results as |result index|}}
                     <button
                         type="button"
@@ -42,10 +42,10 @@
                     </button>
                 {{/each}}
             {{else}}
-                <div class="console-admin-search-empty">No admin page or setting matches “{{this.query}}”.</div>
+                <div class="console-admin-search-empty">{{t "console-ui.no-admin-page-or-setting-matches"}}{{this.query}}”.</div>
             {{/if}}
             <div class="console-admin-search-foot">
-                <LinkTo @route="console.admin.organizations" @query={{hash query=this.query}} {{on "mousedown" this.keepFocus}} {{on "click" this.close}}>Organizations named “{{this.query}}”</LinkTo>
+                <LinkTo @route="console.admin.organizations" @query={{hash query=this.query}} {{on "mousedown" this.keepFocus}} {{on "click" this.close}}>{{t "console-ui.organizations-named"}}{{this.query}}”</LinkTo>
                 <span aria-hidden="true">·</span>
                 <LinkTo
                     @route="console.admin.virtual"
@@ -53,7 +53,7 @@
                     @query={{hash view="users" query=this.query}}
                     {{on "mousedown" this.keepFocus}}
                     {{on "click" this.close}}
-                >Users</LinkTo>
+                >{{t "console-ui.users"}}</LinkTo>
             </div>
         </div>
     {{/if}}

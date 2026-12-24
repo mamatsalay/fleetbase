@@ -1,27 +1,26 @@
-<ContentPanel @title="Continue with Fleetbase" @open={{true}} @wrapperClass="bordered-classic">
+<ContentPanel @title={{t "console-ui.continue-with-fleetbase"}} @open={{true}} @wrapperClass="bordered-classic">
     <p class="text-sm text-muted mb-4">
-        Apps registered here can sign people in with their Fleetbase account and, when the person agrees on the consent screen, act on one organization they administer. Fleetbase is the
-        OAuth 2.0 and OpenID Connect provider; discovery is at
+        {{t "console-ui.apps-registered-here-can-sign-people-in"}}
         <code class="text-xs">/.well-known/openid-configuration</code>
-        on this API.
+        {{t "console-ui.on-this-api"}}
     </p>
-    <Button @type="primary" @icon="plus" @text="Register an app" @onClick={{this.startCreate}} @disabled={{this.form}} />
+    <Button @type="primary" @icon="plus" @text={{t "console-ui.register-an-app"}} @onClick={{this.startCreate}} @disabled={{this.form}} />
 </ContentPanel>
 
 {{#if this.revealedSecret}}
     <ContentPanel @title="Client credentials for {{this.revealedSecret.app.name}}" @open={{true}} @wrapperClass="bordered-classic" data-test-oauth-app-secret>
-        <InfoBlock @type="warning" @icon="key" @text="Copy the secret now. It is stored only as a hash and is not shown again." class="mb-4" />
-        <InputGroup @name="Client ID">
+        <InfoBlock @type="warning" @icon="key" @text={{t "console-ui.copy-the-secret-now-it-is-stored"}} class="mb-4" />
+        <InputGroup @name={{t "console-ui.client-id"}}>
             <ClickToCopy @value={{this.revealedSecret.app.id}} class="form-input disabled cursor-pointer font-mono text-xs">{{this.revealedSecret.app.id}}</ClickToCopy>
         </InputGroup>
         {{#if this.revealedSecret.secret}}
-            <InputGroup @name="Client secret">
+            <InputGroup @name={{t "console-ui.client-secret"}}>
                 <ClickToCopy @value={{this.revealedSecret.secret}} class="form-input disabled cursor-pointer font-mono text-xs break-all">{{this.revealedSecret.secret}}</ClickToCopy>
             </InputGroup>
         {{else}}
-            <p class="mb-4 text-sm text-muted">This is a public app: it has no secret and must use PKCE, which every app does anyway.</p>
+            <p class="mb-4 text-sm text-muted">{{t "console-ui.this-is-a-public-app-it-has"}}</p>
         {{/if}}
-        <Button @type="primary" @text="I've copied it" @onClick={{this.dismissSecret}} />
+        <Button @type="primary" @text={{t "console-ui.i-ve-copied-it"}} @onClick={{this.dismissSecret}} />
     </ContentPanel>
 {{/if}}
 
@@ -29,8 +28,8 @@
     <ContentPanel @title={{if this.editing (concat "Edit " this.editing.name) "Register an app"}} @open={{true}} @wrapperClass="bordered-classic" data-test-oauth-app-form>
         <div class="space-y-6">
             <section>
-                <h4 class="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">App</h4>
-                <InputGroup @name="Logo" @helpText="Shown on the consent screen and under Account → Auth. A square image works best.">
+                <h4 class="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{{t "console-ui.app"}}</h4>
+                <InputGroup @name={{t "console-ui.logo"}} @helpText={{t "console-ui.shown-on-the-consent-screen-and-under"}}>
                     <div class="flex flex-row items-center space-x-3">
                         <div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-subtle">
                             {{#if this.form.logo_url}}
@@ -43,7 +42,7 @@
                             <a tabindex={{0}} class="btn btn-sm btn-default flex items-center text-xs no-underline" disabled={{queue.files.length}}>
                                 {{#if queue.files.length}}
                                     <Spinner class="mr-1.5" />
-                                    <span>Uploading...</span>
+                                    <span>{{t "console-ui.uploading"}}</span>
                                 {{else}}
                                     <FaIcon @icon="image" class="mr-1.5" />
                                     <span>{{if this.form.logo_url "Replace logo" "Upload logo"}}</span>
@@ -51,23 +50,23 @@
                             </a>
                         </FileUpload>
                         {{#if this.form.logo_url}}
-                            <Button @size="sm" @type="link" @text="Remove" @onClick={{this.removeLogo}} class="text-danger" />
+                            <Button @size="sm" @type="link" @text={{t "console-ui.remove"}} @onClick={{this.removeLogo}} class="text-danger" />
                         {{/if}}
                     </div>
                 </InputGroup>
-                <InputGroup @name="Name" @helpText="Shown on the consent screen as “{{if this.form.name this.form.name 'App'}} wants to access your Fleetbase account”.">
-                    <Input class="form-input w-full" @value={{this.form.name}} placeholder="e.g. AppHelm" {{on "input" (fn this.setField "name")}} />
+                <InputGroup @name={{t "console-ui.name"}} @helpText="Shown on the consent screen as “{{if this.form.name this.form.name 'App'}} wants to access your Fleetbase account”.">
+                    <Input class="form-input w-full" @value={{this.form.name}} placeholder={{t "console-ui.e-g-apphelm"}} {{on "input" (fn this.setField "name")}} />
                 </InputGroup>
-                <InputGroup @name="Description">
-                    <Input class="form-input w-full" @value={{this.form.description}} placeholder="What the app does, in one sentence" {{on "input" (fn this.setField "description")}} />
+                <InputGroup @name={{t "console-ui.description"}}>
+                    <Input class="form-input w-full" @value={{this.form.description}} placeholder={{t "console-ui.what-the-app-does-in-one-sentence"}} {{on "input" (fn this.setField "description")}} />
                 </InputGroup>
             </section>
 
             <section>
-                <h4 class="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">Sign-in</h4>
+                <h4 class="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{{t "console-ui.sign-in"}}</h4>
                 <InputGroup
-                    @name="Redirect URIs"
-                    @helpText="One per line. Matched exactly, including path and query. https only; http://127.0.0.1 or http://[::1] only on a development app."
+                    @name={{t "console-ui.redirect-uris"}}
+                    @helpText={{t "console-ui.one-per-line-matched-exactly-including-path"}}
                 >
                     <Textarea
                         class="form-input w-full font-mono text-xs"
@@ -77,7 +76,7 @@
                         {{on "input" (fn this.setField "redirect_uris")}}
                     />
                 </InputGroup>
-                <InputGroup @name="Allowed scopes" @helpText="The app can ask for these and nothing else. Organization scopes make the person pick an organization they administer.">
+                <InputGroup @name={{t "console-ui.allowed-scopes"}} @helpText={{t "console-ui.the-app-can-ask-for-these-and"}}>
                     <div class="space-y-1.5 rounded-md border border-border p-3">
                         {{#each this.scopes as |scope|}}
                             <label class="flex items-start text-sm text-text">
@@ -90,36 +89,36 @@
             </section>
 
             <section>
-                <h4 class="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">Links</h4>
+                <h4 class="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{{t "console-ui.links"}}</h4>
                 <div class="grid grid-cols-1 gap-x-4 lg:grid-cols-2">
-                    <InputGroup @name="Website">
+                    <InputGroup @name={{t "console-ui.website"}}>
                         <Input class="form-input w-full" @value={{this.form.website_url}} placeholder="https://app.example.com" {{on "input" (fn this.setField "website_url")}} />
                     </InputGroup>
-                    <InputGroup @name="Privacy policy">
+                    <InputGroup @name={{t "console-ui.privacy-policy"}}>
                         <Input class="form-input w-full" @value={{this.form.privacy_url}} placeholder="https://app.example.com/privacy" {{on "input" (fn this.setField "privacy_url")}} />
                     </InputGroup>
-                    <InputGroup @name="Terms">
+                    <InputGroup @name={{t "console-ui.terms"}}>
                         <Input class="form-input w-full" @value={{this.form.terms_url}} placeholder="https://app.example.com/terms" {{on "input" (fn this.setField "terms_url")}} />
                     </InputGroup>
                 </div>
             </section>
 
             <section>
-                <h4 class="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">Options</h4>
+                <h4 class="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{{t "console-ui.options"}}</h4>
                 <InputGroup>
                     <Toggle
                         @isToggled={{this.form.official}}
                         @onToggle={{fn this.setField "official"}}
-                        @label="Made by Fleetbase"
-                        @helpText="Shows a “Made by Fleetbase” badge on the consent screen."
+                        @label={{t "console-ui.made-by-fleetbase"}}
+                        @helpText={{t "console-ui.shows-a-made-by-fleetbase-badge-on"}}
                     />
                 </InputGroup>
                 <InputGroup>
                     <Toggle
                         @isToggled={{this.form.development}}
                         @onToggle={{fn this.setField "development"}}
-                        @label="Development app"
-                        @helpText="Allows http://127.0.0.1 and http://[::1] redirect URIs on any port, for local testing."
+                        @label={{t "console-ui.development-app"}}
+                        @helpText={{t "console-ui.allows-http-127-0-0-1-and"}}
                     />
                 </InputGroup>
                 {{#unless this.editing}}
@@ -127,8 +126,8 @@
                         <Toggle
                             @isToggled={{this.form.confidential}}
                             @onToggle={{fn this.setField "confidential"}}
-                            @label="Confidential (has a secret)"
-                            @helpText="Turn off for a mobile or single-page app that can't keep a secret. Every app must use PKCE either way."
+                            @label={{t "console-ui.confidential-has-a-secret"}}
+                            @helpText={{t "console-ui.turn-off-for-a-mobile-or-single"}}
                         />
                     </InputGroup>
                 {{/unless}}
@@ -144,14 +143,14 @@
                 @disabled={{this.isUploadingLogo}}
                 @onClick={{perform this.save}}
             />
-            <Button @text="Cancel" @onClick={{this.cancelForm}} />
+            <Button @text={{t "console-ui.cancel"}} @onClick={{this.cancelForm}} />
         </div>
     </ContentPanel>
 {{/if}}
 
 <div class="mb-3 flex items-center justify-between" data-test-oauth-apps>
     <h3 class="text-sm font-semibold text-text">
-        Registered apps
+        {{t "console-ui.registered-apps"}}
         <span class="ml-1 font-normal text-muted">{{this.apps.length}}</span>
     </h3>
 </div>
@@ -183,10 +182,10 @@
                     <div class="flex flex-wrap items-center gap-1">
                         <Badge @status="default" @hideStatusDot={{true}} @size="xs">{{if app.confidential "Confidential" "Public"}}</Badge>
                         {{#if app.official}}
-                            <Badge @status="info" @hideStatusDot={{true}} @size="xs">Made by Fleetbase</Badge>
+                            <Badge @status="info" @hideStatusDot={{true}} @size="xs">{{t "console-ui.made-by-fleetbase"}}</Badge>
                         {{/if}}
                         {{#if app.development}}
-                            <Badge @status="warning" @hideStatusDot={{true}} @size="xs">Development</Badge>
+                            <Badge @status="warning" @hideStatusDot={{true}} @size="xs">{{t "console-ui.development"}}</Badge>
                         {{/if}}
                     </div>
                     <div class="flex items-center space-x-3 text-muted">
@@ -215,7 +214,7 @@
                                                 @size="xs"
                                                 @type="danger"
                                                 @icon="ban"
-                                                @helpText="Revoke access"
+                                                @helpText={{t "console-ui.revoke-access"}}
                                                 @isLoading={{this.revokeGrant.isRunning}}
                                                 @onClick={{perform this.revokeGrant grant}}
                                             />
@@ -223,7 +222,7 @@
                                     {{/each}}
                                 </ul>
                             {{else if (not this.showGrants.isRunning)}}
-                                <p class="px-2 py-1.5 text-muted">Nobody has authorized this app yet.</p>
+                                <p class="px-2 py-1.5 text-muted">{{t "console-ui.nobody-has-authorized-this-app-yet"}}</p>
                             {{/if}}
                         </div>
                     {{/if}}
@@ -232,9 +231,9 @@
                     <div class="flex items-center justify-between">
                         <span class="truncate text-xs text-muted">{{if app.website_url app.website_url ""}}</span>
                         <div class="flex shrink-0 items-center space-x-1">
-                            <Button @size="xs" @icon="pencil" @helpText="Edit" @onClick={{fn this.startEdit app}} />
+                            <Button @size="xs" @icon="pencil" @helpText={{t "console-ui.edit"}} @onClick={{fn this.startEdit app}} />
                             {{#if app.confidential}}
-                                <Button @size="xs" @icon="rotate" @helpText="Rotate secret" @onClick={{fn this.confirmRotate app}} />
+                                <Button @size="xs" @icon="rotate" @helpText={{t "console-ui.rotate-secret-2"}} @onClick={{fn this.confirmRotate app}} />
                             {{/if}}
                             <Button
                                 @size="xs"
@@ -260,7 +259,7 @@
 {{else if (not this.load.isRunning)}}
     <div class="rounded-md border border-dashed border-border px-4 py-8 text-center text-sm text-muted">
         <FaIcon @icon="plug" class="mb-2 text-muted" />
-        <p>No apps yet. Register one to offer “Continue with Fleetbase”.</p>
+        <p>{{t "console-ui.no-apps-yet-register-one-to-offer"}}</p>
     </div>
 {{/if}}
 

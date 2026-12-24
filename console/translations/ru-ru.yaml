@@ -1070,3 +1070,1015 @@ layout:
         view-profile: Просмотреть профиль
         keyboard-shortcuts: Показать горячие клавиши
         changelog: Журнал изменений
+
+console-ui:
+  time-window: Период
+  sort-by: Сортировать по
+  most-requests: Больше всего запросов
+  most-throttled: Чаще всего ограничены
+  refresh: Обновить
+  consumer-metrics-are-unavailable-they-are-stored: 'Данных о потребителях нет: они хранятся в Redis, а он недоступен.'
+  consumer-tracking-is-turned-off-in: Учёт потребителей выключен в разделе
+  rate-limits: Ограничения запросов
+  so-no-new-requests-are-being-counted: ', поэтому новые запросы не считаются.'
+  requests-over-the: Запросы за период
+  consumer: Потребитель
+  organization: Организация
+  scope: Область
+  requests: Запросы
+  avg-min: Средн. / мин
+  peak-min: Пик / мин
+  throttled: Ограничено
+  limit: Лимит
+  share: Доля
+  last-seen: Последнее появление
+  actions: Действия
+  clear-this-consumer-s-rate-limit-window: Сбросить счётчик запросов этого потребителя
+  no-api-requests: Запросов к API нет
+  confirmed-with-2fa: Подтверждено через 2FA
+  while-impersonating: Во время входа от имени пользователя
+  field: Поле
+  before: До
+  after: После
+  reason: Причина
+  subject: Тема
+  kept-for-the-audit-log-s-retention: 'Хранится столько же, сколько журнал аудита (по умолчанию 365 дней), кроме действий.'
+  audit-log-views: Представления журнала аудита
+  search-actions: Поиск действий
+  export: Экспорт
+  the-audit-log-could-not-be-loaded: Не удалось загрузить журнал аудита
+  try-again-in-a-moment: Попробуйте чуть позже.
+  nothing-recorded-here-yet: Записей пока нет
+  admin-actions-are-recorded-from-now-on: Действия администраторов записываются с этого момента и хранятся по умолчанию 365 дней («Хранение данных»).
+  when: Когда
+  who: Кто
+  action: Действие
+  where: Где
+  change: Изменение
+  show-more: Показать ещё
+  step: Шаг
+  status: Статус
+  queued-the-steps-start-in-a-moment: 'В очереди: шаги начнутся через мгновение.'
+  restore-finished: Восстановление завершено
+  maintenance-mode-off: · режим обслуживания выключен.
+  view-audit-entry: Открыть запись аудита
+  the-restore-failed: Восстановить не удалось
+  maintenance-mode-is-off: Режим обслуживания выключен.
+  the-instance-stays-in-maintenance-mode-until: 'Система остаётся в режиме обслуживания, пока вы не восстановите свежую копию или не выключите его.'
+  end-maintenance-mode: Выключить режим обслуживания
+  if-any-step-fails-the-instance-stays: 'Если какой-то шаг не удастся, система останется в режиме обслуживания и предложит свежую копию, сделанную перед началом.'
+  maintenance-mode-is-off-the-scheduler-and: Режим обслуживания выключен; планировщик и очереди снова работают.
+  database-in-this-run: База данных в этой копии
+  completed: Завершён
+  restore-into: Куда восстановить
+  this-instance: Эта система
+  a-new-database-inspect-first: Новая база данных (сначала проверить)
+  new-database-name: Имя новой базы данных
+  back-up-now-first: Сначала сделать копию
+  a-fresh-backup-of-today-kept-until: 'Свежая сегодняшняя копия, хранится, пока вы её не удалите'
+  always-on-for-a-restore: При восстановлении включено всегда
+  maintenance-mode: Режим обслуживания
+  everyone-is-signed-out-the-api-answers: Все выйдут из системы; во время восстановления API отвечает 503
+  pause-the-scheduler-and-queues: Приостановить планировщик и очереди
+  no-jobs-write-during-the-restore: Во время восстановления задания ничего не записывают
+  restored-into: Восстановлено в
+  this-instance-s-data: Данные этой системы
+  data-written-after: 'Данные, записанные после'
+  people-signed-out: Вышли из системы
+  estimated-time: Примерное время
+  no-backups-have-run-yet: Резервных копий ещё не было
+  run-backup-now-makes-one-schedule-and: «Сделать копию» создаст первую; время запуска задаётся в разделе «Расписание и хранилище».
+  started: Начало
+  database: База данных
+  size: Размер
+  took: Заняло
+  download: Скачать
+  verify: Проверить
+  restore: Восстановить…
+  retention-could-not-be-loaded: Не удалось загрузить сроки хранения
+  backup-status: Состояние резервных копий
+  last-successful-backup: Последняя успешная копия
+  last-run: Последний запуск
+  none-yet: Пока нет
+  the-last-backup-failed: Последняя копия не удалась
+  backups-are-enabled-but-none-has-succeeded: 'Резервное копирование включено, но за последние 26 часов не было ни одной успешной копии.'
+  backup-schedule: Расписание копий
+  scheduled-backups: Копии по расписанию
+  when-enabled-each-selected-database-is-dumped: 'Когда включено, каждая выбранная база сохраняется, сжимается и загружается по расписанию ниже.'
+  frequency: Частота
+  time-utc: Время (UTC)
+  day-of-week: День недели
+  databases: Базы данных
+  the-database-connections-to-back-up-each: Какие базы копировать. Каждая сохраняется в отдельный файл.
+  no-database-connections-are-available: Доступных подключений к базам нет.
+  storage-retention: Хранилище и сроки
+  disk: Диск
+  the-filesystem-disk-backups-are-uploaded-to: 'Хранилище, в которое загружаются копии.'
+  select-a-disk: Выберите диск
+  bucket: Срок
+  leave-blank-to-use-the-disk-s: 'Оставьте пустым, чтобы использовать бакет диска'
+  optional-upload-backups-to-a-different-s3: 'Необязательно. Загружать копии в другой бакет S3, а не в тот, что задан для диска.'
+  path: Путь
+  e-g-backups-database: 'например, backups/database'
+  folder-or-key-prefix-backups-are-written: 'Папка (или префикс), в которую пишутся копии. Оставьте пустым для корня диска.'
+  keep-for-days: Хранить (дней)
+  no-age-limit: Без ограничения срока
+  backups-older-than-this-are-deleted-leave: 'Копии старше этого срока удаляются. Оставьте пустым, чтобы хранить их независимо от возраста.'
+  keep-newest-per-database: Хранить последних (на базу)
+  no-count-limit: Без ограничения количества
+  only-this-many-of-the-newest-backups: 'Сколько последних копий хранить для каждой базы. Оставьте пустым, если ограничения нет.'
+  minimum-backup-size-bytes: Минимальный размер копии (байт)
+  failure-notifications: Уведомления об ошибках
+  notify-on-failure: Сообщать об ошибке
+  email-the-addresses-below-whenever-a-backup: 'Отправлять письмо на адреса ниже, если копия не удалась.'
+  email-addresses: Адреса почты
+  separate-multiple-addresses-with-commas: Разделяйте адреса запятыми.
+  recent-runs: Последние запуски
+  the-25-most-recent-backup-runs-newest: '25 последних запусков, сначала новые.'
+  run-backup-now: Сделать копию
+  no-backups-have-run-yet-2: Резервных копий ещё не было.
+  reset-to-defaults: Вернуть по умолчанию
+  save-changes: Сохранить изменения
+  database-and-cache: База данных и кэш
+  unknown: Неизвестно
+  live-checks-pending: Проверки ещё не выполнены
+  cache: Кэш
+  connection-settings: Параметры подключения
+  set-on-the-server: Задано на сервере
+  backups: Резервные копии
+  open: Открыть
+  installed: Установлено
+  pages: Страницы
+  no-admin-pages-of-its-own: Своих страниц администратора нет.
+  sections-in-core-pages: Разделы на основных страницах
+  no-sections-in-core-pages: Разделов на основных страницах нет.
+  close: Закрыть
+  steps: Шаги
+  your-2fa-code-admins-re-confirm-destructive: Ваш код 2FA (администраторы подтверждают опасные действия повторно)
+  done: Готово
+  back: Назад
+  cancel: Отмена
+  search-jobs: Поиск заданий
+  search-failed-jobs: Поиск неудачных заданий
+  retry-all: Повторить все
+  flush: Очистить
+  failed-jobs-could-not-be-loaded: Не удалось загрузить неудачные задания
+  a-job-that-throws-after-its-last: 'Задание, которое не удалось с последней попытки, остаётся здесь: его можно посмотреть и повторить.'
+  job: Задание
+  queue: Очередь
+  failed: Ошибка
+  exception: Ошибка
+  retry: Повторить
+  delete: Удалить
+  payload: Данные
+  flush-failed-jobs: Очистить неудачные задания
+  failed-jobs-flushed: Неудачные задания очищены.
+  failed-jobs-are-counted-not-listed-yet: 'Неудачные задания посчитаны, но списка пока нет'
+  queues-could-not-be-loaded: Не удалось загрузить очереди
+  no-queues-reported: Очередей нет
+  the-sync-queue-runs-jobs-as-they: 'Очередь sync выполняет задания сразу, поэтому у неё нет длины.'
+  connection: Подключение
+  waiting: Ожидают
+  queue-depth-is-not-reported-yet: Длина очереди пока неизвестна
+  each-queue-will-show-how-many-jobs: 'Для каждой очереди будет видно, сколько заданий ждёт и когда обработчик последний раз был на связи.'
+  the-scheduler-has-not-run-since: Планировщик не запускался с
+  check-that: '. Проверьте, что'
+  is-in-cron-or-the-scheduler-container: есть в cron или контейнер планировщика запущен.
+  task: Задача
+  runs: Запуски
+  run-now: Запустить сейчас
+  no-scheduled-tasks-are-monitored: Нет отслеживаемых заданий
+  tasks-appear-here-once-the-scheduler-has: 'Задания появятся здесь после запуска планировщика; после обновления выполните schedule-monitor:sync.'
+  jobs-and-schedule: Задания и расписание
+  scheduled-tasks-failed-jobs-and-queue-depth: 'Задания по расписанию, неудачные задания и длина очереди'
+  delivery: Доставка сообщений
+  send-test: Отправить проверку
+  send-a-test-email: Отправить тестовое письмо
+  to: По
+  goes-to-you-through-the-settings-below: 'Придёт вам, с настройками ниже как есть, даже если они не сохранены.'
+  send: Отправить
+  sent-through: Отправлено через
+  mailer: Почтовый сервис
+  region: Регион
+  credentials: Учётные данные
+  encryption: Шифрование
+  tls-encryption: Шифрование TLS
+  save-to-sent-items: Сохранять в отправленных
+  sender: Отправитель
+  from-name: Имя отправителя
+  from-address: Адрес отправителя
+  branding: Оформление
+  email-branding-has-no-server-setting-yet: Оформление писем на сервере пока не настраивается.
+  backend-gap: пока нет на сервере
+  email-logo: Логотип в письмах
+  inherited: По умолчанию
+  footer: Подвал письма
+  edit: Изменить
+  map: Карта
+  google-maps-api-key: Ключ API Google Maps
+  map-locale: Язык карты
+  this-server-runs-the-action-as-it: 'Этот сервер выполняет действие как раньше: без причины, без повторной 2FA и без записи аудита.'
+  new-owner: Новый владелец
+  choose-a-member: Выберите участника…
+  the-current-owner: 'Нынешний владелец,'
+  stays-a-member: ', остаётся участником.'
+  reason-optional-recorded: 'Причина (необязательно, записывается)'
+  why-you-are-restoring-it: Почему вы восстанавливаете
+  choose-a-reason: Выберите причину…
+  describe-the-reason: Опишите причину
+  what-happened-in-a-few-words: 'Что случилось, в нескольких словах'
+  note-to-the-owner-optional-sent-by: 'Сообщение владельцу (необязательно, уйдёт по почте)'
+  anything-the-owner-should-know: 'Всё, что нужно знать владельцу'
+  sign-members-out-now: Завершить сеансы участников сейчас
+  members-every-session-and-device: 'участников, все сеансы и устройства'
+  email-the-owner: Написать владельцу
+  time-limit: Ограничение времени
+  the-session-ends-on-its-own-account: Сеанс закончится сам; изменения аккаунта в это время заблокированы.
+  tell: Сообщить
+  an-email-that-an-admin-signed-in: 'Письмо о том, что администратор вошёл от имени пользователя, и почему'
+  used: Использовано
+  new-limit: Новый лимит
+  email-the-owner-the-new-limits: Отправить владельцу новые лимиты
+  signed-in-as: Вход от имени
+  ends-after: Закончится через
+  banner-while-impersonating: Баннер во время входа от имени пользователя
+  yes-with-end: 'Да, с кнопкой «Завершить»'
+  logged-in-the-audit-log: Записывается в журнал аудита
+  email-to-the-owner: Письмо владельцу ·
+  your-fleetbase-organization: Ваша организация Fleetbase
+  reason-2: 'Причина:'
+  recorded-in-the-audit-log-as: Записано в журнал аудита как
+  not-recorded-in-the-audit-log-on: На этом сервере не записывается в журнал аудита.
+  organizations: Организации
+  every-organization-on-this-instance-its-members: 'Все организации системы, их участники и модерация'
+  organization-views: Представления организаций
+  name-owner-email: 'Название, владелец, почта'
+  search-organizations: Поиск организаций
+  no-organizations-here: Организаций нет
+  nothing-matches-this-view-and-search: По этому представлению и поиску ничего не найдено.
+  owner: Владелец
+  users: Пользователи
+  country: Страна
+  previous-page: Предыдущая страница
+  next-page: Следующая страница
+  admin-actions-on-this-organization: Действия администраторов с этой организацией
+  open-in-audit-log: Открыть в журнале аудита
+  admin: Администратор
+  no-admin-actions-yet-suspend-archive-impersonate: 'Действий администраторов пока нет. Здесь появятся приостановка, архивирование, вход от имени пользователя и правки.'
+  admin-actions-are-recorded-once-the-audit: 'Действия администраторов начнут записываться, когда на сервере появится журнал аудита.'
+  organization-activity: Действия организации
+  extensions-add-the-organization-s-own-events: 'Расширения добавляют сюда события организации (заказы, водители, входы).'
+  extension: Расширение
+  version: Версия
+  for-this-org: Для этой организации
+  needs-an-admin-install-for-org-endpoint: 'Нужна серверная функция установки для организации, её пока нет'
+  installing-or-removing-for-an-organization-with: 'Чтобы установить или удалить расширение для организации с указанием причины, нужна серверная функция, которой пока нет.'
+  limits: Лимиты
+  edit-limits: Изменить лимиты…
+  source: Источник
+  limits-and-their-sources-come-with-the: Лимиты и их источники появятся вместе с реестром лимитов.
+  member-views: Представления участников
+  name-email: 'Имя, почта'
+  search-members: Поиск участников
+  members-could-not-be-loaded: Не удалось загрузить участников
+  select: Выбрать
+  name: Название
+  role: Роль
+  email: Почта
+  phone: Телефон
+  no-members-in-this-view: В этом представлении участников нет.
+  send-verification: Отправить подтверждение
+  revoke-sessions: Завершить сеансы…
+  suspend: Приостановить…
+  open-a-member-for-their-sheet-profile: 'Откройте участника, чтобы увидеть профиль, безопасность, организации, действия и модерацию.'
+  deletion-was-due: Удаление должно было пройти
+  and-did-not-happen: ', но не прошло.'
+  warned: Предупреждён
+  cancel-it-or-archive-to-keep-a: 'отмените или архивируйте: тогда 30 дней можно вернуть.'
+  owner-email: Почта владельца
+  owner-phone: Телефон владельца
+  moderation: Модерация
+  deletion: Удаление
+  due: Срок
+  from-the-inactivity-warning-archive-instead-to: 'с предупреждения о неактивности; лучше архивируйте: тогда 30 дней можно вернуть'
+  cancel-deletion: Отменить удаление
+  archive: Архивировать…
+  editing-another-organization-needs-core-api-pr: 'Чтобы менять другую организацию, нужен PR B для core-api.'
+  identity: Название и описание
+  acme-logistics: ООО «Логистика»
+  country-timezone-currency: Страна · часовой пояс · валюта
+  timezone: Часовой пояс
+  america-new-york: Asia/Tashkent
+  currency: Валюта
+  sign-in-policy: Правила входа
+  require-two-factor-for-members: Требовать 2FA от участников
+  discard: Отменить
+  save: Сохранить
+  danger-zone: Опасные действия
+  transfer-ownership: Передать владение
+  transfer: Передать…
+  archive-2: Архивировать
+  active: Активен
+  impersonate-owner: Войти от имени владельца
+  moderate: Модерировать
+  organization-sections: Разделы организации
+  this-organization-could-not-be-loaded: Не удалось загрузить эту организацию
+  it-may-have-been-removed: 'Возможно, её удалили.'
+  legacy-overview-widget: Прежний виджет обзора
+  overview: Обзор
+  health-attention-and-the-platform-s-figures: 'Состояние, предупреждения и показатели платформы'
+  re-run-checks: Проверить снова
+  health: Состояние
+  check: Проверьте
+  detail: Подробности
+  the-queue-worker-a-mail-test-a: 'Обработчик очереди, тестовое письмо, запись в хранилище и сокет проверяются, когда сервер сообщает о своём состоянии.'
+  needs-attention: Требует внимания
+  nothing-needs-attention: Ничего не требует внимания.
+  new-app: Новое приложение
+  apps: Приложения
+  app: Приложение
+  redirect-host: Адрес перенаправления
+  client-id: ID клиента
+  created: Создан
+  disabled: Выключено
+  apps-that-sign-in-with-fleetbase: 'Приложения, которые входят через Fleetbase'
+  client: · клиент
+  its-secret-is-shown-once-after-you: 'Секрет показывается один раз, после регистрации'
+  app-sections: Разделы приложения
+  details: Детали
+  e-g-apphelm: 'например, AppHelm'
+  shown-on-the-consent-screen: 'На экране согласия: «'
+  wants-to-access-your-fleetbase-account: запрашивает доступ к вашему аккаунту Fleetbase».
+  description: Описание
+  what-the-app-does-in-one-sentence: 'Что делает приложение, одним предложением'
+  website: Сайт
+  privacy-policy: Политика конфиденциальности
+  terms: Условия использования
+  logo: Логотип
+  made-by-fleetbase: Сделано Fleetbase
+  development-app: Приложение для разработки
+  confidential: Конфиденциальное
+  copy: Копировать
+  client-secret: Секрет клиента
+  rotate-secret: Сменить секрет…
+  shown-once: показывается один раз
+  redirect-uris: Адреса перенаправления
+  add: Добавить
+  remove: Убрать
+  none-yet-add-the-app-s-callback: Пока нет. Добавьте адрес возврата приложения.
+  add-a-redirect-uri: Добавить адрес перенаправления
+  scopes: Права
+  requested-scopes: Запрошенные права
+  organizations-that-authorized-it: 'Организации, которые дали доступ'
+  revoke: Отозвать
+  activity: Активность
+  no-log-yet: Журнала пока нет
+  each-change-to-this-app-secret-rotated: 'Здесь появятся изменения приложения: смена секрета, отключение, отзыв доступа.'
+  audit-log: Журнал аудита
+  every-admin-action-with-before-and-after: 'Все действия администраторов: что было и что стало'
+  nothing-is-recorded-yet: Записей пока нет
+  every-admin-action-will-be-listed-here: 'Здесь будут все действия администраторов: кто, где и что изменил. По умолчанию хранятся 365 дней.'
+  data-retention: Хранение данных
+  how-long-each-kind-of-record-is: Сколько хранится каждый вид записей
+  retention-is-fixed-on-this-server: На этом сервере сроки хранения не меняются
+  each-log-will-get-its-own-retention: 'У каждого журнала будет свой срок: журнал аудита хранится по умолчанию 365 дней, архивные организации удаляются через 30.'
+  extensions: Расширения
+  what-is-installed-and-where-each-one: Что установлено и где добавляет настройки
+  admin-pages-and-sections: Страницы и разделы администратора
+  it-registers-no-health-checks-or-scheduled: Проверок состояния и заданий по расписанию нет
+  infrastructure: Инфраструктура
+  queue-realtime-database-and-cache: 'Очередь, обмен в реальном времени, база данных и кэш'
+  maps-and-routing: Карты и маршруты
+  map-provider-routing-engines-live-tracking-defau: 'Сервис карт, сервисы маршрутов, отслеживание по умолчанию'
+  messaging: Сообщения
+  email-sms-and-push-each-with-a: 'Почта, SMS и push, каждый с проверкой'
+  services: Сервисы
+  aws-sentry-ipinfo-and-other-connected-services: 'AWS, Sentry, IPInfo и другие подключённые сервисы'
+  sign-in-and-2fa: Вход и 2FA
+  how-people-sign-in-to-this-instance: Как пользователи входят в эту систему
+  social-sign-in: Вход через другие сервисы
+  test-sign-in: Проверить вход
+  no-sign-in-providers-are-available-on: На этом сервере нет сервисов входа.
+  two-factor: Двухфакторная защита
+  two-factor-sign-in: Двухфакторный вход
+  require-for-system-admins: Обязателен для системных администраторов
+  require-two-factor-for-system-admins: Требовать 2FA от системных администраторов
+  grace-period: Отсрочка
+  grace-period-in-days: Отсрочка в днях
+  require-for-everyone: Обязателен для всех
+  require-two-factor-for-everyone: Требовать 2FA от всех
+  methods: Способы
+  default-code-method: Способ получения кода по умолчанию
+  sessions: Сеансы
+  session-lifetime: Длительность сеанса
+  session-lifetime-in-days: Длительность сеанса в днях
+  impersonation: Вход от имени пользователя
+  allow-impersonation: Разрешить вход от имени пользователя
+  default-length: Длительность по умолчанию
+  default-impersonation-length-in-minutes: 'Длительность входа от имени пользователя по умолчанию, в минутах'
+  longest-impersonation: Максимальная длительность
+  longest-impersonation-in-minutes: 'Максимальная длительность входа от имени пользователя, в минутах'
+  ask-for-a-reason: Спрашивать причину
+  tell-the-user: Сообщать пользователю
+  session-lifetime-and-impersonation: Длительность сеанса и вход от имени пользователя
+  sign-people-out-after-inactivity-and-limit: 'Завершать неактивные сеансы и ограничивать вход от имени пользователя: причина, от 15 до 60 минут, баннер, сообщение пользователю, запись каждого случая.'
+  sign-in-options: Параметры входа
+  show-provider-buttons: Показывать кнопки сервисов
+  new-sign-ups-through-a-provider: Регистрация через сервис
+  link-accounts-by-verified-email: Связывать аккаунты по подтверждённой почте
+  changes-are-saved-with-the-page: Изменения сохраняются вместе со страницей
+  callback-url: Адрес возврата
+  register-this-exact-url-as-a-redirect: Зарегистрируйте этот точный адрес как адрес перенаправления в
+  s-developer-console: ', в консоли разработчика.'
+  check-configuration: Проверить настройку
+  storage: Хранилище
+  where-files-are-kept-with-a-test: 'Где хранятся файлы, с проверкой'
+  traffic-and-abuse: Трафик и злоупотребления
+  rate-limits-api-consumers-and-sms-guard: 'Ограничения запросов, потребители API и защита SMS'
+  updates: Обновления
+  the-version-this-instance-runs-and-what: Какая версия установлена и что нового
+  check-now: Проверить сейчас
+  loading-the-update-status: Загружаем состояние обновлений
+  this-instance-runs: Установлена версия
+  latest-release: Последняя версия
+  oldest-supported: Самая старая поддерживаемая
+  last-checked: Последняя проверка
+  security-advisories: Уведомления безопасности
+  release: Версия
+  release-notes: Что нового
+  upgrade-guide: Как обновиться
+  the-update-check-did-not-answer: Проверка обновлений не ответила
+  check-now-to-try-again: Попробуйте проверить снова.
+  everyone-on-this-instance-across-organizations: 'Все пользователи системы, во всех организациях'
+  users-across-organizations: Пользователи всех организаций
+  find-a-person-in-any-organization-and: Найдите человека в любой организации и откройте его карточку. Пока участники видны в карточке каждой организации.
+  platform-api-token: API-токен платформы
+  token: Токен
+  configured: Настроен
+  rotate: Сменить…
+  not-configured: Не настроен
+  generate: Создать…
+  last-used: Последнее использование
+  rotate-platform-api-token: Сменить API-токен платформы
+  confirm: Подтвердить
+  copy-new-token: Скопировать новый токен
+  last-rotated: Последняя смена
+  last-used-2: · последнее использование
+  the-old-token-stops-working-as-soon: 'Прежний токен перестанет работать сразу после смены. Интеграциям, которые его используют (реестр, AppHelm), понадобится новый.'
+  new-token: Новый токен
+  i-have-copied-the-token: Токен скопирован
+  logged-as-platform-token-rotated: 'В журнале: «Токен платформы сменён»'
+  providers: Сервисы
+  set-up: Настроить
+  test: Проверить
+  send-a-test-push-through: Отправить тестовое push-уведомление через
+  the-device-s-token: Токен устройства
+  title: Заголовок
+  test-notification: Тестовое уведомление
+  message: Сообщение
+  this-is-a-test-from-fleetbase: Это проверка от Fleetbase
+  sent-through-the-settings-as-they-stand: 'Отправляется с настройками как есть, даже если они не сохранены.'
+  sent-in: Отправлено за
+  key: Ключ
+  key-id: ID ключа
+  team-id: ID команды
+  bundle-id: ID пакета (Bundle ID)
+  private-key: Закрытый ключ
+  environment: Среда
+  production: Рабочая среда
+  service-account: Сервисный аккаунт
+  project: Проект
+  firebase-console-project-settings-service-accoun: Консоль Firebase › Project settings › Service accounts › Generate new private key.
+  driver: Водитель
+  worker: Обработчик
+  queue-worker: Обработчик очереди
+  jobs: Задания
+  default-limit: Лимит по умолчанию
+  reset-to-defaults-2: Вернуть по умолчанию
+  rate-limiting: Ограничение запросов
+  requests-per-minute: Запросов в минуту
+  window: Окно
+  track-consumers: Учитывать потребителей
+  unlimited-api-keys: Ключи API без ограничений
+  organization-overrides: Исключения для организаций
+  add-override: Добавить исключение
+  orphaned: Без организации
+  no-limit: Без ограничения
+  note: Примечание
+  why-this-override-exists: Зачем это исключение
+  remove-override: Удалить исключение
+  no-overrides-every-organization-has-the-default: 'Исключений нет: у всех организаций лимит по умолчанию.'
+  api-rate-limiting: Ограничение запросов к API
+  limits-apply-to-each-api-consumer-separately: 'Лимит считается отдельно для каждого потребителя API (ключ, токен доступа или анонимный адрес), поэтому одна активная интеграция не мешает остальным.'
+  when-disabled-no-api-request-is-ever: 'Когда выключено, ни один запрос к API не отклоняется с кодом 429. Выключайте только для нагрузочных тестов.'
+  rate-limiting-is-off-any-consumer-can: 'Ограничение выключено: любой потребитель может отправлять сколько угодно запросов.'
+  requests-per-window: Запросов за период
+  window-minutes: Период (минут)
+  track-api-consumers: Учитывать потребителей API
+  count-requests-per-consumer-for-the-api: Считать запросы каждого потребителя для раздела «Потребители API». Нужен Redis.
+  api-key-s-bypass-rate-limiting-via: ключей API обходят ограничение через THROTTLE_UNLIMITED_API_KEYS.
+  organization-overrides-2: Исключения для организаций
+  give-an-organization-s-consumers-a-different: Задайте потребителям организации другой лимит или снимите его для интеграций с большим потоком запросов.
+  add-organization: Добавить организацию
+  socket-server: Сокет-сервер
+  the-internal-stats-endpoint-needs-socketcluster: 'Для внутренней статистики нужен SOCKETCLUSTER_AUTH_KEY на API и сокет-сервере, а API должен иметь доступ к его внутреннему порту.'
+  connections: Подключения
+  running: Выполняется
+  last-config-sync: Последняя синхронизация настроек
+  the-socket-server-s-last-config-poll: Последний запрос настроек сокет-сервером не удался (
+  it-keeps-running-its-last-good-config: ). Он продолжает работать с последними верными настройками.
+  the-socket-server-is-not-running-these: 'Сокет-сервер ещё не применил эти настройки. Он запрашивает API каждые 30 секунд; обновите, чтобы проверить снова.'
+  authentication: Аутентификация
+  auth-key: Ключ авторизации
+  socket-authentication: Авторизация сокета
+  override: Своё значение
+  use-environment: Взять из окружения
+  mode: Режим
+  token-lifetime: Срок действия токена
+  origins: Источники
+  allowed-origins: Разрешённые источники
+  publisher-origin: Источник отправителя
+  recent-denials: Последние отказы
+  client-2: Клиент
+  channel-prefix: Префикс канала
+  count: Количество
+  last: Последние
+  no-denials-reported: Отказов нет.
+  test-channel: Проверить канал
+  awaiting-events: Ожидание событий…
+  search-admin-and-settings: Поиск по разделу администратора и настройкам
+  admin-search-results: Результаты поиска по разделу администратора
+  pages-and-settings-matching: Страницы и настройки по запросу «
+  no-admin-page-or-setting-matches: Нет страниц и настроек по запросу «
+  organizations-named: Организации по запросу «
+  connected-services: Подключённые сервисы
+  not-set: Не задано
+  send-a-test-event-to: Отправить тестовое событие в
+  sent-with-the-dsn-as-it-stands: 'Отправляется с текущим DSN, даже если он не сохранён.'
+  moved-from-services: Перенесено из раздела «Сервисы»
+  sms-providers: Сервисы SMS
+  guard: Защита
+  the-guard-is-off-a-leaked-storefront: 'Защита выключена: с утёкшим ключом витрины можно отправить сколько угодно SMS. Выключайте только для поиска проблемы с доставкой.'
+  nothing-is-refused-or-paused-watch-the: 'Ничего не отклоняется и не приостанавливается. Посмотрите записи sms.would_block в журнале, затем включите блокировку.'
+  budgets: Лимиты
+  per-destination: На номер получателя
+  cooldown-between-messages-to-the-same-number: 'Пауза между сообщениями на один номер, в секундах'
+  messages-to-the-same-number-per-hour: Сообщений на один номер в час
+  messages-to-the-same-number-per-day: Сообщений на один номер в день
+  per-ip-address: На IP-адрес
+  messages-per-ip-address-per-15-minutes: Сообщений с одного IP-адреса за 15 минут
+  messages-per-ip-address-per-day: Сообщений с одного IP-адреса в день
+  per-organization: На организацию
+  messages-per-organization-per-minute: Сообщений на организацию в минуту
+  messages-per-organization-per-hour: Сообщений на организацию в час
+  messages-per-organization-per-day: Сообщений на организацию в день
+  new-organizations: Новые организации
+  probation-length-in-days: Испытательный срок в днях
+  messages-per-new-organization-per-day: Сообщений на новую организацию в день
+  whole-platform: Вся платформа
+  messages-for-the-whole-platform-per-hour: Сообщений на всю платформу в час
+  messages-for-the-whole-platform-per-day: Сообщений на всю платформу в день
+  circuit-breaker: Автоматическая остановка
+  pause-length: Длительность паузы
+  burst-of-new-numbers: Всплеск новых номеров
+  new-country: Новая страна
+  unverified-codes: Неподтверждённые коды
+  codes-per-hour-before-conversion-counts: 'Кодов в час, после которых учитывается подтверждение'
+  minimum-share-verified-in-percent: 'Минимальная доля подтверждённых, в процентах'
+  alert-emails: Почта для предупреждений
+  blocked-destinations: Заблокированные направления
+  destination: Направление
+  kind: Вид
+  number-prefix: Начало номера
+  destination-to-block: Какое направление заблокировать
+  block: Заблокировать
+  organization-exceptions: Исключения для организаций
+  add-exception: Добавить исключение
+  daily-budget: Дневной лимит
+  countries: Страны
+  any-or-gb-fr: 'Любые; или UZ, KZ'
+  why-this-exception-exists: Зачем это исключение
+  no-exceptions-every-organization-has-the-default: 'Исключений нет: у всех организаций лимит по умолчанию.'
+  pauses: Паузы
+  pause-sms: Приостановить SMS
+  pause-length-in-minutes-blank-pauses-until: Длительность паузы в минутах; пусто — пока не снимете
+  reason-e-g-incident-42: 'Причина, например инцидент 42'
+  pause: Приостановить
+  until: До
+  set-by: Кем включена
+  until-lifted: Пока не снимут
+  lift: Снять
+  nothing-is-paused: Приостановок нет.
+  sent: Отправлено
+  blocked: Заблокировано
+  numbers: Номера
+  budget-day: Лимит в день
+  last-send: Последняя отправка
+  paused: Приостановлено
+  no-text-messages-were-sent-in-this: За этот период SMS не отправлялись.
+  the-send-ledger-is-not-available-run: 'Журнал отправки недоступен: выполните ожидающие миграции.'
+  sms-guard: Защита SMS
+  every-text-message-passes-the-guard-before: 'Каждое SMS сначала проходит проверку. Защита отклоняет номера, которые не принимают SMS, следит за лимитами организаций и всей платформы и сама приостанавливает организацию, если её трафик похож на накрутку SMS. Изменения вступают в силу в течение минуты.'
+  when-disabled-no-text-message-is-ever: 'Когда выключено, SMS не отклоняются и не считаются. Выключайте только для поиска проблемы с доставкой.'
+  monitor-lets-every-message-through-and-logs: '«Наблюдение» пропускает все сообщения и записывает, что было бы отклонено; включите его сразу после запуска, а затем перейдите к блокировке.'
+  enforce: Блокировка
+  monitor: Наблюдение
+  the-guard-is-off-a-leaked-storefront-2: 'Защита выключена: с утёкшим ключом витрины можно отправить сколько угодно SMS.'
+  monitor-mode-nothing-is-refused-or-paused: 'Режим наблюдения: ничего не отклоняется и не приостанавливается. Посмотрите записи sms.would_block в журнале, затем включите блокировку.'
+  messages-not-money-a-blank-field-means: 'Считаются сообщения, а не деньги. Пустое поле — без ограничения за этот период. Лимит организации действует по умолчанию для всех; если кому-то нужно больше, добавьте исключение ниже.'
+  organization-minute: Организация / минута
+  organization-hour: Организация / час
+  organization-day: Организация / день
+  same-number-cooldown-s: 'Один номер: пауза (с)'
+  same-number-hour: Один номер / час
+  same-number-day: Один номер / день
+  new-organizations-probation-days: 'Новые организации: испытательный срок, дней'
+  new-organizations-day: Новые организации / день
+  whole-platform-hour: Вся платформа / час
+  whole-platform-day: Вся платформа / день
+  circuit-breaker-and-destinations: Автоматическая остановка и направления
+  an-organization-is-paused-for-the-pause: 'Организация приостанавливается на заданное время, если исчерпала дневной лимит, дважды достигла часового, пишет сразу на много новых номеров, пишет в страну, куда раньше не писала, или её коды не подтверждаются. Администраторы каждый раз получают предупреждение.'
+  pause-length-minutes: Длительность паузы (минут)
+  distinct-new-numbers-in-10-min: Новых номеров за 10 мин
+  sends-to-a-new-country-in-10: Отправок в новую страну за 10 мин
+  codes-hour-before-conversion-counts: 'Кодов / час, после которых учитывается подтверждение'
+  minimum-verified: Минимум подтверждённых (%)
+  blocked-countries: Заблокированные страны
+  two-letter-codes-comma-separated: Двухбуквенные коды через запятую.
+  e-g-kp-ir: 'например, KP, IR'
+  blocked-prefixes: Заблокированные номера
+  premium-satellite-and-similar-ranges: 'Платные, спутниковые и подобные номера.'
+  comma-separated-every-system-administrator-is-al: Через запятую. Все системные администраторы тоже получают предупреждение.
+  organization-exceptions-2: Исключения для организаций
+  give-an-organization-a-larger-or-smaller: 'Увеличьте или уменьшите дневной лимит организации, снимите его или ограничьте страны, куда она может писать.'
+  a-paused-organization-sends-no-text-messages: 'Приостановленная организация не отправляет SMS; там, где есть почта, сообщения уходят письмом. Автоматические паузы заканчиваются сами; здесь их можно снять раньше.'
+  minutes: Минут
+  blank-pauses-until-lifted: Пусто — пока не снимете.
+  incident-42: инцидент 42
+  add-provider: Добавить сервис
+  enabled: Включено
+  'off': Выкл.
+  send-a-test-sms-through: Отправить тестовое SMS через
+  routing-rules: Правила выбора сервиса
+  add-rule: Добавить правило
+  numbers-send-through: номера отправляются через
+  provider: Сервис
+  everything-else: Всё остальное
+  abuse-protection: Защита от злоупотреблений
+  default: По умолчанию
+  default-provider: Сервис по умолчанию
+  make-default: Сделать основным
+  method: Способ
+  use-tls: Использовать TLS
+  headers-json: Заголовки (JSON)
+  query-params-json: Параметры запроса (JSON)
+  body-template-json: Шаблон тела (JSON)
+  default-disk: Диск по умолчанию
+  google-cloud-storage-is-already-configured-in: Google Cloud Storage уже настроен в окружении сервера. Изменения ниже могут его сломать.
+  service-account-key: Ключ сервисного аккаунта
+  upload-json: Загрузить JSON
+  pruned: Очищено
+  none-linked: Не связано
+  unavailable: Недоступно
+  no-owner-assigned: Владелец не назначен
+  authenticator-app: Приложение-аутентификатор
+  two-factor-policy: Правила 2FA
+  loading-the-two-factor-policy: Загружаем правила 2FA
+  save-two-factor-policy: Сохранить правила 2FA
+  filter: Фильтр
+  filter-users: Фильтр пользователей
+  any-organization: Любая организация
+  find-an-organization: Найти организацию
+  no-organization-matches: Организаций не найдено.
+  clear-filters: Сбросить фильтры
+  what-to-verify: Что подтвердить
+  marks-the-email-as-verified-for: Почта будет отмечена подтверждённой для
+  how: Как
+  send-a-code: Отправить код
+  the-person-confirms-it-themselves-recommended: Человек подтвердит сам (рекомендуется)
+  mark-verified: Отметить подтверждённым
+  you-checked-it-another-way-say-how: Вы проверили иначе; напишите ниже как
+  how-it-was-checked: Как проверено
+  called-them-on-the-number-on-file: Позвонили по указанному номеру
+  you-will-be-signed-in-as: Вы войдёте от имени
+  until-you-end-it-from-the-banner: 'и останетесь, пока не завершите в баннере.'
+  whole-account: Весь аккаунт
+  only-in: Только в
+  how-you-confirmed-it-is-them: 'Как вы убедились, что это он или она'
+  choose: Выберите…
+  expires-optional: Действует до (необязательно)
+  access-is-revoked-within-the-hour-after: Доступ отзывается в течение часа после этого дня.
+  reset-how: Как сбросить
+  send-a-reset-link: Отправить ссылку для сброса
+  recommended: (рекомендуется)
+  set-a-one-time-password: Задать одноразовый пароль
+  shown-once-they-must-change-it-at: Показывается один раз; при входе его нужно сменить
+  sign-them-out-now: Завершить сеансы сейчас
+  every-session-and-device: Все сеансы и устройства
+  one-time-password-shown-once: Одноразовый пароль · показывается один раз
+  user-views: Представления пользователей
+  name-email-phone: 'Имя, почта, телефон'
+  search-users: Поиск пользователей
+  choose-the-person-to-make-a-system: 'Выберите, кого сделать системным администратором.'
+  two-factor-is-required-for-system-admins: 'Для системных администраторов 2FA обязательна. Без неё их попросят настроить при следующем входе, а после отсрочки они потеряют доступ к разделу администратора. Сейчас без неё:'
+  nobody-here: Никого нет
+  nothing-matches-this-view-search-and-filter: 'По этому представлению, поиску и фильтру ничего не найдено.'
+  last-sign-in: Последний вход
+  'on': Вкл.
+  activity-filters: Фильтры действий
+  event: Событие
+  no-activity-per-person-yet: Действий по людям пока нет
+  account-events-sign-ins-security-changes-and: 'Здесь появятся события аккаунта, входы, изменения безопасности и действия администраторов с этим человеком.'
+  reason-recorded-in-the-audit-log: Причина (записывается в журнал аудита)
+  joined: Дата добавления
+  deactivate: Отключить
+  activate: Активировать
+  keep: Оставить
+  remove-2: Убрать…
+  a-user-suspended-from-the-moderate-menu: 'Пользователь, приостановленный через меню «Модерировать», заблокирован везде. Чтобы закрыть доступ только в одной организации, отключите его участие в ней.'
+  unsuspend: Возобновить…
+  sign-in-as-this-user: Войти от имени пользователя
+  reason-banner-time-limit-logged: 'Причина, баннер, ограничение времени, запись в журнал'
+  impersonate: Войти от имени…
+  account-security: Безопасность аккаунта
+  reset-2fa: Сбросить 2FA…
+  password: Пароль
+  send-a-reset-link-or-set-a: Отправить ссылку для сброса или задать одноразовый пароль
+  reset: Сбросить…
+  system-admin: Системный администратор
+  revoke-admin: Отозвать права администратора…
+  grant-admin: Дать права администратора…
+  sessions-and-tokens: Сеансы и токены
+  revoke-all: Отозвать все…
+  device: Устройство
+  signed-in: Вход выполнен
+  last-active: Последняя активность
+  this-session: Этот сеанс
+  sessions-and-tokens-are-listed-once-the: 'Сеансы и токены появятся здесь, когда сервер научится их показывать.'
+  members: / Участники
+  impersonate-2: Войти от имени
+  user-sections: Разделы пользователя
+  this-person-could-not-be-loaded: Не удалось загрузить этого пользователя
+  view-all: Просмотреть все
+  loading: Загрузка
+  filesystem: Файловая система
+  select-the-default-filesystem-driver-for-fleetba: Выберите хранилище файлов по умолчанию.
+  select-filesystem-driver: Выберите хранилище
+  s3-bucket: Бакет S3
+  s3-url: URL S3
+  s3-endpoint: Адрес S3
+  warning-gcs-is-already-configured-in-the: Внимание! GCS уже настроен в окружении сервера. Изменения ниже могут его сломать.
+  gcs-bucket: Бакет GCS
+  gcs-service-account-key-file: Файл ключа сервисного аккаунта GCS
+  upload-service-account-json: Загрузить JSON сервисного аккаунта
+  test-config: Проверить настройки
+  mail: Почта
+  select-the-default-mailer-for-fleetbase-to: Выберите почтовый сервис по умолчанию.
+  select-mailer: Выберите почтовый сервис
+  smtp-host: Адрес SMTP
+  smtp-port: Порт SMTP
+  smtp-encryption: Шифрование SMTP
+  enabled-tls-encryption: Включить шифрование TLS
+  smtp-username: Пользователь SMTP
+  smtp-password: Пароль SMTP
+  smtp-timeout: Время ожидания SMTP
+  smtp-auth-mode: Режим авторизации SMTP
+  client-secret-2: Секрет клиента
+  tenant-id: ID арендатора (Tenant ID)
+  mailgun-domain: Домен Mailgun
+  mailgun-endpoint: Адрес Mailgun
+  mailgun-secret: Секрет Mailgun
+  postmark-token: Токен Postmark
+  sendgrid-api-key: Ключ API Sendgrid
+  resend-api-key: Ключ API Resend
+  from-address-2: Адрес отправителя
+  input-the-email-address-for-fleetbase-to: С какого адреса отправлять письма.
+  from-name-2: Имя отправителя
+  input-the-name-for-fleetbase-to-send: От какого имени отправлять письма.
+  apn-configuration: Настройка APN
+  apn-key-id: ID ключа APN
+  apn-team-id: ID команды APN
+  apn-app-bundle-id: ID пакета приложения APN
+  upload-p8-key-file: Загрузить файл ключа P8
+  apn-production: Рабочая среда APN
+  firebase-configuration: Настройка Firebase
+  test-push-notification: Проверка push-уведомления
+  title-2: 'Заголовок:'
+  push-notification-title: Заголовок push-уведомления
+  message-2: 'Сообщение:'
+  push-notification-message: Текст push-уведомления
+  apn-device-token: 'Токен устройства APN:'
+  apn-device-token-2: Токен устройства APN
+  fcm-device-token: 'Токен устройства FCM:'
+  fcm-device-token-2: Токен устройства FCM
+  continue-with-fleetbase: Продолжить с Fleetbase
+  apps-registered-here-can-sign-people-in: 'Через приложения, зарегистрированные здесь, можно входить с аккаунтом Fleetbase, а с согласия пользователя они могут работать с одной организацией, которой он управляет. Fleetbase выступает сервером OAuth 2.0 и OpenID Connect; описание доступно по адресу'
+  on-this-api: на этом API.
+  register-an-app: Зарегистрировать приложение
+  copy-the-secret-now-it-is-stored: 'Скопируйте секрет сейчас. Хранится только его хеш, больше он не покажется.'
+  this-is-a-public-app-it-has: 'Это публичное приложение: секрета у него нет, и оно обязано использовать PKCE, как и все приложения.'
+  i-ve-copied-it: Скопировано
+  shown-on-the-consent-screen-and-under: Видно на экране согласия и в разделе «Аккаунт → Вход». Лучше всего квадратное изображение.
+  uploading: Загрузка...
+  sign-in: Вход
+  one-per-line-matched-exactly-including-path: 'По одному в строке. Сверяется точно, включая путь и параметры. Только https; http://127.0.0.1 или http://[::1] только для приложений разработки.'
+  allowed-scopes: Разрешённые права
+  the-app-can-ask-for-these-and: 'Приложение может запросить только эти права. Для прав организации пользователь выбирает организацию, которой управляет.'
+  links: Ссылки
+  options: Параметры
+  shows-a-made-by-fleetbase-badge-on: Показывает на экране согласия значок «Сделано Fleetbase».
+  allows-http-127-0-0-1-and: 'Разрешает для локальной проверки адреса http://127.0.0.1 и http://[::1] на любом порту.'
+  confidential-has-a-secret: Конфиденциальное (есть секрет)
+  turn-off-for-a-mobile-or-single: 'Отключите для мобильного или одностраничного приложения, которое не может хранить секрет. PKCE обязателен в любом случае.'
+  registered-apps: Зарегистрированные приложения
+  development: Разработка
+  revoke-access: Отозвать доступ
+  nobody-has-authorized-this-app-yet: Доступ этому приложению ещё никто не давал.
+  rotate-secret-2: Сменить секрет
+  no-apps-yet-register-one-to-offer: 'Приложений пока нет. Зарегистрируйте первое, чтобы появилась кнопка «Продолжить с Fleetbase».'
+  sign-in-with-oauth: Вход через OAuth
+  let-people-sign-in-with-an-existing: 'Разрешите вход с аккаунтом другого сервиса. Учётные данные сервиса хранятся зашифрованными и не возвращаются в браузер. Оставьте поле секрета пустым, чтобы сохранить прежнее значение.'
+  enable-oauth-sign-in: Включить вход через OAuth
+  master-switch-when-off-no-provider-buttons: 'Общий выключатель. Когда выключено, на странице входа нет кнопок сервисов.'
+  allow-new-sign-ups-through-a-provider: Разрешить регистрацию через сервис
+  when-off-only-people-who-already-have: 'Когда выключено, войти через сервис могут только те, у кого уже есть аккаунт, связанный с ним.'
+  link-existing-accounts-automatically: Связывать существующие аккаунты автоматически
+  when-someone-signs-in-with-a-provider: 'Если человек впервые входит через сервис и тот подтвердил его почту, связать вход с аккаунтом консоли с той же подтверждённой почтой, не спрашивая. Только для администраторов и пользователей, но не для клиентов, контактов и водителей. Двухфакторная защита действует, владелец аккаунта получит письмо.'
+  register-this-exact-url-as-an-authorized: Зарегистрируйте этот точный адрес как разрешённый адрес перенаправления в консоли разработчика этого сервиса.
+  not-generated-yet: Ещё не создан
+  select-the-default-queue-driver-for-fleetbase: Выберите драйвер очереди по умолчанию.
+  select-queue-driver: Выберите драйвер очереди
+  beanstalk-host: Адрес Beanstalk
+  beanstalk-queue: Очередь Beanstalk
+  sqs-prefix: Префикс SQS
+  sqs-queue: Очередь SQS
+  sqs-suffix: Суффикс SQS
+  aws-access-key: Ключ доступа AWS
+  aws-access-secret: Секрет доступа AWS
+  aws-region: Регион AWS
+  google-maps-api-key-2: Ключ API Google Maps
+  google-maps-locale: Язык Google Maps
+  sms-providers-2: Сервисы SMS
+  default-provider-2: Сервис по умолчанию
+  configure-provider: Настроить сервис
+  twilio-token: Токен Twilio
+  twilio-from: Отправитель Twilio
+  callpro-api-key: Ключ API CallPro
+  callpro-from: Отправитель CallPro
+  callpro-base-url: Базовый URL CallPro
+  vonage-api-key: Ключ API Vonage
+  vonage-api-secret: Секрет API Vonage
+  vonage-from: Отправитель Vonage
+  messagebird-access-key: Ключ доступа MessageBird
+  messagebird-originator: Отправитель MessageBird
+  aws-secret: Секрет AWS
+  sns-sender-id: ID отправителя SNS
+  sns-sms-type: Тип SMS для SNS
+  smpp-host: Адрес SMPP
+  smpp-port: Порт SMPP
+  smpp-system-id: System ID для SMPP
+  smpp-password: Пароль SMPP
+  smpp-source-address: Адрес отправителя SMPP
+  smpp-bind-type: Тип подключения SMPP
+  source-ton: TON отправителя
+  source-npi: NPI отправителя
+  destination-ton: TON получателя
+  destination-npi: NPI получателя
+  registered-delivery: Отчёт о доставке
+  data-coding: Кодировка данных
+  smpp-service-type: Тип сервиса SMPP
+  smpp-address-range: Диапазон адресов SMPP
+  gateway-url: URL шлюза
+  from: С
+  auth-header: Заголовок авторизации
+  auth-token: Токен авторизации
+  headers-json-2: 'Заголовки, JSON'
+  query-params-json-2: 'Параметры запроса, JSON'
+  body-template-json-2: 'Шаблон тела, JSON'
+  send-test-sms-here: Куда отправить тестовое SMS
+  test-message: Тестовое сообщение
+  test-sms-provider: Проверить сервис SMS
+  test-sentry-config: Проверить настройки Sentry
+  ip-info-api-key: Ключ API IP Info
+  socket-server-status: Состояние сокет-сервера
+  the-socket-server-is-reachable-from-the: API видит сокет-сервер
+  the-socket-server-is-not-reachable-from: API не видит сокет-сервер
+  connecting: подключаются)
+  socket-server-is-running: Сокет-сервер работает
+  from-2: (из
+  not-reported-by-this-socket-server-version: Эта версия сокет-сервера не сообщает
+  recent-denials-2: Последние отказы
+  subscriptions-and-client-publishes-the-socket-se: 'Подписки и публикации клиентов, которые сокет-сервер отклонил (в режиме блокировки) или отклонил бы (в режиме записи) с момента запуска, по клиентам, префиксам каналов и причинам. Показаны 50 самых частых. Токены и ID не показываются.'
+  socket-settings: Настройки сокета
+  settings-saved-here-override-the-environment-on: 'Сохранённые здесь настройки важнее окружения на API и сокет-сервере. Сокет-сервер применяет изменения примерно за 30 секунд, без перезапуска. Отметьте «Взять из окружения», чтобы вернуться к значению окружения.'
+  the-auth-key-is-never-stored-or: 'Ключ авторизации здесь не хранится и не показывается: он есть только в SOCKETCLUSTER_AUTH_KEY. Чтобы сменить его, задайте новый ключ на API (application, queue и scheduler) и на сокет-сервере, затем перезапустите их.'
+  verify-socket-tokens-and-authorize-channel-subsc: Проверять токены сокета и разрешать подписки на каналы. Нужен SOCKETCLUSTER_AUTH_KEY.
+  set-socketcluster-auth-key-on-the-api: 'Прежде чем включать авторизацию сокета, задайте SOCKETCLUSTER_AUTH_KEY на API и на сокет-сервере.'
+  what-happens-to-subscriptions-the-api-does: 'Что делать с подписками, которые API не разрешил, пока включена авторизация сокета.'
+  token-lifetime-seconds: Срок действия токена (секунд)
+  how-long-a-socket-token-is-valid: 'Сколько действует токен сокета, от 60 до 3600 секунд. Клиенты обновляют его заранее.'
+  socketcluster-origins-host-port-patterns-separat: 'Источники SocketCluster: пары адрес:порт через пробел, например console.example.com:*. *:* разрешает любые источники. Действует для новых подключений.'
+  the-origin-header-the-api-sends-when: 'Заголовок Origin, с которым API публикует через websocket (пока авторизация сокета выключена). Должен быть разрешённым источником, например https://console.example.com.'
+  save-socket-settings: Сохранить настройки сокета
+  socketcluster-connection: Подключение SocketCluster
+  output: Вывод
+  awaiting-events-2: Ожидание событий...
+  test-socket-connection: Проверить подключение к сокету
+  enter-your-password-to-remove-your-authenticator: 'Введите пароль, чтобы отключить приложение-аутентификатор. Если это ваш способ 2FA, двухфакторная защита выключится.'
+  enter-your-password-to-get-new-recovery: 'Введите пароль, чтобы получить новые коды восстановления. Прежние перестанут работать.'
+  enter-your-password-to-set-up-an: 'Введите пароль, чтобы подключить приложение-аутентификатор, например Google Authenticator, Microsoft Authenticator, Authy или 1Password.'
+  current-password: Текущий пароль
+  scan-this-qr-code-with-your-authenticator: Отсканируйте QR-код приложением-аутентификатором и введите 6-значный код из него.
+  qr-code-for-your-authenticator-app: QR-код для приложения-аутентификатора
+  can-t-scan-it-enter-this-key: 'Не получается отсканировать? Введите этот ключ в приложении:'
+  6-digit-code: Код из 6 цифр
+  save-these-recovery-codes-somewhere-safe-if: 'Сохраните эти коды восстановления в надёжном месте. Если потеряете телефон, с их помощью можно войти. Каждый код работает один раз, и показываются они только сейчас.'
+  dashboard-name: Название панели
+  enter-the-name-of-your-dashboard: Введите название панели
+  organization-name: Название организации
+  organization-description: Описание организации
+  organization-phone-number: Телефон организации
+  organization-currency: Валюта организации
+  you-own: Вы владеете организацией
+  give-it-to-someone-before-you-leave: . Перед уходом передайте её кому-нибудь.
+  select-a-member: Выберите участника
+  they-become-the-owner-you-stay-a: Он станет владельцем. Вы останетесь участником.
+  you-lose-its-orders-and-settings-at: Вы сразу потеряете доступ к её заказам и настройкам. Администратор сможет пригласить вас снова.
+  confirm-password: Подтвердите пароль
+  two-factor-authentication: Двухфакторная защита
+  require-users-to-set-up-2fa: Требовать от пользователей настроить 2FA
+  authentication-method: Способ подтверждения
+  recommended-2: Рекомендуемые
+  needs-setup: Нужно настроить
+  sign-in-security: Вход и безопасность
+  current-email: Текущая почта
+  new-email: Новая почта
+  current-password-2: Текущий пароль
+  send-verification-email: Отправить письмо для подтверждения
+  new-password: Новый пароль
+  confirm-password-2: Подтвердите пароль
+  change-password: Изменить пароль
+  your-organization-does-not-allow-you-to: Ваша организация не разрешает менять свой пароль. Попросите администратора сделать это.
+  new-recovery-codes: Новые коды восстановления
+  not-set-up: Не настроено
+  photo: Фото
+  waiting-for-you: Ожидают вас
+  your-organizations: Ваши организации
+  add-an-organization: Добавить организацию
+  your-role: Ваша роль
+  member-since: Участник с
+  you-are-here: Вы здесь
+  edit-organization: Изменить организацию
+  api-consumers: Потребители API
+  console-icon-and-logo-and-the-default: 'Значок и логотип консоли, тема по умолчанию'
+  default-theme: Тема по умолчанию
+  the-database-connection-comes-from-the-server: 'Подключение к базе данных берётся из окружения сервера (переменные DB_*), поэтому здесь его не изменить.'
+  database-backups: Резервные копии базы данных
+  oauth-apps: OAuth-приложения
+  activity-stream: Лента действий
+  review-organization-wide-activity-captured-for-t: 'Все действия, записанные для этой организации.'
+  this-admin-extension-tab-is-unavailable: Эта вкладка расширения недоступна.
+  organization-profile: Профиль организации
+  owner-ip-address: IP-адрес владельца
+  registered: Зарегистрирована
+  last-updated: Последнее обновление
+  no-owner-is-assigned-to-this-organization: У этой организации нет владельца.
+  operations-and-usage: Работа и использование
+  usage-could-not-be-loaded-retry-to: Не удалось загрузить данные об использовании. Попробуйте ещё раз.
+  totals-cover-this-organization-api-calls-and: 'Итоги по этой организации. Вызовы API и вебхуки считаются по сохранённым журналам, а не за всё время. Итога нет, если его источник не установлен или не загрузился.'
+  access-and-onboarding: Доступ и подключение
+  onboarding: Подключение
+  recent-activity: Последние действия
+  organization-settings: Настройки организации
+  core-organization-profile-phone-and-currency-fie: 'Профиль, телефон и валюта организации.'
+  lifecycle-controls: Управление состоянием
+  status-and-onboarding-changes-are-recorded-in: Изменения статуса и подключения записываются в действия организации.
+  organization-status: Статус организации
+  suspend-reactivate-or-flag-inactive-access: 'Приостановить, возобновить или отметить неактивной.'
+  inactive: Неактивный
+  suspend-2: Приостановить
+  onboarding-state: Состояние подключения
+  manually-correct-onboarding-state-for-support-wo: 'Исправить состояние подключения вручную, для поддержки.'
+  mark-complete: Отметить завершённым
+  mark-incomplete: Отметить незавершённым
+  danger-zone-2: Опасные действия
+  destructive-organization-deletion-and-data-purge: 'Удаление организации и её данных намеренно недоступно, пока для него не сделаны отдельные правила и подтверждение.'
+  organization-users: Пользователи организации
+  search-members-and-review-organization-access-tw: 'Найдите участников и проверьте их доступ, двухфакторную защиту и связанные сервисы входа.'
+  review-each-member-s-security-status-and: Проверьте безопасность каждого участника и управляйте доступом через действия в строке.
+  owner-2: 'Владелец:'
+  users-2: 'Пользователи:'
+  created-2: 'Создан:'
+  ids: ID
+  organization-admin-sections: Разделы администратора организации
+  rate-limits-2: Ограничения запросов
+  2fa-config: Настройка 2FA
+  platform-2fa: 2FA на платформе
+  search-admin: Поиск в разделе администратора
+  passwords: Пароли
+  users-change-their-own-password: Пользователи сами меняют пароль
+  what-your-organization-does: Чем занимается ваша организация
+  select-notifiables: 'Выберите, кого уведомлять...'
+  alphanumeric-sender-id: Буквенно-цифровой ID отправителя
+  sender-id: ID отправителя
+  organization-2fa: 2FA в организации

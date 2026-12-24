@@ -1,7 +1,7 @@
 {{! PS1 + PS3: one page for anything that sends a message; each channel a tab with its own test. }}
 <Admin::Page
-    @title="Messaging"
-    @description="Email, SMS and push, each with a test"
+    @title={{t "console-ui.messaging"}}
+    @description={{t "console-ui.email-sms-and-push-each-with-a"}}
     @slot="console:admin:platform:messaging"
     @tabs={{array (hash id="email" label="Email") (hash id="sms" label="SMS") (hash id="push" label="Push")}}
     @tab={{@controller.tab}}

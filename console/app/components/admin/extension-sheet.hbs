@@ -6,7 +6,7 @@
             <div class="console-admin-sheet-titles">
                 <h2 class="console-admin-sheet-title">{{@extension.title}}</h2>
                 <div class="console-admin-sheet-badges">
-                    <Admin::Pill @tone="ok">Installed</Admin::Pill>
+                    <Admin::Pill @tone="ok">{{t "console-ui.installed"}}</Admin::Pill>
                     <Admin::Pill>{{@extension.version}}</Admin::Pill>
                 </div>
                 <span class="console-admin-sheet-meta console-admin-mono">{{@extension.name}}</span>
@@ -15,19 +15,19 @@
     </:header>
     <:body>
         <div class="console-admin-sheet-body">
-            <h3 class="console-admin-subhead">Pages</h3>
+            <h3 class="console-admin-subhead">{{t "console-ui.pages"}}</h3>
             {{#each @extension.pages as |page|}}
                 <div class="console-admin-list-row">
                     <div class="console-admin-list-text">
                         <strong>{{page.path}}</strong>
                         {{#if page.description}}<span>{{page.description}}</span>{{/if}}
                     </div>
-                    <Button @size="xs" @icon="arrow-up-right-from-square" @text="Open" @onClick={{fn @onOpenPage page}} />
+                    <Button @size="xs" @icon="arrow-up-right-from-square" @text={{t "console-ui.open"}} @onClick={{fn @onOpenPage page}} />
                 </div>
             {{else}}
-                <p class="console-admin-muted">No admin pages of its own.</p>
+                <p class="console-admin-muted">{{t "console-ui.no-admin-pages-of-its-own"}}</p>
             {{/each}}
-            <h3 class="console-admin-subhead">Sections in core pages</h3>
+            <h3 class="console-admin-subhead">{{t "console-ui.sections-in-core-pages"}}</h3>
             {{#each @extension.sections as |section|}}
                 <div class="console-admin-list-row">
                     <div class="console-admin-list-text">
@@ -36,7 +36,7 @@
                     </div>
                 </div>
             {{else}}
-                <p class="console-admin-muted">No sections in core pages.</p>
+                <p class="console-admin-muted">{{t "console-ui.no-sections-in-core-pages"}}</p>
             {{/each}}
         </div>
     </:body>

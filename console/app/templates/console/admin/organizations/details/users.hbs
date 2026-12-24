@@ -3,19 +3,19 @@
 
 <div class="mx-auto flex w-full max-w-7xl flex-col gap-4 p-4 md:p-6">
     <div class="flex flex-col gap-1">
-        <h2 class="text-base font-bold text-text">Organization Users</h2>
-        <p class="text-sm text-muted">Search members and review organization access, two-factor authentication, and linked sign-in providers.</p>
+        <h2 class="text-base font-bold text-text">{{t "console-ui.organization-users"}}</h2>
+        <p class="text-sm text-muted">{{t "console-ui.search-members-and-review-organization-access-tw"}}</p>
     </div>
 
     <section class="overflow-hidden rounded-md border border-border bg-surface shadow-sm">
         <div class="admin-organization-resource-header border-b border-border px-4 py-3">
             <div>
-                <h3 class="text-sm font-bold text-text">Users</h3>
-                <p class="mt-1 text-xs leading-5 text-muted">Review each member’s security status and use row actions to manage their access.</p>
+                <h3 class="text-sm font-bold text-text">{{t "console-ui.users"}}</h3>
+                <p class="mt-1 text-xs leading-5 text-muted">{{t "console-ui.review-each-member-s-security-status-and"}}</p>
             </div>
             <div class="admin-organization-resource-actions flex min-w-0 flex-wrap items-center gap-2 lg:ml-auto lg:flex-nowrap lg:justify-end">
                 <Layout::Resource::TabularActions
-                    @title="Users"
+                    @title={{t "console-ui.users"}}
                     @searchQuery={{unbound this.nestedQuery}}
                     @onSearch={{this.search}}
                     @columns={{this.columns}}
@@ -34,7 +34,7 @@
 
         <Layout::Resource::Tabular
             @resource="user"
-            @title="Users"
+            @title={{t "console-ui.users"}}
             @data={{@model}}
             @columns={{this.columns}}
             @page={{this.nestedPage}}

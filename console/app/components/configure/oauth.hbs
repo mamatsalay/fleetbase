@@ -1,30 +1,29 @@
-<ContentPanel @title="Sign-in with OAuth" @open={{true}} @wrapperClass="bordered-classic">
+<ContentPanel @title={{t "console-ui.sign-in-with-oauth"}} @open={{true}} @wrapperClass="bordered-classic">
     <p class="text-sm text-muted mb-4">
-        Let people sign in with an existing account from a provider. Provider credentials are stored encrypted and are never sent back to the browser. Leave a secret field blank to keep the
-        saved value.
+        {{t "console-ui.let-people-sign-in-with-an-existing"}}
     </p>
     <InputGroup>
         <Toggle
             @isToggled={{this.enabled}}
             @onToggle={{fn (mut this.enabled)}}
-            @label="Enable OAuth sign-in"
-            @helpText="Master switch. When off, no provider buttons are shown on the sign-in page."
+            @label={{t "console-ui.enable-oauth-sign-in"}}
+            @helpText={{t "console-ui.master-switch-when-off-no-provider-buttons"}}
         />
     </InputGroup>
     <InputGroup>
         <Toggle
             @isToggled={{this.allowRegistration}}
             @onToggle={{fn (mut this.allowRegistration)}}
-            @label="Allow new sign-ups through a provider"
-            @helpText="When off, only people who already have an account and have linked the provider can sign in with it."
+            @label={{t "console-ui.allow-new-sign-ups-through-a-provider"}}
+            @helpText={{t "console-ui.when-off-only-people-who-already-have"}}
         />
     </InputGroup>
     <InputGroup>
         <Toggle
             @isToggled={{this.autoLink}}
             @onToggle={{fn (mut this.autoLink)}}
-            @label="Link existing accounts automatically"
-            @helpText="When someone signs in with a provider for the first time and the provider has verified their email, link it to the console account with that confirmed email instead of asking them to link it themselves. Only admin and user accounts, never customers, contacts or drivers. Two-factor still applies, and the account holder is emailed."
+            @label={{t "console-ui.link-existing-accounts-automatically"}}
+            @helpText={{t "console-ui.when-someone-signs-in-with-a-provider"}}
         />
     </InputGroup>
 </ContentPanel>
@@ -72,7 +71,7 @@
             </InputGroup>
         {{/each}}
 
-        <InputGroup @name="Callback URL" @helpText="Register this exact URL as an authorized redirect URI in the provider's developer console.">
+        <InputGroup @name={{t "console-ui.callback-url"}} @helpText={{t "console-ui.register-this-exact-url-as-an-authorized"}}>
             <Input class="form-input w-full font-mono text-xs" @value={{get this.redirectUris provider.id}} placeholder="https://" readonly="readonly" />
         </InputGroup>
 
@@ -89,12 +88,12 @@
             {{/if}}
         {{/let}}
 
-        <Button @wrapperClass="mt-3" @icon="plug" @text="Check configuration" @onClick={{perform this.test provider.id}} @isLoading={{this.test.isRunning}} />
+        <Button @wrapperClass="mt-3" @icon="plug" @text={{t "console-ui.check-configuration"}} @onClick={{perform this.test provider.id}} @isLoading={{this.test.isRunning}} />
     </ContentPanel>
 {{/each}}
 
 <Spacer @height="100px" />
 
 <EmberWormhole @to="next-view-section-subheader-actions">
-    <Button @type="primary" @size="sm" @icon="save" @text="Save Changes" @onClick={{perform this.save}} @disabled={{this.save.isRunning}} @isLoading={{this.save.isRunning}} />
+    <Button @type="primary" @size="sm" @icon="save" @text={{t "console-ui.save-changes"}} @onClick={{perform this.save}} @disabled={{this.save.isRunning}} @isLoading={{this.save.isRunning}} />
 </EmberWormhole>

@@ -2,8 +2,8 @@
 {{#if this.deletion.overdue}}
     <div class="console-admin-callout is-warn" role="status" data-test-org-callout="deletion">
         <FaIcon @icon="triangle-exclamation" @size="sm" />
-        <span><strong>Deletion was due {{this.deletion.date}} and did not happen.</strong>
-            {{#if this.deletion.warnedAt}}Warned {{this.deletion.warnedAt}}; {{/if}}cancel it, or archive to keep a 30-day undo.</span>
+        <span><strong>{{t "console-ui.deletion-was-due"}} {{this.deletion.date}} {{t "console-ui.and-did-not-happen"}}</strong>
+            {{#if this.deletion.warnedAt}}{{t "console-ui.warned"}} {{this.deletion.warnedAt}}; {{/if}}{{t "console-ui.cancel-it-or-archive-to-keep-a"}}</span>
     </div>
 {{/if}}
 <div class="console-admin-figures" data-test-org-figures>
@@ -16,24 +16,24 @@
     {{/each}}
 </div>
 <dl class="console-admin-facts">
-    <div><dt>Owner</dt><dd>{{or this.owner.name "Missing owner"}}</dd></div>
-    <div><dt>Owner email</dt><dd>{{or this.owner.email "—"}}</dd></div>
-    <div><dt>Owner phone</dt><dd>{{or this.owner.phone "—"}}</dd></div>
+    <div><dt>{{t "console-ui.owner"}}</dt><dd>{{or this.owner.name "Missing owner"}}</dd></div>
+    <div><dt>{{t "console-ui.owner-email"}}</dt><dd>{{or this.owner.email "—"}}</dd></div>
+    <div><dt>{{t "console-ui.owner-phone"}}</dt><dd>{{or this.owner.phone "—"}}</dd></div>
 </dl>
-<h3 class="console-admin-subhead">Moderation</h3>
+<h3 class="console-admin-subhead">{{t "console-ui.moderation"}}</h3>
 <div class="console-admin-rows">
     <div class="console-admin-row" data-test-org-moderation="status">
         <div class="console-admin-row-text">
-            <strong>Status</strong>
+            <strong>{{t "console-ui.status"}}</strong>
             <span>{{this.statusLine}}</span>
         </div>
         {{#if (eq @status.key "suspended")}}
-            <Button @size="sm" @text="Restore…" @onClick={{fn @onRun (hash id="unsuspend" disabled=false isLegacy=(not (this.adminCapabilities.has "org_moderation")))}} />
+            <Button @size="sm" @text={{t "console-ui.restore"}} @onClick={{fn @onRun (hash id="unsuspend" disabled=false isLegacy=(not (this.adminCapabilities.has "org_moderation")))}} />
         {{else if (not-eq @status.key "archived")}}
             <Button
                 @size="sm"
                 @type="danger"
-                @text="Suspend…"
+                @text={{t "console-ui.suspend"}}
                 @onClick={{fn @onRun (hash id="suspend" disabled=false isLegacy=(not (this.adminCapabilities.has "org_moderation")))}}
                 data-test-org-suspend
             />
@@ -42,13 +42,13 @@
     {{#if this.deletion}}
         <div class="console-admin-row" data-test-org-moderation="deletion">
             <div class="console-admin-row-text">
-                <strong>Deletion</strong>
-                <span>Due {{this.deletion.date}} from the inactivity warning; archive instead to keep a 30-day undo</span>
+                <strong>{{t "console-ui.deletion"}}</strong>
+                <span>{{t "console-ui.due"}} {{this.deletion.date}} {{t "console-ui.from-the-inactivity-warning-archive-instead-to"}}</span>
             </div>
             <Button
                 @size="sm"
                 @icon="rotate-left"
-                @text="Cancel deletion"
+                @text={{t "console-ui.cancel-deletion"}}
                 @disabled={{not this.canCancelDeletion}}
                 title={{this.cancelNote}}
                 @onClick={{fn @onRun (hash id="cancel-deletion" disabled=false)}}
@@ -56,7 +56,7 @@
             <Button
                 @size="sm"
                 @type="danger"
-                @text="Archive…"
+                @text={{t "console-ui.archive"}}
                 @disabled={{not (this.adminCapabilities.has "org_archive")}}
                 title={{this.adminCapabilities.note "org_archive"}}
                 @onClick={{fn @onRun (hash id="archive" disabled=false)}}

@@ -1,7 +1,7 @@
 {{! TA1, Consumers: the window and order in the page's header, then the totals, the requests over time and one line per consumer, edge to edge like the other admin tables. }}
 <EmberWormhole @to="next-view-section-subheader-actions">
     <div class="console-admin-consumers-actions">
-        <div class="console-admin-segments" role="group" aria-label="Time window" data-test-windows>
+        <div class="console-admin-segments" role="group" aria-label={{t "console-ui.time-window"}} data-test-windows>
             {{#each this.windows as |option|}}
                 <button
                     type="button"
@@ -12,23 +12,23 @@
                 >{{option.label}}</button>
             {{/each}}
         </div>
-        <div class="console-admin-segments" role="group" aria-label="Sort by">
+        <div class="console-admin-segments" role="group" aria-label={{t "console-ui.sort-by"}}>
             <button
                 type="button"
                 class="console-admin-segment {{if (eq this.sort 'hits') 'is-active'}}"
                 aria-pressed={{if (eq this.sort "hits") "true" "false"}}
                 {{on "click" (fn this.setSort "hits")}}
                 data-test-sort="hits"
-            >Most requests</button>
+            >{{t "console-ui.most-requests"}}</button>
             <button
                 type="button"
                 class="console-admin-segment {{if (eq this.sort 'throttled') 'is-active'}}"
                 aria-pressed={{if (eq this.sort "throttled") "true" "false"}}
                 {{on "click" (fn this.setSort "throttled")}}
                 data-test-sort="throttled"
-            >Most throttled</button>
+            >{{t "console-ui.most-throttled"}}</button>
         </div>
-        <Button @size="xs" @icon="arrows-rotate" @helpText="Refresh" @onClick={{perform this.load}} @isLoading={{this.load.isRunning}} data-test-refresh />
+        <Button @size="xs" @icon="arrows-rotate" @helpText={{t "console-ui.refresh"}} @onClick={{perform this.load}} @isLoading={{this.load.isRunning}} data-test-refresh />
     </div>
 </EmberWormhole>
 
@@ -38,7 +38,7 @@
             <div class="console-admin-ops-bar">
                 <div class="console-admin-ops-callout is-warn" role="status" data-test-unavailable>
                     <FaIcon @icon="triangle-exclamation" @size="sm" />
-                    <span>Consumer metrics are unavailable: they are stored in Redis, which could not be reached.</span>
+                    <span>{{t "console-ui.consumer-metrics-are-unavailable-they-are-stored"}}</span>
                 </div>
             </div>
         {{/unless}}
@@ -46,8 +46,8 @@
             <div class="console-admin-ops-bar">
                 <div class="console-admin-ops-callout is-info" role="status" data-test-not-tracking>
                     <FaIcon @icon="circle-info" @size="sm" />
-                    <span>Consumer tracking is turned off in
-                        <LinkTo @route="console.admin.virtual" @model="security" @query={{hash view="traffic" tab="rate-limits"}}>Rate limits</LinkTo>, so no new requests are being counted.</span>
+                    <span>{{t "console-ui.consumer-tracking-is-turned-off-in"}}
+                        <LinkTo @route="console.admin.virtual" @model="security" @query={{hash view="traffic" tab="rate-limits"}}>{{t "console-ui.rate-limits"}}</LinkTo>{{t "console-ui.so-no-new-requests-are-being-counted"}}</span>
                 </div>
             </div>
         {{/unless}}
@@ -66,7 +66,7 @@
 
         {{#each this.charts as |chart|}}
             <div class="console-admin-consumers-chart" data-test-timeline>
-                <span class="console-admin-consumers-chart-title">Requests over the {{this.windowDescription}}</span>
+                <span class="console-admin-consumers-chart-title">{{t "console-ui.requests-over-the"}} {{this.windowDescription}}</span>
                 <div class="console-admin-consumers-chart-body">
                     <Chart @type="line" @labels={{chart.labels}} @datasets={{chart.datasets}} @options={{chart.options}} @wrapperClass="h-full" />
                 </div>
@@ -78,17 +78,17 @@
                 <table class="console-admin-table console-admin-ops-table">
                     <thead>
                         <tr>
-                            <th class="console-admin-ops-col-22">Consumer</th>
-                            <th class="console-admin-ops-col-14">Organization</th>
-                            <th class="console-admin-ops-col-6">Scope</th>
-                            <th class="is-end">Requests</th>
-                            <th class="is-end">Avg / min</th>
-                            <th class="is-end">Peak / min</th>
-                            <th class="is-end">Throttled</th>
-                            <th class="is-end">Limit</th>
-                            <th class="console-admin-ops-col-10">Share</th>
-                            <th class="console-admin-ops-col-10">Last seen</th>
-                            <th class="is-end console-admin-consumers-col-actions" aria-label="Actions"></th>
+                            <th class="console-admin-ops-col-22">{{t "console-ui.consumer"}}</th>
+                            <th class="console-admin-ops-col-14">{{t "console-ui.organization"}}</th>
+                            <th class="console-admin-ops-col-6">{{t "console-ui.scope"}}</th>
+                            <th class="is-end">{{t "console-ui.requests"}}</th>
+                            <th class="is-end">{{t "console-ui.avg-min"}}</th>
+                            <th class="is-end">{{t "console-ui.peak-min"}}</th>
+                            <th class="is-end">{{t "console-ui.throttled"}}</th>
+                            <th class="is-end">{{t "console-ui.limit"}}</th>
+                            <th class="console-admin-ops-col-10">{{t "console-ui.share"}}</th>
+                            <th class="console-admin-ops-col-10">{{t "console-ui.last-seen"}}</th>
+                            <th class="is-end console-admin-consumers-col-actions" aria-label={{t "console-ui.actions"}}></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -144,7 +144,7 @@
                                     <Button
                                         @size="xs"
                                         @icon="unlock"
-                                        @helpText="Clear this consumer's rate-limit window"
+                                        @helpText={{t "console-ui.clear-this-consumer-s-rate-limit-window"}}
                                         @isLoading={{this.resetConsumer.isRunning}}
                                         @onClick={{perform this.resetConsumer consumer}}
                                         data-test-reset-consumer
@@ -157,7 +157,7 @@
             </div>
         {{else}}
             <div class="console-admin-pending">
-                <EmptyState @icon="gauge" @tone="neutral" @title="No API requests" @description="Nothing called the API in the {{this.windowDescription}}." data-test-empty />
+                <EmptyState @icon="gauge" @tone="neutral" @title={{t "console-ui.no-api-requests"}} @description="Nothing called the API in the {{this.windowDescription}}." data-test-empty />
             </div>
         {{/if}}
     {{else}}

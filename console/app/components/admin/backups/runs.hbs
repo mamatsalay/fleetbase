@@ -15,19 +15,19 @@
     {{/if}}
     {{#if (and @loaded (eq this.rows.length 0))}}
         <div class="console-admin-pending">
-            <EmptyState @icon="database" @tone="neutral" @title="No backups have run yet" @description="Run backup now makes one; Schedule and storage sets when they run." />
+            <EmptyState @icon="database" @tone="neutral" @title={{t "console-ui.no-backups-have-run-yet"}} @description={{t "console-ui.run-backup-now-makes-one-schedule-and"}} />
         </div>
     {{else}}
         <div class="console-admin-table-wrap is-bleed">
             <table class="console-admin-table console-admin-ops-table" data-test-backups-table>
                 <thead>
                     <tr>
-                        <th class="console-admin-ops-col-16">Started</th>
-                        <th class="console-admin-ops-col-14">Database</th>
-                        <th class="console-admin-ops-col-10 is-end">Size</th>
-                        <th class="console-admin-ops-col-10 is-end">Took</th>
-                        <th class="console-admin-ops-col-14">Status</th>
-                        <th class="is-end"><span class="console-admin-ops-sr">Actions</span></th>
+                        <th class="console-admin-ops-col-16">{{t "console-ui.started"}}</th>
+                        <th class="console-admin-ops-col-14">{{t "console-ui.database"}}</th>
+                        <th class="console-admin-ops-col-10 is-end">{{t "console-ui.size"}}</th>
+                        <th class="console-admin-ops-col-10 is-end">{{t "console-ui.took"}}</th>
+                        <th class="console-admin-ops-col-14">{{t "console-ui.status"}}</th>
+                        <th class="is-end"><span class="console-admin-ops-sr">{{t "console-ui.actions"}}</span></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -48,7 +48,7 @@
                                                 disabled={{or (not this.canDownload) this.download.isRunning}}
                                                 {{on "click" (perform this.download row.run)}}
                                                 data-test-backup-download={{row.id}}
-                                            >Download</button>
+                                            >{{t "console-ui.download"}}</button>
                                         </span>
                                         <span title={{this.verifyNote}}>
                                             <button
@@ -57,7 +57,7 @@
                                                 disabled={{or (not this.canVerify) this.verify.isRunning}}
                                                 {{on "click" (perform this.verify row.run)}}
                                                 data-test-backup-verify={{row.id}}
-                                            >Verify</button>
+                                            >{{t "console-ui.verify"}}</button>
                                         </span>
                                         <span title={{this.restoreNote}}>
                                             <button
@@ -66,7 +66,7 @@
                                                 disabled={{not this.canRestore}}
                                                 {{on "click" (fn this.restore row.run)}}
                                                 data-test-backup-restore={{row.id}}
-                                            >Restore…</button>
+                                            >{{t "console-ui.restore"}}</button>
                                         </span>
                                     </span>
                                 {{/if}}

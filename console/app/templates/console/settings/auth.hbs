@@ -4,13 +4,13 @@
         <Button @type="primary" @icon="save" @text={{t "common.save-changes"}} @onClick={{perform this.saveAuthSettings}} @isLoading={{this.saveAuthSettings.isRunning}} />
     </:actions>
     <:default>
-        <Settings::Section @title="Passwords">
+        <Settings::Section @title={{t "console-ui.passwords"}}>
             <Settings::Row
-                @label="Users change their own password"
+                @label={{t "console-ui.users-change-their-own-password"}}
                 @sub="Off: only administrators and holders of iam change-password can"
                 @tip="Invited users can always set their first password."
             >
-                <Toggle @isToggled={{this.allowUsersChangePassword}} @onToggle={{this.onAllowUsersChangePasswordToggled}} aria-label="Users change their own password" />
+                <Toggle @isToggled={{this.allowUsersChangePassword}} @onToggle={{this.onAllowUsersChangePasswordToggled}} aria-label={{t "console-ui.users-change-their-own-password"}} />
             </Settings::Row>
         </Settings::Section>
     </:default>

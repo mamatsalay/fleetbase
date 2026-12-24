@@ -7,8 +7,8 @@
                 <h2 class="console-admin-sheet-title">{{this.title}}</h2>
                 <div class="console-admin-sheet-badges">
                     {{#if this.group}}<Admin::Pill @tone="info">{{this.group}}</Admin::Pill>{{/if}}
-                    {{#if @entry.meta.confirmed}}<Admin::Pill @tone="ok">Confirmed with 2FA</Admin::Pill>{{/if}}
-                    {{#if @entry.meta.impersonation_uuid}}<Admin::Pill @tone="warn">While impersonating</Admin::Pill>{{/if}}
+                    {{#if @entry.meta.confirmed}}<Admin::Pill @tone="ok">{{t "console-ui.confirmed-with-2fa"}}</Admin::Pill>{{/if}}
+                    {{#if @entry.meta.impersonation_uuid}}<Admin::Pill @tone="warn">{{t "console-ui.while-impersonating"}}</Admin::Pill>{{/if}}
                 </div>
                 <span class="console-admin-sheet-meta">{{this.byline}}</span>
             </div>
@@ -21,9 +21,9 @@
                     <table class="console-admin-table">
                         <thead>
                             <tr>
-                                <th>Field</th>
-                                <th>Before</th>
-                                <th>After</th>
+                                <th>{{t "console-ui.field"}}</th>
+                                <th>{{t "console-ui.before"}}</th>
+                                <th>{{t "console-ui.after"}}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -39,16 +39,16 @@
                 </div>
             {{/if}}
             {{#if (or @entry.reason @entry.note)}}
-                <h3 class="console-admin-subhead">Reason</h3>
+                <h3 class="console-admin-subhead">{{t "console-ui.reason"}}</h3>
                 <p class="console-admin-sheet-text">{{@entry.reason}}{{#if @entry.note}} · {{@entry.note}}{{/if}}</p>
             {{/if}}
             {{#if this.subject}}
-                <h3 class="console-admin-subhead">Subject</h3>
+                <h3 class="console-admin-subhead">{{t "console-ui.subject"}}</h3>
                 <p class="console-admin-sheet-text">{{this.subject}}</p>
             {{/if}}
             <div class="console-admin-note is-info">
                 <FaIcon @icon="circle-info" @size="sm" />
-                <span>Kept for the audit log's retention (365 days by default), apart from activity.</span>
+                <span>{{t "console-ui.kept-for-the-audit-log-s-retention"}}</span>
             </div>
         </div>
     </:body>

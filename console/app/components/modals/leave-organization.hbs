@@ -2,25 +2,25 @@
     <div class="modal-body-container console-leave-org">
         {{#if @options.needsOwner}}
             {{#if @options.leave}}
-                <p>You own {{@options.organization.name}}. Give it to someone before you leave.</p>
+                <p>{{t "console-ui.you-own"}} {{@options.organization.name}}{{t "console-ui.give-it-to-someone-before-you-leave"}}</p>
             {{/if}}
-            <InputGroup @name="New owner" @wrapperClass="mb-0i">
+            <InputGroup @name={{t "console-ui.new-owner"}} @wrapperClass="mb-0i">
                 <Select
                     @options={{@options.organization.users}}
                     @value={{@options.newOwnerId}}
                     @onSelect={{@options.selectNewOwner}}
                     @optionLabel="name"
                     @optionValue="id"
-                    @placeholder="Select a member"
+                    @placeholder={{t "console-ui.select-a-member"}}
                     class="w-full"
-                    aria-label="New owner"
+                    aria-label={{t "console-ui.new-owner"}}
                 />
             </InputGroup>
             {{#unless @options.leave}}
-                <p class="is-hint">They become the owner. You stay a member.</p>
+                <p class="is-hint">{{t "console-ui.they-become-the-owner-you-stay-a"}}</p>
             {{/unless}}
         {{else}}
-            <p>You lose its orders and settings at once. An administrator can invite you again.</p>
+            <p>{{t "console-ui.you-lose-its-orders-and-settings-at"}}</p>
         {{/if}}
     </div>
 </Modal::Default>

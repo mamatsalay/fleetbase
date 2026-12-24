@@ -3,25 +3,25 @@
         {{#if (eq this.step "password")}}
             <p class="text-sm text-text">
                 {{#if (eq this.mode "disable")}}
-                    Enter your password to remove your authenticator app. If it is your two-factor method, two-factor authentication is turned off.
+                    {{t "console-ui.enter-your-password-to-remove-your-authenticator"}}
                 {{else if (eq this.mode "recovery-codes")}}
-                    Enter your password to get new recovery codes. Your current recovery codes will stop working.
+                    {{t "console-ui.enter-your-password-to-get-new-recovery"}}
                 {{else}}
-                    Enter your password to set up an authenticator app, such as Google Authenticator, Microsoft Authenticator, Authy or 1Password.
+                    {{t "console-ui.enter-your-password-to-set-up-an"}}
                 {{/if}}
             </p>
-            <InputGroup @name="Current Password" @type="password" @value={{this.password}} @wrapperClass="mb-0i" />
+            <InputGroup @name={{t "console-ui.current-password"}} @type="password" @value={{this.password}} @wrapperClass="mb-0i" />
         {{else if (eq this.step "scan")}}
-            <p class="text-sm text-text">Scan this QR code with your authenticator app, then enter the 6-digit code it shows.</p>
+            <p class="text-sm text-text">{{t "console-ui.scan-this-qr-code-with-your-authenticator"}}</p>
             <div class="flex flex-col items-center">
-                <img src={{this.setup.qr_code}} alt="QR code for your authenticator app" class="w-48 h-48" />
-                <p class="text-xs text-muted mt-3">Can't scan it? Enter this key in your app instead:</p>
+                <img src={{this.setup.qr_code}} alt={{t "console-ui.qr-code-for-your-authenticator-app"}} class="w-48 h-48" />
+                <p class="text-xs text-muted mt-3">{{t "console-ui.can-t-scan-it-enter-this-key"}}</p>
                 <code class="mt-1 text-sm font-mono tracking-wider select-all text-text">{{this.formattedSecret}}</code>
             </div>
-            <InputGroup @name="6-digit code" @value={{this.code}} @placeholder="123456" @wrapperClass="mb-0i" />
+            <InputGroup @name={{t "console-ui.6-digit-code"}} @value={{this.code}} @placeholder="123456" @wrapperClass="mb-0i" />
         {{else}}
             <p class="text-sm text-text">
-                Save these recovery codes somewhere safe. If you lose your phone, you can sign in with one of them. Each code works once, and they are only shown now.
+                {{t "console-ui.save-these-recovery-codes-somewhere-safe-if"}}
             </p>
             <div class="grid grid-cols-2 gap-2 p-3 rounded-md bg-subtle font-mono text-sm text-text select-all">
                 {{#each this.recoveryCodes as |recoveryCode|}}
@@ -29,8 +29,8 @@
                 {{/each}}
             </div>
             <div class="flex flex-row space-x-2">
-                <Button @icon="copy" @text="Copy" @size="sm" @onClick={{this.copyRecoveryCodes}} />
-                <Button @icon="download" @text="Download" @size="sm" @onClick={{this.downloadRecoveryCodes}} />
+                <Button @icon="copy" @text={{t "console-ui.copy"}} @size="sm" @onClick={{this.copyRecoveryCodes}} />
+                <Button @icon="download" @text={{t "console-ui.download"}} @size="sm" @onClick={{this.downloadRecoveryCodes}} />
             </div>
         {{/if}}
     </div>

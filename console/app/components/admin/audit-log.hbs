@@ -1,6 +1,6 @@
 {{! MA3: the admin audit log. Views by group, search and export; a row opens the change field by field. }}
 <div class="console-admin-toolbar" data-test-admin-audit-log>
-    <div class="console-admin-segments" role="tablist" aria-label="Audit log views">
+    <div class="console-admin-segments" role="tablist" aria-label={{t "console-ui.audit-log-views"}}>
         {{#each this.views as |item|}}
             <button
                 type="button"
@@ -15,22 +15,22 @@
     <div class="console-admin-toolbar-end">
         <label class="console-admin-filter">
             <FaIcon @icon="magnifying-glass" @size="xs" />
-            <input type="search" placeholder="Search actions" aria-label="Search actions" value={{this.query}} {{on "input" (perform this.search)}} />
+            <input type="search" placeholder={{t "console-ui.search-actions"}} aria-label={{t "console-ui.search-actions"}} value={{this.query}} {{on "input" (perform this.search)}} />
         </label>
-        <Button @size="sm" @icon="download" @text="Export" @isLoading={{this.export.isRunning}} @onClick={{perform this.export}} />
+        <Button @size="sm" @icon="download" @text={{t "console-ui.export"}} @isLoading={{this.export.isRunning}} @onClick={{perform this.export}} />
     </div>
 </div>
 {{#if this.failed}}
     <div class="console-admin-pending">
-        <EmptyState @icon="triangle-exclamation" @tone="warning" @title="The audit log could not be loaded" @description="Try again in a moment." />
+        <EmptyState @icon="triangle-exclamation" @tone="warning" @title={{t "console-ui.the-audit-log-could-not-be-loaded"}} @description={{t "console-ui.try-again-in-a-moment"}} />
     </div>
 {{else if (and (not this.load.isRunning) (eq this.entries.length 0))}}
     <div class="console-admin-pending">
         <EmptyState
             @icon="file-lines"
             @tone="neutral"
-            @title="Nothing recorded here yet"
-            @description="Admin actions are recorded from now on and kept 365 days by default (Data retention)."
+            @title={{t "console-ui.nothing-recorded-here-yet"}}
+            @description={{t "console-ui.admin-actions-are-recorded-from-now-on"}}
         />
     </div>
 {{else}}
@@ -38,11 +38,11 @@
         <table class="console-admin-table" data-test-audit-table>
             <thead>
                 <tr>
-                    <th>When</th>
-                    <th>Who</th>
-                    <th>Action</th>
-                    <th>Where</th>
-                    <th>Change</th>
+                    <th>{{t "console-ui.when"}}</th>
+                    <th>{{t "console-ui.who"}}</th>
+                    <th>{{t "console-ui.action"}}</th>
+                    <th>{{t "console-ui.where"}}</th>
+                    <th>{{t "console-ui.change"}}</th>
                 </tr>
             </thead>
             <tbody>
@@ -59,7 +59,7 @@
         </table>
         {{#if this.hasMore}}
             <div class="console-admin-table-more">
-                <Button @size="xs" @text="Show more" @isLoading={{this.load.isRunning}} @onClick={{this.more}} />
+                <Button @size="xs" @text={{t "console-ui.show-more"}} @isLoading={{this.load.isRunning}} @onClick={{this.more}} />
             </div>
         {{/if}}
     </div>
