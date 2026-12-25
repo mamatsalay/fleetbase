@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use Fleetbase\Models\Setting;
+use Fleetbase\Models\User;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Database\Events\TransactionBeginning;
@@ -46,6 +48,27 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureOutboundHttpLogging();
         $this->configureTransactionTripwire();
+        $this->refreshUserWhenLocaleChanges();
+    }
+
+    /**
+     * Send a user their new language with the next page load.
+     *
+     * The core API stores the chosen language as a setting, but the console starts from the cached
+     * copy of the user, which still names the language before it: a reload went back to English until
+     * the copy expired. Both that copy and the ETag browsers ask
+     * with are named after the user's `updated_at`, so moving it is enough.
+     */
+    protected function refreshUserWhenLocaleChanges(): void
+    {
+        Event::listen('eloquent.saved: ' . Setting::class, function (Setting $setting) {
+            if (!preg_match('/^user\.([^.]+)\.locale$/', (string) $setting->key, $matches)) {
+                return;
+            }
+
+            // A plain update: changing the language is no entry for the user's activity log.
+            User::where('uuid', $matches[1])->update(['updated_at' => now()]);
+        });
     }
 
     /**
