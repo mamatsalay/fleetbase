@@ -31,7 +31,7 @@ COPY .npmr[c] ./
 RUN npm install -g ember-cli pnpm 
 
 # Install git
-RUN apk update && apk add git
+RUN apk update && apk add git openssh-client
 
 # Install app dependencies
 RUN pnpm install --frozen-lockfile
