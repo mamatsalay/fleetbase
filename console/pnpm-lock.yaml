@@ -32,8 +32,8 @@ importers:
         specifier: ^0.2.6
         version: 0.2.6(@ember/string@3.1.1)(@ember/test-helpers@3.3.1(@babel/core@7.29.7)(ember-source@5.4.1(@babel/core@7.29.7)(@glimmer/component@1.1.2(@babel/core@7.29.7))(rsvp@4.8.5)(webpack@5.109.2(postcss@8.5.26)))(webpack@5.109.2(postcss@8.5.26)))(ember-resolver@11.0.1(ember-source@5.4.1(@babel/core@7.29.7)(@glimmer/component@1.1.2(@babel/core@7.29.7))(rsvp@4.8.5)(webpack@5.109.2(postcss@8.5.26))))(ember-source@5.4.1(@babel/core@7.29.7)(@glimmer/component@1.1.2(@babel/core@7.29.7))(rsvp@4.8.5)(webpack@5.109.2(postcss@8.5.26)))(eslint@8.57.1)(webpack@5.109.2(postcss@8.5.26))
       '@fleetbase/fleetops-engine':
-        specifier: https://codeload.github.com/mamatsalay/fleetops/tar.gz/refs/tags/0.8.1.6
-        version: https://codeload.github.com/mamatsalay/fleetops/tar.gz/refs/tags/0.8.1.6(bffd95f1ee8fa5c6dc085f568b2e0221)
+        specifier: https://codeload.github.com/mamatsalay/fleetops/tar.gz/refs/tags/0.8.1.7
+        version: https://codeload.github.com/mamatsalay/fleetops/tar.gz/refs/tags/0.8.1.7(bffd95f1ee8fa5c6dc085f568b2e0221)
       '@fleetbase/iam-engine':
         specifier: https://codeload.github.com/mamatsalay/iam-engine/tar.gz/refs/tags/0.2.0.4
         version: https://codeload.github.com/mamatsalay/iam-engine/tar.gz/refs/tags/0.2.0.4(bffd95f1ee8fa5c6dc085f568b2e0221)
@@ -41,8 +41,8 @@ importers:
         specifier: ^3.2.17
         version: 3.2.17
       '@fleetbase/ledger-engine':
-        specifier: https://codeload.github.com/mamatsalay/ledger/tar.gz/refs/tags/0.2.0.5
-        version: https://codeload.github.com/mamatsalay/ledger/tar.gz/refs/tags/0.2.0.5(bffd95f1ee8fa5c6dc085f568b2e0221)
+        specifier: https://codeload.github.com/mamatsalay/ledger/tar.gz/refs/tags/0.2.0.6
+        version: https://codeload.github.com/mamatsalay/ledger/tar.gz/refs/tags/0.2.0.6(bffd95f1ee8fa5c6dc085f568b2e0221)
       '@fleetbase/valhalla-engine':
         specifier: https://codeload.github.com/mamatsalay/valhalla/tar.gz/refs/tags/0.2.0.3
         version: https://codeload.github.com/mamatsalay/valhalla/tar.gz/refs/tags/0.2.0.3(bffd95f1ee8fa5c6dc085f568b2e0221)
@@ -1567,7 +1567,7 @@ packages:
     hasBin: true
 
   '@fleetbase/ember-ui@https://codeload.github.com/mamatsalay/ember-ui/tar.gz/refs/tags/0.5.0.3':
-    resolution: {gitHosted: true, integrity: sha512-pebjB6wvL7EiprcIvNzb8GqbGRuSaG8gTnwBHFi7mkTfCEuqZV/c2HtClg3xzn/yy25uE42/CmhfzwdPFFH40g==, tarball: https://codeload.github.com/mamatsalay/ember-ui/tar.gz/refs/tags/0.5.0.3}
+    resolution: {tarball: https://codeload.github.com/mamatsalay/ember-ui/tar.gz/refs/tags/0.5.0.3}
     version: 0.5.0
     engines: {node: '>= 18'}
 
@@ -1575,8 +1575,8 @@ packages:
     resolution: {integrity: sha512-ytghgAoQ6DwZIiwvzinF6eNRy18ewxb7httzigl0bV7CtEVqR2lJoRCpy6nGKUxOEjR7nhpvHI+blkpCdutwwA==}
     engines: {node: '>= 18'}
 
-  '@fleetbase/fleetops-engine@https://codeload.github.com/mamatsalay/fleetops/tar.gz/refs/tags/0.8.1.6':
-    resolution: {gitHosted: true, integrity: sha512-FE/9iJ+cCdC/DHt9itTGtjtpFUGjPXt8+TtXGQCtS3PJM4nArDx5lIAs9+qfhY6V/mxnGHp5HAmI3MVpXYfRuw==, tarball: https://codeload.github.com/mamatsalay/fleetops/tar.gz/refs/tags/0.8.1.6}
+  '@fleetbase/fleetops-engine@https://codeload.github.com/mamatsalay/fleetops/tar.gz/refs/tags/0.8.1.7':
+    resolution: {gitHosted: true, integrity: sha512-Gd8x/u/rKBn1W3v4fVxFkzlv8gdZ4Ch9W753nTG/+JU2AOSNGj8EUqtlF2R5+C5rQ2O665Dd9HH+AunbURqn0Q==, tarball: https://codeload.github.com/mamatsalay/fleetops/tar.gz/refs/tags/0.8.1.7}
     version: 0.8.1
     engines: {node: '>= 18'}
     peerDependencies:
@@ -1596,8 +1596,8 @@ packages:
   '@fleetbase/leaflet-routing-machine@3.2.17':
     resolution: {integrity: sha512-2S/XLPzf25ZKV7cFJwfeu4voYQboF9JiDfpRUTrif4XCfgdrQ2Zim7O5iTpoNv2l8Ne8D+Ed7BGJsKWjJFLcsw==}
 
-  '@fleetbase/ledger-engine@https://codeload.github.com/mamatsalay/ledger/tar.gz/refs/tags/0.2.0.5':
-    resolution: {gitHosted: true, integrity: sha512-W5jmkf1BgVfRYLmgkHl3GthEIGzmj1WMM+ZUvtAh+DsixnfeLUAT36TLvwTt1ZdCHHjurTt0bWZcXwG6okoiXg==, tarball: https://codeload.github.com/mamatsalay/ledger/tar.gz/refs/tags/0.2.0.5}
+  '@fleetbase/ledger-engine@https://codeload.github.com/mamatsalay/ledger/tar.gz/refs/tags/0.2.0.6':
+    resolution: {gitHosted: true, integrity: sha512-85UMFRQ4XfTSSOAI9dI8sEA9JqTM4RNO6DGSVKPG418YYGVuoDky/8a/GuPk9lq2viZ2ipsnbzeYP0T2QIymPA==, tarball: https://codeload.github.com/mamatsalay/ledger/tar.gz/refs/tags/0.2.0.6}
     version: 0.2.0
     engines: {node: '>= 18'}
     peerDependencies:
@@ -11171,7 +11171,7 @@ snapshots:
       - utf-8-validate
       - webpack
 
-  '@fleetbase/fleetops-engine@https://codeload.github.com/mamatsalay/fleetops/tar.gz/refs/tags/0.8.1.6(bffd95f1ee8fa5c6dc085f568b2e0221)':
+  '@fleetbase/fleetops-engine@https://codeload.github.com/mamatsalay/fleetops/tar.gz/refs/tags/0.8.1.7(bffd95f1ee8fa5c6dc085f568b2e0221)':
     dependencies:
       '@babel/core': 7.29.7
       '@fleetbase/ember-core': 0.5.2(@ember/string@3.1.1)(@ember/test-helpers@3.3.1(@babel/core@7.29.7)(ember-source@5.4.1(@babel/core@7.29.7)(@glimmer/component@1.1.2(@babel/core@7.29.7))(rsvp@4.8.5)(webpack@5.109.2(postcss@8.5.26)))(webpack@5.109.2(postcss@8.5.26)))(ember-resolver@11.0.1(ember-source@5.4.1(@babel/core@7.29.7)(@glimmer/component@1.1.2(@babel/core@7.29.7))(rsvp@4.8.5)(webpack@5.109.2(postcss@8.5.26))))(ember-source@5.4.1(@babel/core@7.29.7)(@glimmer/component@1.1.2(@babel/core@7.29.7))(rsvp@4.8.5)(webpack@5.109.2(postcss@8.5.26)))(eslint@8.57.1)(webpack@5.109.2(postcss@8.5.26))
@@ -11308,7 +11308,7 @@ snapshots:
       '@mapbox/polyline': 0.2.0
       osrm-text-instructions: 0.13.4
 
-  '@fleetbase/ledger-engine@https://codeload.github.com/mamatsalay/ledger/tar.gz/refs/tags/0.2.0.5(bffd95f1ee8fa5c6dc085f568b2e0221)':
+  '@fleetbase/ledger-engine@https://codeload.github.com/mamatsalay/ledger/tar.gz/refs/tags/0.2.0.6(bffd95f1ee8fa5c6dc085f568b2e0221)':
     dependencies:
       '@babel/core': 7.29.7
       '@fleetbase/ember-core': 0.5.2(@ember/string@3.1.1)(@ember/test-helpers@3.3.1(@babel/core@7.29.7)(ember-source@5.4.1(@babel/core@7.29.7)(@glimmer/component@1.1.2(@babel/core@7.29.7))(rsvp@4.8.5)(webpack@5.109.2(postcss@8.5.26)))(webpack@5.109.2(postcss@8.5.26)))(ember-resolver@11.0.1(ember-source@5.4.1(@babel/core@7.29.7)(@glimmer/component@1.1.2(@babel/core@7.29.7))(rsvp@4.8.5)(webpack@5.109.2(postcss@8.5.26))))(ember-source@5.4.1(@babel/core@7.29.7)(@glimmer/component@1.1.2(@babel/core@7.29.7))(rsvp@4.8.5)(webpack@5.109.2(postcss@8.5.26)))(eslint@8.57.1)(webpack@5.109.2(postcss@8.5.26))
