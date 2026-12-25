@@ -77,7 +77,8 @@ services:
     volumes:
       - valhalla_tiles:/custom_files
     environment:
-      tile_urls: ${VALHALLA_TILE_URLS:-https://download.geofabrik.de/asia/uzbekistan-latest.osm.pbf}
+      # One or more country maps, with a space between them. They are read only for a new volume.
+      tile_urls: ${VALHALLA_TILE_URLS:-https://download.geofabrik.de/asia/uzbekistan-latest.osm.pbf https://download.geofabrik.de/asia/kazakhstan-latest.osm.pbf https://download.geofabrik.de/asia/kyrgyzstan-latest.osm.pbf https://download.geofabrik.de/asia/tajikistan-latest.osm.pbf https://download.geofabrik.de/asia/turkmenistan-latest.osm.pbf}
       force_rebuild: ${VALHALLA_FORCE_REBUILD:-False}
       # The time zone data comes from github.com. False where the container can't reach it: distances
       # and times still work, only departure-time routing needs it.
