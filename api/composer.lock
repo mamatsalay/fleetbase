@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "eec40d039920e4e182455e96d36d6112",
+    "content-hash": "5df15fdd103d0d3ded86cb72ca88b174",
     "packages": [
         {
             "name": "aaronfrancis/fast-paginate",
@@ -2527,16 +2527,16 @@
         },
         {
             "name": "fleetbase/fleetops-api",
-            "version": "0.8.1.6",
+            "version": "0.8.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mamatsalay/fleetops.git",
-                "reference": "875b08476ebe0481232230d06bcd924065787030"
+                "reference": "53055562e746d4144a0d5bc7e6084adb83e3ed48"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mamatsalay/fleetops/zipball/875b08476ebe0481232230d06bcd924065787030",
-                "reference": "875b08476ebe0481232230d06bcd924065787030",
+                "url": "https://api.github.com/repos/mamatsalay/fleetops/zipball/53055562e746d4144a0d5bc7e6084adb83e3ed48",
+                "reference": "53055562e746d4144a0d5bc7e6084adb83e3ed48",
                 "shasum": ""
             },
             "require": {
@@ -2657,7 +2657,7 @@
                 "last-mile",
                 "tms"
             ],
-            "time": "2026-12-25T06:54:28+00:00"
+            "time": "2026-12-25T11:41:12+00:00"
         },
         {
             "name": "fleetbase/laravel-mysql-spatial",
@@ -2726,16 +2726,16 @@
         },
         {
             "name": "fleetbase/ledger-api",
-            "version": "0.2.0.5",
+            "version": "0.2.0.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mamatsalay/ledger.git",
-                "reference": "5b8c51e29c13a9dadefa6ebe1f5b09ec8253455a"
+                "reference": "468b5dc7778d0dc49bea22f12ce2b9948655b722"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mamatsalay/ledger/zipball/5b8c51e29c13a9dadefa6ebe1f5b09ec8253455a",
-                "reference": "5b8c51e29c13a9dadefa6ebe1f5b09ec8253455a",
+                "url": "https://api.github.com/repos/mamatsalay/ledger/zipball/468b5dc7778d0dc49bea22f12ce2b9948655b722",
+                "reference": "468b5dc7778d0dc49bea22f12ce2b9948655b722",
                 "shasum": ""
             },
             "require": {
@@ -2836,7 +2836,7 @@
                 "payroll",
                 "settlements"
             ],
-            "time": "2026-12-25T06:54:28+00:00"
+            "time": "2026-12-25T11:41:18+00:00"
         },
         {
             "name": "fleetbase/twilio",
