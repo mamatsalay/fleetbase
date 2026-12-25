@@ -1,43 +1,47 @@
 {
     "groups": {
         "First load": {
-            "/assets/vendor.js": 974288,
-            "/assets/chunk.*.js": 324396,
-            "/assets/@fleetbase/console.js": 179116,
+            "/assets/vendor.js": 928496,
+            "/assets/chunk.*.js": 313731,
+            "/assets/@fleetbase/console.js": 163148,
             "/assets/vendor.css": 96876,
             "/assets/chunk.*.css": 4297,
-            "/assets/@fleetbase/console.css": 22053
+            "/assets/@fleetbase/console.css": 21438
         },
         "@fleetbase/customer-portal-engine": {
             "/engines-dist/@fleetbase/customer-portal-engine/assets/engine.css": 8682,
-            "/engines-dist/@fleetbase/customer-portal-engine/assets/engine.js": 92163,
+            "/engines-dist/@fleetbase/customer-portal-engine/assets/engine.js": 92208,
             "/engines-dist/@fleetbase/customer-portal-engine/assets/engine-vendor.css": 380,
             "/engines-dist/@fleetbase/customer-portal-engine/assets/engine-vendor.js": 3134,
             "/engines-dist/@fleetbase/customer-portal-engine/config/environment.js": 96
         },
         "@fleetbase/dev-engine": {
-            "/engines-dist/@fleetbase/dev-engine/assets/engine.js": 45296,
             "/engines-dist/@fleetbase/dev-engine/assets/engine.css": 4365,
+            "/engines-dist/@fleetbase/dev-engine/assets/engine.js": 45305,
             "/engines-dist/@fleetbase/dev-engine/config/environment.js": 136
         },
         "@fleetbase/fleetops-engine": {
-            "/engines-dist/@fleetbase/fleetops-engine/assets/engine.js": 775256,
+            "/engines-dist/@fleetbase/fleetops-engine/assets/engine.js": 793670,
             "/engines-dist/@fleetbase/fleetops-engine/assets/engine.css": 69343,
             "/engines-dist/@fleetbase/fleetops-engine/assets/engine-vendor.js": 5144,
             "/engines-dist/@fleetbase/fleetops-engine/assets/engine-vendor.css": 508,
             "/engines-dist/@fleetbase/fleetops-engine/config/environment.js": 283
         },
         "@fleetbase/iam-engine": {
-            "/engines-dist/@fleetbase/iam-engine/assets/engine.js": 37046,
+            "/engines-dist/@fleetbase/iam-engine/assets/engine.js": 37273,
             "/engines-dist/@fleetbase/iam-engine/assets/engine.css": 2610,
             "/engines-dist/@fleetbase/iam-engine/config/environment.js": 102
         },
         "@fleetbase/ledger-engine": {
-            "/engines-dist/@fleetbase/ledger-engine/assets/engine.js": 142078,
-            "/engines-dist/@fleetbase/ledger-engine/assets/engine.css": 7986,
+            "/engines-dist/@fleetbase/ledger-engine/assets/engine.css": 8286,
+            "/engines-dist/@fleetbase/ledger-engine/assets/engine.js": 149578,
             "/engines-dist/@fleetbase/ledger-engine/assets/engine-vendor.css": 2365,
             "/engines-dist/@fleetbase/ledger-engine/assets/engine-vendor.js": 37225,
             "/engines-dist/@fleetbase/ledger-engine/config/environment.js": 121
+        },
+        "@fleetbase/valhalla-engine": {
+            "/engines-dist/@fleetbase/valhalla-engine/assets/engine.js": 20386,
+            "/engines-dist/@fleetbase/valhalla-engine/config/environment.js": 94
         },
         "leaflet": {
             "/engines-dist/leaflet/leaflet.contextmenu.css": 303,
@@ -48,15 +52,8 @@
             "/engines-dist/leaflet/leaflet.draw-src.js": 12365,
             "/engines-dist/leaflet/leaflet.draw.css": 1010,
             "/engines-dist/leaflet/leaflet.draw.js": 12356
-        },
-        "@fleetbase/valhalla-engine": {
-            "/engines-dist/@fleetbase/valhalla-engine/assets/engine.js": 20291,
-            "/engines-dist/@fleetbase/valhalla-engine/config/environment.js": 94
         }
     },
-    "duplicates": {
-        "engine-vendor.css": 2,
-        "engine-vendor.js": 2
-    },
+    "duplicates": {},
     "unsafe": []
 }
